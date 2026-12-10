@@ -1,4 +1,4 @@
-//! Desktop updater strictly bound to `https://github.com/lucasram20/Romulus` releases,
+//! Desktop updater strictly bound to `https://github.com/lucasram20/opera` releases,
 //! with SemVer 2.0.0 channel filtering, SHA-256 artifact verification, and Tauri event emission.
 
 use std::cmp::Ordering;
@@ -24,9 +24,8 @@ use crate::events;
 use crate::server::EmbeddedServerManager;
 use crate::state::DesktopState;
 
-/// Canonical GitHub Releases API endpoint for Romulus (never upstream repositories).
-pub const ROMULUS_RELEASES_API_URL: &str =
-    "https://api.github.com/repos/lucasram20/opera/releases";
+/// Canonical GitHub Releases API endpoint for Opera.
+pub const ROMULUS_RELEASES_API_URL: &str = "https://api.github.com/repos/lucasram20/opera/releases";
 
 /// Persisted updater preferences file under `<state_dir>/desktop-updater.json`.
 pub const UPDATER_PREFERENCES_FILE: &str = "desktop-updater.json";
@@ -404,16 +403,16 @@ pub fn compare_versions(left: &str, right: &str) -> DesktopResult<Ordering> {
 }
 
 // -----------------------------------------------------------------------------
-// Strict `lucasram20/Romulus` URL validation & SHA-256 verification
+// Strict `lucasram20/opera` URL validation & SHA-256 verification
 // -----------------------------------------------------------------------------
 
-/// Enforces that a GitHub Releases API or release download URL targets ONLY `lucasram20/Romulus`
+/// Enforces that a GitHub Releases API or release download URL targets ONLY `lucasram20/opera`
 /// over HTTPS (rejecting plain HTTP, embedded credentials, path traversal, and any other repo).
 pub fn validate_romulus_release_url(raw_url: &str) -> DesktopResult<Url> {
     validate_romulus_url_inner(raw_url, false)
 }
 
-/// Enforces that a release asset download URL targets ONLY `lucasram20/Romulus` or GitHub's
+/// Enforces that a release asset download URL targets ONLY `lucasram20/opera` or GitHub's
 /// signed release-asset CDN hosts over HTTPS.
 pub fn validate_romulus_download_url(raw_url: &str) -> DesktopResult<Url> {
     validate_romulus_url_inner(raw_url, true)
@@ -575,7 +574,7 @@ fn constant_time_eq(left: &[u8], right: &[u8]) -> bool {
 // GitHub Releases API parsing & release selection
 // -----------------------------------------------------------------------------
 
-/// GitHub Release asset descriptor returned by `/repos/lucasram20/Romulus/releases`.
+/// GitHub Release asset descriptor returned by `/repos/lucasram20/opera/releases`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GitHubReleaseAsset {
     pub name: String,
@@ -589,7 +588,7 @@ pub struct GitHubReleaseAsset {
     pub digest: Option<String>,
 }
 
-/// GitHub Release object returned by `/repos/lucasram20/Romulus/releases`.
+/// GitHub Release object returned by `/repos/lucasram20/opera/releases`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GitHubRelease {
     pub tag_name: String,
@@ -1254,7 +1253,7 @@ impl UpdaterManager {
         })
     }
 
-    /// Queries `https://api.github.com/repos/lucasram20/Romulus/releases` and updates state.
+    /// Queries `https://api.github.com/repos/lucasram20/opera/releases` and updates state.
     pub async fn check_for_update(
         &self,
         app: Option<&AppHandle>,
@@ -2525,7 +2524,7 @@ pub async fn desktop_set_update_channel(
     Ok(updated)
 }
 
-/// Checks `https://api.github.com/repos/lucasram20/Romulus/releases` for a newer release.
+/// Checks `https://api.github.com/repos/lucasram20/opera/releases` for a newer release.
 #[tauri::command]
 pub async fn desktop_check_for_update(
     state: State<'_, DesktopState>,

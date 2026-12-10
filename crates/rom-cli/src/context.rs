@@ -26,17 +26,17 @@ use tokio::process::Command;
 
 use crate::cli::{Cli, CliServerMode, ServerArgs};
 
-/// Canonical Romulus GitHub repository slug.
-pub const ROMULUS_GITHUB_REPO: &str = "lucasram20/Romulus";
+/// Canonical Opera GitHub repository slug.
+pub const ROMULUS_GITHUB_REPO: &str = "lucasram20/opera";
 
-/// Canonical Romulus GitHub repository URL.
-pub const ROMULUS_REPO_URL: &str = "https://github.com/lucasram20/Romulus";
+/// Canonical Opera GitHub repository URL.
+pub const ROMULUS_REPO_URL: &str = "https://github.com/lucasram20/opera";
 
-/// Canonical Romulus GitHub Releases URL.
-pub const ROMULUS_RELEASES_URL: &str = "https://github.com/lucasram20/Romulus/releases";
+/// Canonical Opera GitHub Releases URL.
+pub const ROMULUS_RELEASES_URL: &str = "https://github.com/lucasram20/opera/releases";
 
-/// Canonical Romulus GitHub Issues URL (voluntary user bug reports only; zero auto-upload).
-pub const ROMULUS_ISSUES_URL: &str = "https://github.com/lucasram20/Romulus/issues";
+/// Canonical Opera GitHub Issues URL (voluntary user bug reports only; zero auto-upload).
+pub const ROMULUS_ISSUES_URL: &str = "https://github.com/lucasram20/opera/issues";
 
 /// Resolved runtime locations and defaults for one CLI invocation.
 #[derive(Debug, Clone)]
