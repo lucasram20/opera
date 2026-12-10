@@ -33,7 +33,7 @@
   "bundle": {
     "active": true,
     "targets": ["nsis", "deb", "rpm", "dmg"],
-    "category": "AudioVideo",
+    "category": "Video",
     "shortDescription": "Desktop video studio bench driven by coding agents",
     "longDescription": "Opera is a video studio bench for TikTok, Instagram Reels, and YouTube Shorts. Agents connect via official ACP and build shots in Blender via MCP.",
     "copyright": "Copyright (c) 2026 Opera Contributors",
