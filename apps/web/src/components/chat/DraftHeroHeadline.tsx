@@ -27,6 +27,7 @@ import {
 } from "~/sidebarProjectGrouping";
 import { useProjects } from "~/state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
+import { OperaBenchPanel } from "../onboarding/OperaBenchPanel";
 import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";
 import { ProjectFavicon } from "../ProjectFavicon";
 import { isProjectPinShortcut, ProjectPinButton } from "../ProjectPinButton";
@@ -361,7 +362,7 @@ export function DraftHeroHeadline({
       ) : (
         <h1 className="w-full text-center font-normal text-2xl text-foreground tracking-tight sm:text-3xl">
           {isScratchDraft ? (
-            <T>What should we work on?</T>
+            <T>What should we make?</T>
           ) : canChooseProject ? (
             <T>
               <Var>{projectSelector}</Var> to start
@@ -376,6 +377,7 @@ export function DraftHeroHeadline({
           {isScratchDraft ? projectSelector : orStartWithoutProject}
         </p>
       )}
+      <OperaBenchPanel className="mt-6 w-full [@media(max-height:40rem)]:hidden" />
     </div>
   );
 }

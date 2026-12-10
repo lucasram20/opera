@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Opera",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "com.lucasram20.opera",
   "build": {
     "beforeDevCommand": "pnpm --filter @t3tools/web dev",
@@ -35,7 +35,7 @@
     "targets": ["nsis", "deb", "rpm", "dmg"],
     "category": "DeveloperTool",
     "shortDescription": "Desktop bench for short videos, driven by coding agents",
-    "longDescription": "Opera is a video bench for TikTok, Instagram, and YouTube shorts. It keeps the Romulus desktop shell: Tauri v2, the existing frontend, and the official agent ACP. Blender is the free path.",
+    "longDescription": "Opera is a video bench for TikTok, Instagram, and YouTube shorts. Agents use their official ACP. Blender is the free path.",
     "copyright": "Copyright (c) 2026 T3 Tools Inc., Romulus Contributors, and Opera Contributors",
     "license": "MIT",
     "icon": [

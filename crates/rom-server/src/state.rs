@@ -125,6 +125,7 @@ struct ServerStateInner {
 impl ServerState {
     /// Initializes every backend service from `config` and runs orchestrator crash recovery.
     pub fn initialize(config: ServerConfig) -> ServerResult<Self> {
+        let publish_skills = !config.in_memory;
         std::fs::create_dir_all(&config.state_dir)?;
 
         let storage = if config.in_memory {
@@ -231,6 +232,10 @@ impl ServerState {
             usage_limits_cache: DashMap::new(),
             started_at: Utc::now(),
         });
+
+        if publish_skills {
+            crate::studio::publish_blender_skill();
+        }
 
         let mcp_backend = Arc::new(ServerMcpBackend::new(Arc::clone(&services)));
         let mcp_server = Arc::new(McpServer::new(mcp_backend));

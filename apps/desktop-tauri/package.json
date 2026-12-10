@@ -1,8 +1,8 @@
 {
   "name": "@t3tools/desktop-tauri",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Romulus Tauri v2 desktop shell (Windows, macOS, Linux)",
+  "description": "Opera desktop shell for Windows, macOS, and Linux",
   "type": "module",
   "scripts": {
     "tauri": "tauri",

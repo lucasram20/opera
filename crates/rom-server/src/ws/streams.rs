@@ -356,7 +356,7 @@ pub(crate) async fn run_stream(
                 .file_name()
                 .and_then(|name| name.to_str())
                 .filter(|name| !name.trim().is_empty())
-                .unwrap_or("Romulus")
+                .unwrap_or("Opera")
                 .to_owned();
             if !emitter
                 .send_chunk(json!({

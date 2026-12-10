@@ -6623,7 +6623,7 @@
   "6d29eb163aa86dc7": ["Истекает через ", ["duration"]],
   "33097b99f6ffff3b": "Файл недоступен на этом компьютере.",
   "5e082ee6394012c0": "Не удалось перетащить файл",
-  "46ce5f3d264e5273": "Version mismatch. Try syncing the client and server to the same Opera version.",
+  "8e14ee050d7235cb": "Version mismatch. Try syncing the client and server to the same Opera version.",
   "5a9071da109c45cb": "Этот файл темы — некорректный JSON.",
   "891e0ec4c7b45484": "Тема VS Code",
   "a7bcc4ed3e4e3383": "В этой теме VS Code нет цвета «editor.background», поэтому палитру построить не из чего.",
@@ -6698,7 +6698,7 @@
   "71ef516a6e88d519": "Не удалось загрузить ключ подтверждения DPoP.",
   "3f9563182b529c14": "Не удалось подписать подтверждение DPoP.",
   "ff1dd4ea3170126c": "Не удалось проверить доступность клиента relay.",
-  "cc29e15d7007a903": [
+  "c17fa8caa11ca9fb": [
     "Opera cannot install the relay client automatically on ",
     ["platform"],
     "-",
@@ -7017,7 +7017,7 @@
   "a3bf0c85c10be78d": "Из бокового чата нельзя начать боковой чат.",
   "809d0e3585ae77f9": "Треды субагентов не могут начинать боковые чаты.",
   "2bf8fbd744403f7e": "Боковые чаты ещё не готовы. Повторите через мгновение.",
-  "b6e273483fec906a": "Update this environment's Opera server to use side chats.",
+  "2e0382aab25f906d": "Update this environment's Opera server to use side chats.",
   "04c97ae61f290b83": "Боковые чаты доступны после первого сообщения.",
   "48b6684ebd5e0190": "Доступно после настройки рабочего дерева треда.",
   "f8abce94738017ae": "Не удалось сжать контекст.",
@@ -7085,7 +7085,7 @@
   "7ad1ff3a368cfe88": "Новый тред в...",
   "571ffaa4bc0b1432": "Новый тред без проекта",
   "9a9813c9ac981d18": "Разобрать проблему",
-  "6904c3795c15836a": "An agent investigates a Opera problem and helps file an issue",
+  "51a5b81001a62732": "An agent investigates a Opera problem and helps file an issue",
   "f6386ab1adfc0f0a": "Найти в текущем треде",
   "0a11016604287688": "Найти на странице в браузере",
   "1e4799a24780496c": "Копировать ссылку на промпт",
@@ -7103,7 +7103,7 @@
   "5e80a98bcdfca4b7": "Открыть папку WSL",
   "62b66356b58cb841": "Открыть пул-реквесты",
   "6e63446be265174c": "Открыть issue",
-  "80c4045c5ca86fd1": "Use Opera in another app (MCP)",
+  "ec16ee01a90384ac": "Use Opera in another app (MCP)",
   "c4a57796810f295b": "Открыть воркфлоу",
   "cb786d50180baabf": "Открыть использование",
   "43bf8f748f083289": "Фокус на следующую панель рабочей области",
@@ -7345,9 +7345,9 @@
   "a91dd8bf0432d8e7": "Изменить варианты откладывания",
   "8637f52504a3e1d3": "Отложить",
   "37f1cbba3275d771": "Эта установка использует правильную архитектуру.",
-  "002eaee3e4333115": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
-  "7c38f35bc5e82160": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
-  "930515634968aae2": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
+  "7ad4c2a3724a76cd": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
+  "31a83589e6a7d7d5": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
+  "501e291805d87bb0": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
   "58403ab5a809153d": ["Обновление ", ["version"], " не применилось. Нажмите, чтобы повторить."],
   "5bfbd8914c1139f8": ["Не удалось скачать ", ["version"], ". Нажмите, чтобы повторить."],
   "2e6c772c4d4be938": "Доступно обновление для загрузки",
@@ -7372,12 +7372,12 @@
   "da7dbb06eb0521bc": "Последняя версия",
   "1d45e88138b4a837": "Обновление готово к загрузке",
   "f44a122983fb1952": "Обновление готово к установке",
-  "bd7451d44a0e03c1": [
+  "b101220e81a2075a": [
     "Install update ",
     ["version"],
     " and restart Opera?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
   ],
-  "cb245c8368a7f2d2": "Install update and restart Opera?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
+  "8cf8e083d6d09e52": "Install update and restart Opera?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
   "592fa6b64e637926": "Автоматические обновления недоступны в этой сборке.",
   "21f3082feec7a4a3": "Обновления недоступны",
   "785d723afe13e35d": "Проверить обновления",
@@ -7525,7 +7525,7 @@
   "2c7dd1701c1e4878": "Провайдер записал содержимое файла без диффа.",
   "7af7238975f15a8f": "Загрузка кода...",
   "0b9f7b7a24d4faf3": ["Машина, ", ["label"]],
-  "7fc7ee739aac9190": "Opera environment",
+  "9862013e6720b527": "Opera environment",
   "6f06b922ea9c03e7": "Машина не добавлена в приложение",
   "ad68fc61081a248e": "Облачная ВМ",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7852,9 +7852,9 @@
   "809d74fd98dd8b0f": "Переключиться на feature-ветку и продолжить",
   "cfb1a85746fe42a4": "Ставим звезду…",
   "567b7f461cf778d0": "Спасибо за звезду!",
-  "306b96f92a54f818": "It really helps Opera grow.",
+  "41456569c0a6bca9": "It really helps Opera grow.",
   "3c5be802ccc64b05": "Открыть GitHub",
-  "23164cd741e73cf0": "Enjoying Opera?",
+  "fb1da678fad3a20e": "Enjoying Opera?",
   "99020a2649fd8ba8": "Поставьте нам звезду на GitHub!",
   "0bd1b8f50cb4b363": "Звезда на GitHub",
   "a9c009ddc444e832": "Закрыть",
@@ -7862,7 +7862,7 @@
   "ae659281075cedc6": "Компьютер не подключён",
   "3ad17519c118edf8": "Включите его снова или подключите другой компьютер.",
   "1fa714c0c7855545": "Ваши агенты работают на вашем компьютере.",
-  "8b11f0f12b646bd4": "Your agents run on your computer. Start Opera there first.",
+  "a83a1c161818aa7a": "Your agents run on your computer. Start Opera there first.",
   "0e2f68b7c6915c72": "Открыть окружения",
   "6b4bbecf3df324fa": "Повторить вход",
   "83be7aade7ff6360": "Вход выполнен",
@@ -7942,7 +7942,7 @@
   "bbf9419b8e6f5802": "Главная",
   "1077226a93f293de": "Добавьте проект, чтобы начать первый тред.",
   "816f1f01719edfb5": "Добавьте проект или начните без него.",
-  "c5b11890aa7f406f": "Над чем поработаем?",
+  "d9b11d5206f07c02": "What should we make?",
   "01059eb93804de5a": "Добавить проект",
   "dd2ac2de2ccbf08b": "Начать без проекта",
   "b811b5f23bd8c714": ["Разрешения для ", ["label"], " изменились"],
@@ -8278,7 +8278,7 @@
   "d71dae2d1974f886": ["Нажмите ", ["shortcut"], " ещё раз для выхода"],
   "95edd468c7119d8f": "Не удалось снова открыть вид",
   "158a785cabe10dda": "Панель рабочей области",
-  "3e342f53eea1a046": "Browser previews are only available in the Opera desktop app.",
+  "d9d0dd26e9dc8705": "Browser previews are only available in the Opera desktop app.",
   "0391227db64b87f9": "Терминалы доступны только из треда проекта.",
   "102c7f0fb471514a": "Файлы доступны, только когда открыт проект.",
   "f50dec606ae09c8d": "Дифф доступен только для серверных тредов в Git-репозиториях.",
@@ -8393,7 +8393,7 @@
   "a44c52a5872e5f6a": "Не удалось скопировать команду обновления в буфер обмена.",
   "d301890d58e8e79d": "API буфера обмена недоступен при копировании команды перезапуска.",
   "2bf4d5fc40e2f0fa": "Не удалось скопировать команду перезапуска в буфер обмена.",
-  "379e64f4ea3c9de2": [
+  "3e8525e62e389a7a": [
     "Update the Opera desktop apps on ",
     ["servers"],
     "? They will close and relaunch on those machines."
@@ -8416,7 +8416,7 @@
     "` с той же подкомандой и параметрами. Установленная команда t3 при этом не обновляется."
   ],
   "bb3c0629dd10fa7b": "Не удалось скопировать команду обновления",
-  "5286924fd31172cf": [
+  "ac9a0ebcb499474c": [
     "Update the Opera desktop app that runs the ",
     ["serverLabel"],
     "? It will close and relaunch on that machine."
@@ -9227,7 +9227,7 @@
     ["label"],
     ", другую машину. Добавьте её как отдельное окружение."
   ],
-  "066c5edb433cb9b6": [
+  "10ae0b28ddcf5e19": [
     ["label"],
     " runs Opera ",
     ["serverVersion"],
@@ -9429,7 +9429,7 @@
   "d13cfe60eca8e859": [["name"], " создан без первого коммита"],
   "9415847bb6dca558": [["error"], " Проект находится в ", ["path"], "."],
   "6d9a543832f6486a": [["error"], " Он появится на боковой панели, когда клиент синхронизируется."],
-  "6015c5bf4e6e1c35": "Opera could not add the project.",
+  "8720c147736ce240": "Opera could not add the project.",
   "fb68ae7ea4686b5e": "Подключите выбранное окружение и повторите попытку.",
   "12c17fc60b42a941": ["Подключите ", ["environment"], " и повторите попытку."],
   "03a98c96b3759e56": [["title"], " в текущем окружении"],
@@ -9468,7 +9468,7 @@
     ["command"],
     " в терминале на той машине."
   ],
-  "e36a5754963ac833": "Opera could not open a new thread.",
+  "53a1f00b501aa0b2": "Opera could not open a new thread.",
   "6e01e12de3f3f856": "Эта машина не может начинать треды без проекта.",
   "2154e532c4f5d9e7": "Запуск разбора проблемы…",
   "73a5d7d37a9886ae": "Действия с тредом недоступны",
@@ -9711,7 +9711,7 @@
   "32f0bf2767460473": "Перезагрузить приложение",
   "e1ee7933d7e81c9e": "Отчёт об ошибке",
   "886648d451e3a22e": "Предпросмотр только в десктопе",
-  "d938480d7ae2c59f": "Open Opera in the desktop app to use the in-app preview.",
+  "9659ce98fa103196": "Open Opera in the desktop app to use the in-app preview.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -9881,7 +9881,7 @@
   ],
   "c54cc9c75db9dc58": "Подтверждайте только тот вход, который вы только что начали.",
   "e9f4b93c4ec30453": "Код входа",
-  "fa43f57213c341a3": [
+  "20d148231fb30ff6": [
     "Get one from Use Opera in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
@@ -10495,8 +10495,8 @@
     ", чтобы начать"
   ],
   "99c183d2407cd36d": "Добавьте проект, чтобы начать",
-  "90f531e74be9f1ea": ["Что будем создавать в ", ["project"], "?"],
-  "e89f7d6b263386e0": "Что будем делать?",
+  "776869f64172e715": ["What should we make in ", ["project"], "?"],
+  "38d3d790193b06c1": "What should we make?",
   "2c283e575bd29741": "Медиа",
   "b03fcaabf3fbb5a4": "Показать скриншот",
   "f25f86888fdd2484": "Показать JSON специальных возможностей",
@@ -10821,7 +10821,6 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " токенов"],
   "be8f34b3eb795bd9": "Не удалось загрузить работу. Нажмите, чтобы повторить.",
   "af6bc7ae73374c91": "Загрузка истории работы",
-  "70267e0b78c1df51": "Отправьте сообщение, чтобы начать беседу.",
   "8c2d81e40e6a8454": [
     {
       "i": 1,
@@ -11077,13 +11076,13 @@
   "0a390286be34ef82": "Сохранение",
   "aa48b4d278b7fae5": "Редактируется в поле ввода",
   "49414ffb9aed57ab": "Убрать из очереди",
-  "2a8aba3f150e26a8": "Sent by Opera",
+  "2d99716780b3af87": "Sent by Opera",
   "ded43a280aed9f20": "Открыть тред",
   "7635dd64bbbe10ec": "Открыть автоматизацию",
   "6f0e108a57a89d78": "Пул-реквесты недоступны",
-  "9e8e7c2cd2eb82b2": "Update this environment's Opera server to browse pull requests.",
+  "64dfb59618ec3159": "Update this environment's Opera server to browse pull requests.",
   "9d4dd7d1d3c2c1bf": "Issue недоступны",
-  "d08c5712ef697afe": "Update this environment's Opera server to browse issues.",
+  "8dc1e3e7007d2e11": "Update this environment's Opera server to browse issues.",
   "bd992b8d589981a8": "Под контролем",
   "112aa42155af0019": "Спрашивать перед командами и изменением файлов.",
   "1d90e83ff6260ec8": "Автопринятие правок",
@@ -11282,7 +11281,7 @@
   "2a38ecc77815d9a8": "Агенты постоянно ждут, пока система освобождает память.",
   "b4d3e3d43fd03323": "Диск",
   "76e2fbdd0af19a6b": ["Свободно ", ["free"]],
-  "f1d1f9a5b7f59cbc": "Where Opera keeps its data and worktrees",
+  "a39836c3d8a8f208": "Where Opera keeps its data and worktrees",
   "8ab1235557b08956": "Выберите, что показывать",
   "f3e7ef7251a8e6f4": "Добавлено в поле ввода",
   "14f9582ca9470f21": "Задача в поле ввода. Прочитайте её и отправьте.",
@@ -11834,7 +11833,7 @@
   "75cdbffdefbbae3a": "Сверхбыстрый режим включён",
   "79c3a186139f8c86": "Быстрый режим включён",
   "a772b49a38a3db40": "Что пошло не так?",
-  "709027885a5fb956": "The agent reads Opera's logs and source here, and asks before it applies a fix or posts anything.",
+  "2a1e69749b77eada": "The agent reads Opera's logs and source here, and asks before it applies a fix or posts anything.",
   "b29e1856c4aab31f": "Эта машина",
   "275a97b4af3c6482": "Копировать команду для терминала",
   "e7588632064e0364": "Скопировано",
@@ -12209,7 +12208,7 @@
   "491887c4084c9d9a": "Не удалось отключить сервер",
   "edf6969e56e3b571": "Не удалось отключиться.",
   "bc57fdef2cf44507": ["Сервер ", ["environment"]],
-  "8ff63984e0dc0931": "server",
+  "3f335accb9f1541a": "server",
   "d64269d2c1506700": "Скрыть треды этого сервера. Снова включить можно в «Окружения».",
   "b06850d51cab5711": [["environment"], " ждёт подтверждения этого устройства"],
   "a6528cf818473317": [["environment"], " переподключается"],
@@ -12375,7 +12374,7 @@
   "5f22769ea6e0ca23": "Мобильные клиенты",
   "e3fdf96d0915cc82": "Мобильные устройства, получающие уведомления от ваших окружений.",
   "fe4e834cd36123fe": "Нет мобильных клиентов",
-  "c8c0714adfcea6cc": "Install Opera on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
+  "45279e817ab20a5b": "Install Opera on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
   "de111af2fe5653a6": "Не удалось загрузить мобильные клиенты",
   "789f6d23627d33da": "Настройки T3 Connect",
   "095fd3460c161958": "Его больше нет в вашем аккаунте T3 Connect.",
@@ -12561,13 +12560,13 @@
   "cc1b93a186ef9ecd": "Проверка исполняемого файла",
   "3d8d39f959fa89d0": "Активация установки",
   "3b60fb128c3c1e17": "Установить клиент relay?",
-  "c9b5072d6cafded9": "Opera is preparing this environment for secure access through T3 Connect.",
-  "480cd11191659b0b": "Opera needs the relay client to make this environment available through T3 Connect.",
+  "896cfea0339028cd": "Opera is preparing this environment for secure access through T3 Connect.",
+  "46181561b9379b62": "Opera needs the relay client to make this environment available through T3 Connect.",
   "6ea64dac7a097177": [["step"], " из ", ["total"]],
   "8ad71d41ce8a808e": "Прогресс установки клиента relay",
-  "ef737fb66f3532f6": "Keep Opera open while the relay client is installed.",
+  "05f5ebfc10581c7c": "Keep Opera open while the relay client is installed.",
   "0932e0330e2f409d": "Управляемый клиент relay",
-  "4eeccd0356e4f3e9": [
+  "d79b0637dbea599b": [
     "Opera will download and install version",
     " ",
     {
@@ -12621,7 +12620,7 @@
   "be40f211fbbc30c2": "Ошибка запроса проверки SSH.",
   "525b4957642458df": "Срок запроса проверки SSH истёк. Попробуйте подключиться снова.",
   "f76ea65218a25f9f": "Требуется проверка SSH",
-  "0748b4e98a656ce3": [
+  "05af82d21d0f1983": [
     "Enter the password or verification code required by",
     " ",
     {
@@ -13614,7 +13613,7 @@
     " такой адрес. Каждому приложению всё равно нужно ваше подтверждение."
   ],
   "0433d09e488ada99": ["Сначала подключитесь к ", ["environment"], "."],
-  "76b982a64c4ebbea": ["Update Opera on ", ["environment"]],
+  "4471616d0e9eba73": ["Update Opera on ", ["environment"]],
   "77270e69fabec88c": [
     "Этому устройству нужно разрешение «Просмотр relay» в ",
     ["environment"],
@@ -13653,7 +13652,7 @@
   "9ec433045537acfc": "Проверить снова",
   "88f60e3d23ebcdd8": "Проверка T3 Connect…",
   "5492129175e04f8d": "В вашем аккаунте T3 Connect закончились туннели.",
-  "d2309cfdd1ed5e89": [
+  "3c9bb5c629bb159b": [
     "Restart Opera on ",
     {
       "i": 1,
@@ -13722,8 +13721,14 @@
   "4c55f95d7bf70897": "Не удалось прочитать настройки",
   "a88b5d1676f9a308": "Подключение ещё идёт",
   "a57764994115b134": "Не удалось загрузить сохранённые настройки.",
-  "048c78245b623ab5": "Opera could not confirm this workspace.",
+  "cc1683d16b608fa9": "Opera could not confirm this workspace.",
   "cc423ba542c74378": "Перезагрузить",
+  "6b47af1a28de0642": "Studio",
+  "6ef73e9e77062285": "Format",
+  "ad66ac8ec9654aef": ["Frame ", ["index"], " of ", ["count"], ", ", ["name"]],
+  "d8ca360cfa5e87ad": "Studio",
+  "49686498cb0c6860": "Blender",
+  "7b5b0db0f7697bcf": "Ask for a reel, a short, or a clip. The agent builds it in Blender.",
   "d3552539c76d387a": "Достигнут лимит сканирования. Некоторые проекты или беседы могут отсутствовать.",
   "27e2c59b9e59f246": "Это подключение не может импортировать проекты или историю тредов.",
   "5361d09fdf72c0cd": "этот компьютер",
@@ -13815,7 +13820,7 @@
   ],
   "7f07dbeb56cf7789": ["Не удалось повторно проверить проекты. ", ["error"]],
   "37594e7aadec2c39": "Телефон",
-  "f5fab8c90d6035d7": "Opera app for iPhone and Android",
+  "f44e73bfd2ebf5f6": "Opera app for iPhone and Android",
   "d555ef79e7e50037": "Проверить T3 Connect",
   "13cf23e550bff7c3": "T3 Connect включён, но приложение не может связаться с этим компьютером.",
   "2a87380f9cfca8b4": "Вход выполнен. Откройте доступ к этому компьютеру, чтобы приложение могло к нему подключиться.",
@@ -13890,7 +13895,8 @@
     ]
   ],
   "e91952ce5869d80c": "сейчас",
-  "3a299ceaf770564b": "Welcome to Opera",
+  "70e91151fcb57443": "Welcome to Opera",
+  "98edeae3b19ad384": "A bench for TikTok, Instagram, and YouTube shorts. Agents stay on their official ACP. Start with the Blender skill.",
   "85e54785ad23f0a9": [
     "Настройка",
     " ",
@@ -13906,7 +13912,7 @@
   ],
   "216ab7514aea1d61": "Начать без агента",
   "501ce2d99da8bfd1": "Настройте одного агента, чтобы начать.",
-  "d127f565c26190a3": [
+  "4f8ea16fe1c772ee": [
     "Opera is a privacy-hardened open-source fork with product telemetry and analytics stripped out. See",
     " ",
     {
@@ -13929,7 +13935,7 @@
   "41c978af6006ea19": "Больше агентов в ACP Registry",
   "2e2db5059c528f47": "Обзор",
   "53d6f3510e1d2505": "Перенесите свои проекты",
-  "192e897dd7246780": [
+  "784d1660c666e0ca": [
     "Opera can read your ",
     {
       "i": 1,
@@ -13954,7 +13960,7 @@
       "v": "v"
     }
   ],
-  "83a2f8bf2c5a3155": "Use Opera on your phone",
+  "0c13c64253f478fc": "Use Opera on your phone",
   "37c66042ce1906da": "Отсканируйте телефоном, чтобы установить приложение.",
   "1b4364ef89b07f35": "Не удалось проверить T3 Connect.",
   "7b10d40dd15938e5": "Телефон может подключиться к этому компьютеру. Войдите в приложение с тем же аккаунтом.",
@@ -14074,7 +14080,7 @@
   ],
   "ea8745cfdf25286d": "Очистить cookie",
   "2f7b5572591cd41e": "Очистить кеш",
-  "ff6d5e073475ddc4": "Preview is only available in the Opera desktop app.",
+  "9db2ecd8dec0713d": "Preview is only available in the Opera desktop app.",
   "4c3c081c81a78125": "Выполните сопряжение этого клиента заново с доступом к предпросмотру, чтобы управлять им.",
   "62b5ae473fdf126c": ["Удалить ", ["url"], " из истории"],
   "88520f583bd9918c": "Скрыть подробности",
@@ -14143,7 +14149,7 @@
   "b0a1af4e89b4e8f3": "Не удалось снять выбранный элемент",
   "41ac21fdaa637d6d": "Аннотация сохранена без скриншота.",
   "9549a160004549ab": "Страница не загрузилась. Выбор недоступен, пока страница не отрисуется",
-  "0e6ec0078d6c7f74": "This tab is open in the Opera desktop app.",
+  "418111882b60debd": "This tab is open in the Opera desktop app.",
   "f106196e1bc1a00a": "Не удалось вынести предпросмотр",
   "0e3e43dd1a4b9723": "Плавающий предпросмотр браузера",
   "8e68e7854bab1b9f": "Закрыть вынесенный предпросмотр",
@@ -14160,12 +14166,12 @@
   "38227f5b6b4c543f": "Открыть этот промпт",
   "167cf684e9d85641": "Он откроется как черновик. Ничего не запустится, пока вы не нажмёте «Отправить».",
   "7c0f0bd5e505a698": "Открыть этот тред",
-  "4b8067c97c80bf99": "It opens in Opera if you're connected to the machine it runs on.",
+  "0f172eb7ed3c4e2a": "It opens in Opera if you're connected to the machine it runs on.",
   "cbc73ea0c2e9b6cb": "Открывает один из ваших тредов.",
   "368639f5fb5b6e49": ["Пул-реквест ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Репозиторий ", ["repository"]],
   "cd186c9e57ca07aa": ["Модель ", ["model"]],
-  "be75a472947807e8": [
+  "60e016a41689a863": [
     [
       "count",
       "plural",
@@ -14187,7 +14193,7 @@
   "60abb7032bfcfda5": "Открыть в десктопном приложении",
   "74da45ffb53c3ab1": "В этом промпте были скрытые символы, он может быть вредоносным",
   "2053d7c11214c657": "Продолжить здесь",
-  "664d646dcbbc9db3": "Get Opera",
+  "4e9faae8d226ccf1": "Get Opera",
   "d2e48075c05360e5": "Запомнить выбор",
   "c677c4eeee78cf78": "В этом промпте были скрытые символы, он может быть вредоносным",
   "19abc2b1ac4dbf6e": "Промпт добавлен по ссылке",
@@ -14208,7 +14214,7 @@
     " здесь не предлагает, поэтому используется его модель по умолчанию."
   ],
   "4b20f4873b1cf837": "Сейчас ни одна из ваших машин не может начать тред без проекта.",
-  "1453c565d6d59c7f": "This machine cannot clone from a link. Update Opera on it, or clone the repository from the command palette.",
+  "7bbb94a8ad74f156": "This machine cannot clone from a link. Update Opera on it, or clone the repository from the command palette.",
   "d15324f768b3e25e": "Клонирование началось, но проект не появился.",
   "59be9c259fa76f57": ["Клонирование ", ["repository"]],
   "1fe57bd1a1dcff23": "Откройте эту ссылку снова, когда клонирование завершится.",
@@ -15536,7 +15542,7 @@
   "a29603c0eaad2794": "Поиск пул-реквестов или label:bug",
   "15ee8bc75c1646fe": "Сначала выберите пул-реквест",
   "73b5306b70c02abc": "Загрузка пул-реквестов…",
-  "5b043bfa5e48434d": "Update your Opera servers to browse pull requests.",
+  "3da4f7d3bcb5096f": "Update your Opera servers to browse pull requests.",
   "afacf4f25b6a2a2a": [["error"], " Показаны последние загруженные пул-реквесты."],
   "0dbb6316a2cd3f42": "Обновление пул-реквестов",
   "46980a32845968e2": "Загрузка ещё",
@@ -16597,6 +16603,8 @@
   "505798f02721ab9f": "Оставлять элементы управления веткой и рабочим деревом под полем ввода после начала треда.",
   "ce581268956c79c1": "Сбросить контекст поля ввода к значению по умолчанию",
   "b5b841f1f227da08": "Показывать контекст поля ввода в активных тредах",
+  "e76a85d314eda16d": "Opera Theme Studio",
+  "0ec925a9c4d41255": "Composer pets",
   "23b9335e655cc1be": "Разархивировать",
   "da15b6249d6f5e8c": ["Разархивировать ", ["title"]],
   "ac6cda4a07280973": "Не удалось разархивировать тред",
@@ -16779,8 +16787,8 @@
   "cd5e05a529847cb4": "Не удалось открыть системные настройки. Нажмите «Разрешить» ещё раз.",
   "47fc369e9a4a7dd4": "Полный доступ к диску",
   "a7d90441942c4c42": ["Прочитать cookie ", ["browser"], " для этого импорта."],
-  "46fb5b428c4d9a4b": "Access is still required. Quit and reopen Opera if you just allowed it, then retry the import.",
-  "4aa57e4c22674ea7": "If access doesn't update after you allow it, quit and reopen Opera, then retry the import.",
+  "d14b78728e75977f": "Access is still required. Quit and reopen Opera if you just allowed it, then retry the import.",
+  "4882ddb6fe310468": "If access doesn't update after you allow it, quit and reopen Opera, then retry the import.",
   "e4955b221bd7c8ed": "Достигнут лимит профилей. Выберите существующий профиль для импорта.",
   "85ad4f28189b521f": "Откуда",
   "d61bde17529b8cf1": "Куда",
@@ -16879,7 +16887,7 @@
     " открыт, поэтому его cookie пока нельзя прочитать. Закройте его и продолжите."
   ],
   "33e46d95a6e43975": "Я закрыл(а) его",
-  "a0e114fde5a4b627": [
+  "e21b8cbfd508abcf": [
     "Let Opera read ",
     {
       "i": 1,
@@ -16887,7 +16895,7 @@
     },
     "’s cookies"
   ],
-  "ad7a8fc24c91e03f": [
+  "0a5ad5f9f44d772d": [
     "To import cookies from ",
     {
       "i": 1,
@@ -16944,7 +16952,7 @@
   "23c1cb8450787fa4": "Подготовка изменений…",
   "e5303c69b96c06dc": "Проверить изменения",
   "c2ab637b0bf64772": "Подключение к рабочему столу…",
-  "16d7362d25f1616e": "Restart Opera to finish connecting your shortcut.",
+  "c073fb88f2f3b409": "Restart Opera to finish connecting your shortcut.",
   "85474a0da7454f91": "Используйте файл настроек сочетаний вашего рабочего стола. Свой --config или NIRI_CONFIG может изменить его расположение.",
   "b62fb1454a000d47": "Используйте файл настроек сочетаний вашего рабочего стола. В Omarchy используйте свой файл привязок, а не стандартный.",
   "1fea9b88e86bfcea": ["Резервная копия: ", ["path"]],
@@ -16958,10 +16966,10 @@
   "256a718904049152": "Сочетание",
   "8e69f303e7e62311": "Нажмите сочетание клавиш. Esc — отмена.",
   "8ab8ef3dc5c9ccbe": "Будут сохранены только эти изменения. Мы сохраним резервную копию.",
-  "9ea82e5d72943ab4": "Allow Opera to read your desktop settings. You'll review any changes here before saving.",
+  "3cfeb3aced771bc3": "Allow Opera to read your desktop settings. You'll review any changes here before saving.",
   "0f3ce8b38a3b806f": "Устранение неполадок",
   "b472a7b2482b54bf": "Файл настроек",
-  "921aabd41947c4c8": "Opera also reads any files included by this file.",
+  "6c10b5d6f06454f5": "Opera also reads any files included by this file.",
   "527020f2ae8b43af": [
     "Ссылается на ",
     {
@@ -16974,7 +16982,7 @@
   "e1fcc4b74faaae02": "Удалить сочетание…",
   "efa55bbb1d3aa45e": "Проверить изменения",
   "3e02b74615e20d82": "Ручная настройка",
-  "90d3435fee522b23": [
+  "c9f0e12dcc0fc3b9": [
     "Turn capture off in Opera to stop it. Remove the shortcut from ",
     {
       "i": 1,
@@ -16991,7 +16999,7 @@
   "647aa17e2ff223b1": "Удалить подключение",
   "182883a609f139c2": "Продолжить с ChatGPT",
   "6b9b6ebc5d641bc1": "Тариф ChatGPT подключён",
-  "8735f7a23cc3c11a": "Eligible usage in Opera uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
+  "974a412fb5c981c0": "Eligible usage in Opera uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -17006,12 +17014,12 @@
   "903986a41f491101": "Could not install rom",
   "f8663e7d68b6805a": "Could not remove rom",
   "c6680c213e85cb3b": "Could not add rom to PATH",
-  "a31181610ae8645c": [
+  "8c934e92025cd6ed": [
     "Another rom at ",
     ["path"],
     " runs first in a new terminal. Remove it to use Opera's."
   ],
-  "76f24579b4a49a1e": "Run Opera's CLI as `rom` from any terminal.",
+  "8b874249cf2207a5": "Run Opera's CLI as `rom` from any terminal.",
   "497204e7b2dfae2d": [
     "Установлено в ",
     ["path"],
@@ -17137,10 +17145,10 @@
   "73e395d4cb08ad28": "Установка Codex.",
   "2d911c334e9f2a0d": "Проверка Codex.",
   "cbbe7293960a5d6f": ["Используется установленный Codex · v", ["version"], "."],
-  "6ea7eca4d45a8981": ["Managed by Opera · v", ["version"], "."],
+  "7214edeedc8144fd": ["Managed by Opera · v", ["version"], "."],
   "ce84e0c74d921247": "Используется установленный Codex.",
-  "101cfe73668f6af8": "Managed by Opera.",
-  "c7b43ec6ff733f22": "Opera downloads and manages Codex for you.",
+  "348c7e813f14d458": "Managed by Opera.",
+  "63812a187c8382de": "Opera downloads and manages Codex for you.",
   "66f98835467ce801": "Завершение входа...",
   "222f13f4adfb81ed": ["Продолжите как ", ["email"], " на OpenAI."],
   "ba40572040ee5f0f": "Завершите вход в браузере.",
@@ -17160,7 +17168,7 @@
   "9556324c52e143d4": "Настройка Codex",
   "564d9e9e3de4ea8d": "Не удалось прочитать статус настройки Codex. Переподключитесь и повторите попытку.",
   "9a12ec418f919ea5": "Путь к исполняемому файлу",
-  "7beb7b8cb9550196": "Selected by Opera.",
+  "036d1cf5e0d47698": "Selected by Opera.",
   "5154ad8f04662671": "Путь к исполняемому файлу Codex",
   "3dade534f028d632": "Не удалось прочитать путь среды выполнения",
   "9fe8ab688d5a67b8": "Путь CODEX_HOME",
@@ -17186,7 +17194,7 @@
   "71adc93e24141120": "Проверка...",
   "adb02e7b08c65a4a": "Продолжить с ChatGPT",
   "ad6392ce4488c5dc": "Использовать существующий CLI",
-  "a8e5b7aedbee930b": "If sign-in doesn't return to Opera, paste the URL from the final localhost page.",
+  "189387cebfdfb796": "If sign-in doesn't return to Opera, paste the URL from the final localhost page.",
   "90f46dbf8782cfde": "Подключить",
   "2c2103f711ffceb5": "Попробуйте войти в браузере",
   "f2400365e53495c3": "Другие способы подключения",
@@ -17336,7 +17344,7 @@
   "4b3ae2362abf9fda": "Бэкенд WSL",
   "40054beb65cb31c5": "(по умолчанию)",
   "d239ed7c6e542da6": "Только WSL",
-  "081fdbeb221ea26e": "Run only the WSL backend. Opera restarts when this changes.",
+  "8baafcc66f71c813": "Run only the WSL backend. Opera restarts when this changes.",
   "ba3bf51fa2a6ae22": "Запускать только WSL",
   "6a8d63ab52d247dd": "Использовать Tailscale Serve, чтобы открыть этот бэкенд по HTTPS-адресу MagicDNS.",
   "98d6a6eacdf5ff2b": "Включить HTTPS через Tailscale",
@@ -17363,8 +17371,8 @@
   "a353886ba6693ab7": "Авторизованные клиенты",
   "320abbac2c297ca3": "Включить сетевой доступ?",
   "e3f8e8aa11137a18": "Отключить сетевой доступ?",
-  "bffaae1d92d7728a": "Let your other devices connect to Opera over the network. Pair devices to give them access. Opera will restart.",
-  "f2f03b60d4c9ad15": "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. Opera will restart.",
+  "96613cf5192b3f20": "Let your other devices connect to Opera over the network. Pair devices to give them access. Opera will restart.",
+  "dbb3f747043f7c83": "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. Opera will restart.",
   "cbe80eca0e698d0a": "Перезапустить и включить",
   "2628614d596fcd69": "Перезапустить и отключить",
   "a2d5eb6f5a1d67ea": "Отключить WSL и вернуться к Windows?",
@@ -17373,12 +17381,12 @@
   "25514bc3306419ab": "Запустить бэкенд WSL",
   "05274816cd0b8669": "Запускать только бэкенд WSL?",
   "c3e67c8230a47a12": "Снова включить бэкенд Windows?",
-  "1b3cb80558e92d7e": "Opera will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
-  "b79fe49019a11b22": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Opera until you re-enable WSL.",
-  "17d621e1ad9ea076": "Opera will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
+  "016c0b9fa8374342": "Opera will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
+  "0eb26d879c80dd9f": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Opera until you re-enable WSL.",
+  "b28dca260d837c04": "Opera will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
   "bf5ef5a44a36a059": "Запускать бэкенд WSL вместе с бэкендом Windows или остановить Windows и использовать только WSL? Это можно изменить позже в настройках.",
-  "11f9a456966db74b": "Opera will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
-  "399b8c90b6c36360": "Opera will restart and bring the Windows backend back up alongside WSL.",
+  "c36a87152f48dcdf": "Opera will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
+  "5733c9b0cd85df38": "Opera will restart and bring the Windows backend back up alongside WSL.",
   "033c5775e5fb5b00": "Только WSL",
   "c920939b5c6dd8af": "Оба бэкенда",
   "81c78109f4ae0e38": "Переключиться на Windows",
@@ -17407,10 +17415,10 @@
   "5efa21c55ba2ac54": "Это подключение может создавать ссылки доступа, но не может просматривать авторизованных клиентов.",
   "40335d08877bc746": "Применение…",
   "84fc63fcbcce915e": "Отключить HTTPS через Tailscale?",
-  "068b0fec967e491f": "Opera will restart the local backend without Tailscale Serve.",
+  "391c96d9b1a0cb14": "Opera will restart the local backend without Tailscale Serve.",
   "336b538d6e55ed78": "Перезапуск…",
   "cd7ad8d91a063d09": "Настроить HTTPS через Tailscale?",
-  "f45015ddd231e0c8": "Opera will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
+  "863ec3d28ce10662": "Opera will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
   "2a0148ea9068a814": "Порт HTTPS",
   "7f4f2ba57d3d1c76": "Введите порт от 1 до 65535.",
   "82af9c66caf2f40c": "HTTPS-адрес",
@@ -17468,13 +17476,9 @@
   "60edca873aeab5aa": "В этих базах данных ещё занято место, освобождённое очисткой истории. Чтобы вернуть его, выполните команду на каждой машине. Она перезапускает фоновую службу. Если окружение размещено в десктопном приложении, сначала закройте его.",
   "63e94f9165c2d8be": [["amount"], " в ", ["environment"]],
   "5e566004b35a229c": ["Освобождение ", ["amount"], " в ", ["environment"]],
-  "49f929c3f41beee2": ["Opera there restarts and is back in about ", ["minutes"], " min."],
+  "16ac5fa9f19f2734": ["Opera there restarts and is back in about ", ["minutes"], " min."],
   "891e6a0042a5823d": ["Не удалось освободить место в ", ["environment"]],
-  "9f34d32a1c0932f5": [
-    "Restarts Opera there. It will be offline for about ",
-    ["minutes"],
-    " min."
-  ],
+  "d4fb4d89414e2aa2": ["Restarts Opera there. It will be offline for about ", ["minutes"], " min."],
   "127d03b4d22e1c7e": ["Последняя попытка не удалась: ", ["reason"]],
   "2b083cdcf213ce2f": "Освободить",
   "32441d85d8403ba4": "Копировать команду",
@@ -17491,7 +17495,7 @@
     },
     "?"
   ],
-  "c9ae90b5bb4609b5": [
+  "d24bf379c5addd2f": [
     "Opera on ",
     {
       "i": 1,
@@ -18150,9 +18154,9 @@
   "82af8a0e0d14fc69": "Свой URL поиска",
   "31d7676b713825e4": "Укажите %s на месте поискового запроса.",
   "a34a786b38317a5a": "Введите URL http или https, содержащий %s. До этого поиск идёт через DuckDuckGo.",
-  "907442c8100fc658": "Clicking a pull request link opens it in Opera. Turn off to open pull request links like any other link, on your git host.",
-  "0584eff0e7eb4fde": "Reset open pull requests in Opera to default",
-  "6bf0d79ae5ae9ba7": "Open pull requests in Opera",
+  "d1eb665ffd952b54": "Clicking a pull request link opens it in Opera. Turn off to open pull request links like any other link, on your git host.",
+  "e76a69cb13966052": "Reset open pull requests in Opera to default",
+  "9c53ada86f18714c": "Open pull requests in Opera",
   "62017ef7b25bf4cd": "Настройки устройств сохранены не во всех окружениях",
   "1fa14cc049b3d8bc": ["Не удалось обновить ", ["environments"], "."],
   "b54d5742ca89d371": "Обновить",
@@ -18377,7 +18381,7 @@
   "0d1271defa812dae": "Открыть keybindings.json",
   "ba861fd9cbf4595e": "Подключите окружение, чтобы менять сочетания клавиш.",
   "d2579ef5c9a5da83": "Это подключение может просматривать сочетания клавиш, но не менять их.",
-  "510014de29ef88f4": "Opera does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
+  "7637496e84191483": "Opera does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
   "be1f3ea0fa490562": "Если подходят оба условия, побеждает последнее подходящее сочетание.",
   "bc73d7a0c9ccc021": "Исправьте выражение выше, чтобы продолжить визуальное редактирование.",
   "7189314b73d9fe61": "Не назначено",
@@ -18389,8 +18393,8 @@
   "67b629d0f2dcabdb": "По моему запросу",
   "7649181bd2173f19": "Автоматически",
   "7c4cf73f84823fb6": "Agents send no remote feedback.",
-  "55874a2048d132cc": "When you ask, agents show you a short report about Opera before sending it if you approve.",
-  "c1a3142c1831edea": "Agents also report Opera problems they hit on their own, such as a tool that failed.",
+  "f58efa7eb49c5e87": "When you ask, agents show you a short report about Opera before sending it if you approve.",
+  "3afbfbc7cd363a77": "Agents also report Opera problems they hit on their own, such as a tool that failed.",
   "9d32746c0e493ffb": "Бета",
   "305873990baf4738": "Группирует треды боковой панели по папкам проектов. Закреплённые треды остаются наверху, а отложенные и разобранные — под папками.",
   "ccc1e5c173b087a2": "Простая боковая панель (группировка по проектам)",
@@ -18432,7 +18436,7 @@
     },
     ". Пока выключено, по привязке ничего нового не запускается; запущенные задачи завершатся."
   ],
-  "0325572a967ce43c": [
+  "39bde9cd64b67000": [
     "Let the Device panel lease simulators and emulators from your own",
     " ",
     {
@@ -18454,7 +18458,7 @@
   "b20c269e7ad96f42": "Агент там никогда не получает больше доступа, чем в своём режиме здесь. Без полного доступа он может менять только треды, запущенные через эту привязку, но не собственные треды, проекты или настройки той машины.",
   "6ae265d3fb660da8": "Не удалось загрузить привязанные окружения",
   "0b6c86f601844b68": "Нет привязанных окружений",
-  "44e4b6e6e98e5ff5": "Link another machine running Opera, such as a VPS, so agents here can launch and drive threads there.",
+  "5488b45fb8954eae": "Link another machine running Opera, such as a VPS, so agents here can launch and drive threads there.",
   "193ef0f7d070bed2": [["via"], " не удалось получить код сопряжения от ", ["target"]],
   "bd3cdefd7c725f7f": "Введите её адрес и код сопряжения с неё.",
   "0e731b3862330fb5": "Не удалось привязать окружение",
@@ -18479,7 +18483,7 @@
     " тоже завершится, если он ответит."
   ],
   "0c2beb684fd0c722": [["label"], " не ответил"],
-  "157c85d40565d500": [
+  "b0ad4a33ac4bb846": [
     "Revoke \"Opera · …\" in ",
     ["label"],
     "'s Sharing & access to end the session there too."
@@ -18593,13 +18597,13 @@
   "0437f14dc850d81d": ["Приоритет нагрузки для ", ["environment"]],
   "a49a651079f9664d": "Новые треды в общих проектах запускаются на машине с наибольшим запасом CPU и памяти с учётом приоритета каждой машины.",
   "eee9cceb562f819c": "Не удалось изменить эту настройку.",
-  "391279e0afe10b26": "Run agents on this computer. Turn off to use Opera only with remote environments.",
+  "e6885084f5783ee3": "Run agents on this computer. Turn off to use Opera only with remote environments.",
   "6dae9abc78e31699": "Выключено. Агенты работают только в удалённых окружениях.",
   "c876a52d35e9bda6": "Локальное окружение",
   "98f22d2462790e6b": "Выключить локальное окружение?",
   "b0923967c1b81c03": "Включить локальное окружение?",
-  "8de5c38078be47f7": "Opera will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
-  "a19a64f50f3e74d9": "Opera will restart and start running a server on this computer again.",
+  "07c0b00bc419b8d8": "Opera will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
+  "98316fffe5c3305e": "Opera will restart and start running a server on this computer again.",
   "ad4c0dc7cb149010": "Перезапустить и выключить",
   "6cf55bab5d92fa90": "Перезапустить и включить",
   "cf6dd5eb5d624b4b": "Микрофоны, предпочтительные первыми",
@@ -18630,7 +18634,7 @@
   "9c44d877725e13a7": "Подключайтесь к серверу с телефона или планшета.",
   "a70037f5ab490816": ["Ссылка на ", ["store"]],
   "cdcdc54a444a3636": "Отсканируйте камерой телефона.",
-  "65b07d5264702445": [
+  "1ca95f1e4bfe547e": [
     "We do not recommend managing multiple ",
     {
       "i": 1,
@@ -18644,7 +18648,7 @@
       "c": "More info"
     }
   ],
-  "944b22f4223cec03": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Opera is open.",
+  "cd4c3c98bde39225": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Opera is open.",
   "8f3543ce0f2efc8f": "Для уведомлений нужен поддерживаемый браузер с HTTPS или десктопное приложение. Режим «Только звук» по-прежнему доступен.",
   "ef17f1556922239b": "Уведомления недоступны в этом браузере. Режим «Только звук» по-прежнему доступен.",
   "9ee6f063bf6f5ed6": "Разрешите уведомления в настройках браузера или системы, затем снова выберите этот вариант. Режим «Только звук» по-прежнему доступен.",
@@ -19118,7 +19122,7 @@
   "49c842ce00271970": "Путь к исполняемому файлу Kiro CLI.",
   "8c50f508a32ef536": "Путь к исполняемому файлу Muse Code в этом окружении. Войдите командой muse login на этом хосте.",
   "55c5e772a15a272b": "Путь к исполняемому файлу OpenCode.",
-  "09d6359fa41cbcd4": "Leave blank to let Opera spawn the server when needed.",
+  "35f3b7184e74f3bc": "Leave blank to let Opera spawn the server when needed.",
   "85ed7d87f9d82e97": "Хранится на хосте отдельно.",
   "05100e67460b0231": "Путь к исполняемому файлу агента Pi.",
   "0cd1d572e8d4d0de": "Дополнительные аргументы CLI, передаваемые pi --mode rpc при запуске сеанса.",
@@ -19236,7 +19240,7 @@
   "d0e96f3fe761fab8": "Свой эндпоинт API",
   "8666717172688da8": "Проверка статуса провайдера",
   "e855a298a345f695": "Ожидание сведений об установке и аутентификации от сервера.",
-  "403ce5a3fc3b0859": "This provider is installed but disabled for new sessions in Opera.",
+  "7943e23a0fd48ace": "This provider is installed but disabled for new sessions in Opera.",
   "0e32cc7d63961210": "Не найден",
   "f07b905ec4f8c3cb": "CLI не найден в PATH.",
   "08edaeb8f59af541": ["Не аутентифицирован · ", ["method"]],
@@ -19523,7 +19527,7 @@
   "62af7bbbac72b205": "T3 Connect включён. Доступность ещё не проверена.",
   "fecead165d17a845": "T3 Connect рассинхронизирован. Это окружение привязано только для публикации активности агентов, поэтому другие устройства не могут подключиться. Включите T3 Connect, чтобы это исправить.",
   "96c9afd98d0a44c0": "Это окружение удалено из T3 Connect. Выполните `t3 connect link` на хосте, чтобы привязать его снова.",
-  "3041a312a59b2d03": "Run `t3 connect link` on the host, then restart Opera there.",
+  "637a64f3f77980c8": "Run `t3 connect link` on the host, then restart Opera there.",
   "6e2e0ba1e1976ebf": "Войдите, чтобы отправлять активность в мобильные уведомления и Live Activities.",
   "ca17332d83eb1bd3": "Отправлять активность в мобильные уведомления и Live Activities без T3 Connect.",
   "d7034d415686736e": "Публиковать активность агентов в мобильные клиенты",
@@ -19665,7 +19669,7 @@
   "4f24fa4f183c947d": "Недопустимый интервал",
   "20ff7cde5d7004c3": "Введите интервал не меньше одной минуты.",
   "5e234c337a1af33b": "«Один раз» здесь недоступно",
-  "c3cecc1e5b1cd4af": "This environment runs an older Opera. Update it to schedule a one-time task, or pick another schedule.",
+  "8b448f18ab5d2c0a": "This environment runs an older Opera. Update it to schedule a one-time task, or pick another schedule.",
   "99799e968e7056d2": "Требуется путь к копии",
   "cab08d42617e77cc": "Введите путь к копии, в которой нужно выполнять задачу.",
   "e9cb2528597b7ea5": "Не удалось сохранить запланированную задачу",
@@ -19782,7 +19786,7 @@
   "12036a935185b94f": "Подключите окружение, чтобы сохранить эту настройку.",
   "a13bf104e9658b64": "Подключите выбранные копии или обновите их окружения, чтобы сбросить это переопределение.",
   "ccbf9b85953438d9": "Подключите окружения, чтобы сбросить эти переопределения.",
-  "337d227d3d9b52e2": "This environment does not support this setting. Update Opera on it.",
+  "c5b361610dbd14c8": "This environment does not support this setting. Update Opera on it.",
   "defe064067aaf23a": "Секрет сохранён; введите новое значение, чтобы заменить",
   "baae238d32303934": "Не задано",
   "7b421fa00833aeca": "Введите имя.",
@@ -19818,7 +19822,7 @@
   "64f4418aeb64d5dc": "Добавьте аккаунт 1Password, затем выберите его как источник переменной провайдера.",
   "89f807b5e63060fe": "Показать или скрыть аккаунт",
   "c65abbd37077ac5b": ["Неподдерживаемый провайдер (", ["kind"], ")"],
-  "13db3f2f9a7a51cf": [
+  "4355e9a5301b36eb": [
     "Update Opera on ",
     {
       "i": 1,
@@ -20176,8 +20180,8 @@
   ],
   "f21837892a7c1322": "Смотрите своих агентов, импортируйте проекты и настройте телефон.",
   "614508f40e52c9a3": "Privacy & open source",
-  "f45132835a468508": "Opera is a privacy-hardened open-source fork with product telemetry, analytics, and crash reporting stripped out. No usage data is collected.",
-  "aad576c68e1504e1": "MIT open-source license and notices for dependencies, assets, and optional tools used by Opera.",
+  "30b0b3bbf9cc00e4": "Opera is a privacy-hardened open-source fork with product telemetry, analytics, and crash reporting stripped out. No usage data is collected.",
+  "e9facec0830ec39d": "MIT open-source license and notices for dependencies, assets, and optional tools used by Opera.",
   "e39a57514be028e9": "Ревью",
   "7c0512387c3a42ea": "Стабильный",
   "3476687eaa175b32": "Nightly",
@@ -20824,7 +20828,7 @@
   "7c4ba57761477cff": "Не удалось разрешить захват текста приложения",
   "f39eb68f8fe1edc6": "Не удалось проверить это сочетание.",
   "33de3826e1268c6a": "Нажмите сочетание клавиш. Esc — отмена.",
-  "6917ead35b9c39f1": ["Opera already uses this for \"", ["command"], "\"."],
+  "9d43f5a862482237": ["Opera already uses this for \"", ["command"], "\"."],
   "eb34ce091b425e55": "Проверка сочетания…",
   "8babdbdd84de9c84": "Готово к сохранению.",
   "3f6cbae9912730a2": "Попробуйте сочетание вроде Ctrl+Shift+2.",
@@ -20862,7 +20866,7 @@
   "2d192f49e02b8859": "Доступ",
   "17c269657b2c23a1": "Сочетание",
   "1815b62081d354ef": "Установите расширение",
-  "a22edbc874b58219": "The Opera GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
+  "ef0c64ae65a9ac1b": "The Opera GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
   "08a52827eb121ee5": "Расширение установлено",
   "82803d4b15897dd5": "Сохраните работу, затем выйдите из системы и войдите снова. Настройка продолжится здесь.",
   "7fa9827113b721e0": "Обновите расширение",
@@ -20870,13 +20874,13 @@
   "c0b46f14d6e28750": "Разрешите расширения GNOME",
   "18d968335ebca0e2": "Откройте GNOME Extensions, включите расширения и проверьте снова.",
   "9f3f07294dea7d56": "Включите расширение",
-  "71fbe589fcede290": "Enable Opera SnapShots to start capturing windows.",
+  "6a7c0c3460209485": "Enable Opera SnapShots to start capturing windows.",
   "a89203266254bb69": "Захват готов",
   "f9e09253d998c3a3": "Теперь выберите сочетание клавиш.",
   "76a265aaea458a65": "Автоматический захват недоступен",
   "a34017c7bb90d72b": "Используйте «Сделать снимок» в палитре команд, чтобы выбрать окно.",
   "9368ba432b822921": "Не удалось настроить расширение",
-  "c5702d86e351dad6": "Check Opera SnapShots in GNOME Extensions, then try again.",
+  "c077b627d28635f8": "Check Opera SnapShots in GNOME Extensions, then try again.",
   "b330a212b79494e3": "Попробуем ещё раз",
   "b2ade4e31e35e148": "Не удалось проверить снимки. Попробуйте снова, чтобы продолжить.",
   "40ad1b4baf743921": "Проверить доступ к захвату",
@@ -20885,7 +20889,7 @@
   "0cc7fef8947a1735": "Переустановите помощник захвата и проверьте снова.",
   "09b4a36d585552d2": "Обновите помощник захвата",
   "b360e6afc4560223": "Разрешите снимки",
-  "7136f2e313dfc1bc": "Opera's capture helper lets you capture other apps and return to your draft. It's included with Opera.",
+  "0d846a536118a100": "Opera's capture helper lets you capture other apps and return to your draft. It's included with Opera.",
   "1c17416799e52ded": "Выбирать окно каждый раз",
   "83c414f0c86928ae": "Ваша среда рабочего стола не поддерживает автоматический захват. Окно для захвата нужно будет выбирать вручную.",
   "f23678ed61f02362": "При первом захвате система может запросить разрешение.",
@@ -20916,7 +20920,7 @@
   "065d4e8c98bf7fd1": "Переустановить помощник",
   "96f626130ea0ccc5": "Захват требует внимания. Вернитесь, чтобы проверить доступ.",
   "435b1ca4e061c17d": "Не удалось завершить этот шаг. Попробуйте снова или загляните в раздел «Дополнительно».",
-  "284f0e5846a6b28f": "Included with Opera. No download needed.",
+  "d07ddf5223a14760": "Included with Opera. No download needed.",
   "e67452f247cc5272": "Отключить расширение",
   "199401965e68b97b": "Удалить помощник захвата",
   "1da20f6040c60f86": [
@@ -21761,7 +21765,7 @@
   "2d5c2ae988aab0e2": "Недопустимый файл темы.",
   "e0dba26c06830eb7": "Выбрать файлы",
   "7a0519cb192a9918": "Чтение…",
-  "189919c50f4abb63": "Drop Opera or VS Code .json files",
+  "730f66904be18d68": "Drop Opera or VS Code .json files",
   "d9b33fc9ec6e71e5": "Добавить тему",
   "bd980445dcea2bc1": "или импортируйте файл",
   "00980f2deaad3a4c": "JSON темы",
@@ -21979,7 +21983,7 @@
   ],
   "203b0c7de6b8a59b": ["Переключиться на ", ["label"], "?"],
   "b12bea69716ccd10": "Обновления этого приложения здесь отключены, поэтому для переключения переустановите его самостоятельно.",
-  "3e7c56b0cc3112ef": "If Opera does not reopen after it restarts, open it again.",
+  "ae2d46a8349a0681": "If Opera does not reopen after it restarts, open it again.",
   "af1ffbe630449b72": ["Переключиться на ", ["label"]],
   "3f2a49a89d19f97d": [
     "Переключиться на ",
@@ -22188,7 +22192,7 @@
   "c7dc5fc7033b8b8f": "Ветки",
   "2fbd421139ce3c29": "Назад",
   "c4828c33d09ed09c": "Вперёд",
-  "9ef08197a065331e": "Opera home",
+  "5b72c1059c8a9816": "Opera home",
   "b1b6544a2908aef6": "Issues",
   "883cb1fd1467ce6f": "Использование",
   "aba2fe3ecdb4e1ed": [
@@ -22210,7 +22214,7 @@
   "559c03ba240f117f": "Сервер этого компьютера ещё не подключён",
   "4f9941ad8ed5c541": "Попробуйте снова после подключения.",
   "9a31dcf7a4717ebd": ["Не удалось добавить «", ["name"], "»"],
-  "f4355aec1ec94c48": "Opera could not read the folder's path.",
+  "982af4c7a091bbb8": "Opera could not read the folder's path.",
   "975137f883225ea8": "Проектами могут быть только папки",
   "b1334089f58d4000": "Перетащите файлы на тред, чтобы прикрепить их.",
   "ba96aa0a018ba351": "Перетащите папки, чтобы добавить проекты",
@@ -22268,7 +22272,7 @@
   "20de429f218cecde": [["name"], " перегружен"],
   "cc68f10e6c5a1150": "Агенты постоянно ждут, пока система освобождает память, и могут перестать отвечать. Остановка самого крупного агента поможет остальным.",
   "86bfd4007360f1b2": "Когда диск заполнится, агенты начнут завершаться с ошибкой. Удалите ненужные рабочие деревья.",
-  "8c79ea8115d08be4": [
+  "893dfa8b517859eb": [
     ["free"],
     " left where Opera keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
   ],
@@ -22502,7 +22506,7 @@
       "v": "v"
     }
   ],
-  "0a6825223e94861a": "update Opera on that machine",
+  "c8d4cc800740cb22": "update Opera on that machine",
   "4a537961b4c9ed6d": "не подключено",
   "b65827a0bb2842d9": "нужно обновить вручную",
   "034c3b83bc55849a": ["на канале ", ["channel"]],
@@ -22885,7 +22889,7 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Не вернулся через ", ["minutes"], " мин"],
   "2d7f09fb99b5c4a9": "Обновление не применилось",
-  "180e96dbcc8576e4": [
+  "75fcfaa0cbe3d1bd": [
     "Opera is still on ",
     ["current"],
     ". Install ",
@@ -22918,13 +22922,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", шаг ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", шаг ", ["number"]],
   "8d802467f2a7f93b": "Показывать использование агентов?",
-  "adb8e4c1a49ad710": "Opera reads these from each agent, system-wide. Pick which agents to allow.",
+  "2f0e94c29c7728c9": "Opera reads these from each agent, system-wide. Pick which agents to allow.",
   "d0eb90f0a42166b7": "Не разрешать",
   "c23c1f8ee3808edb": "Разрешить",
   "bdce0ad68690fdc1": "Читает историю сеансов, а также данные входа, чтобы привязать лимиты к вашему аккаунту и узнать у Anthropic ваши кредиты сброса.",
   "693a46777fff9c2c": "Читает базу данных использования, а также ключ Go, чтобы узнать у OpenCode ваши лимиты Go.",
   "53e3445f40979e50": "Читает историю разговоров.",
-  "bafd4ee2bfc5be5e": "Asks Grok Build for your account's usage, using the API key you gave Opera.",
+  "d1b3bef0e29f1c7f": "Asks Grok Build for your account's usage, using the API key you gave Opera.",
   "dd05e52097323d6a": "Читает историю сеансов.",
   "5012753505e77a68": "Ввод",
   "28b61d66af6934a2": "Чтение кеша",
@@ -23659,7 +23663,7 @@
   ],
   "5b89593fcd070edf": "возможно, завис",
   "11dd359b78813cb2": "Навигационная цепочка воркфлоу",
-  "3c2946ce4b521702": "Environment",
+  "8f9785ee40709c83": "Environment",
   "1cc2901cea59419c": "Как показывать воркфлоу",
   "5a91caa9e89d9378": "Определения",
   "97c2f81dfd3f97c7": "Воркфлоу выключены",

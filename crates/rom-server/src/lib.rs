@@ -6,6 +6,7 @@ pub mod error;
 pub mod http;
 pub mod mcp_backend;
 pub mod state;
+mod studio;
 pub mod ws;
 
 use axum::Router;

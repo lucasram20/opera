@@ -16,10 +16,10 @@
   "ece7c59acc26a52f": "Resolving deltas",
   "72ff7998c0bc5796": "Checking out files",
   "f999afca00c8768e": "Stalled",
-  "d2b40ea13cba49ae": [["organization"], " manages Opera updates."],
+  "d2b40ea13cba49ae": [["organization"], " manages Romulus updates."],
   "1e6bf6547a0ccd3e": [
     ["organization"],
-    " manages Opera updates. Only stable releases can be installed."
+    " manages Romulus updates. Only stable releases can be installed."
   ],
   "78f24f0bffc911e5": [["organization"], " limits threads to Supervised."],
   "3d01047596ba4f86": [["organization"], " limits threads to Auto-accept edits."],
@@ -48,7 +48,7 @@
   "173fdc5b4643db9d": "Not installed on this machine.",
   "844111bf06abda7b": "Needs Keychain access to read its cookies.",
   "5200d1e06ba2b6af": "No encryption key in your Keychain. Sign in to that browser once, then retry.",
-  "6ed66607f84c9f00": "Give Opera Full Disk Access in System Settings → Privacy & Security, then retry.",
+  "6ed66607f84c9f00": "Give Romulus Full Disk Access in System Settings → Privacy & Security, then retry.",
   "0014fd338f658c7e": "Quit the browser first so its cookie database can be read.",
   "a9c9b92f663fa340": "Importing from this browser isn't possible on this platform.",
   "d8429a8868b599d8": "The system keyring could not be accessed. Make sure your desktop keyring is running and unlocked, then retry.",
@@ -2577,22 +2577,22 @@
     "."
   ],
   "255ea64d4b0970c0": [
-    "This client requires a newer server. Update Opera on ",
+    "This client requires a newer server. Update Romulus on ",
     ["host"],
     " to connect."
   ],
   "061db4286660c980": "This device is offline",
   "7ada273df5553bca": "This device is still loading its T3 Connect sign-in",
   "bc1e9f13486ec3a5": [["host"], " is waiting for someone to approve this device"],
-  "0bf91bf17bf75412": [["host"], " runs an older Opera"],
+  "0bf91bf17bf75412": [["host"], " runs an older Romulus"],
   "1264a8595d7f54c0": "This device's clock is off",
   "7f1fbbeca06af652": [["host"], " is not linked to your T3 Connect account"],
   "a74cb03733de05dd": "T3 Connect returned an error",
   "9cb566bb725d2984": [["host"], "'s tunnel is still being set up"],
   "57dea97fc7fb406f": ["T3 Connect is not turned on for ", ["host"]],
   "ec84381209552a7a": [["host"], "'s tunnel is offline"],
-  "8d128305835d6771": ["Tunnel works, but Opera on ", ["host"], " did not answer"],
-  "be5958a6340cfaf3": ["Opera on ", ["host"], " sent an unexpected answer"],
+  "8d128305835d6771": ["Tunnel works, but Romulus on ", ["host"], " did not answer"],
+  "be5958a6340cfaf3": ["Romulus on ", ["host"], " sent an unexpected answer"],
   "1eaee247ae41504e": [["host"], "'s tunnel address did not resolve"],
   "e10f24b8aaffb6cc": ["Secure connection to ", ["host"], "'s tunnel failed"],
   "89afd6fd3f7e1da0": [["host"], "'s tunnel refused the connection"],
@@ -2602,16 +2602,16 @@
   "c987a6d0235cc6c4": "This device can't reach T3 Connect",
   "8f820ec6dbabefd2": ["This device can't reach ", ["host"], "'s tunnel"],
   "5ec39810fe974f5c": ["T3 Connect could not reach ", ["host"], "'s tunnel"],
-  "33f62e825054dad2": ["Opera on ", ["host"], " did not accept this device"],
-  "2f5a1c5bbc050254": ["Opera on ", ["host"], " did not answer"],
+  "33f62e825054dad2": ["Romulus on ", ["host"], " did not accept this device"],
+  "2f5a1c5bbc050254": ["Romulus on ", ["host"], " did not answer"],
   "bb54c41bcdcd711b": [
     "On ",
     ["host"],
     ", check Settings > Sharing & access or run `t3 connect status`."
   ],
-  "64b617c31a8d3396": "Connect this device to the internet. Opera reconnects on its own.",
-  "8968cae7d2734d04": "Wait a moment. Opera retries on its own.",
-  "28bcfa249d0eb600": "If it keeps waiting, reload or restart Opera on this device.",
+  "64b617c31a8d3396": "Connect this device to the internet. Romulus reconnects on its own.",
+  "8968cae7d2734d04": "Wait a moment. Romulus retries on its own.",
+  "28bcfa249d0eb600": "If it keeps waiting, reload or restart Romulus on this device.",
   "d8acbd125d2486c5": [
     "On a device already connected to ",
     ["host"],
@@ -2625,7 +2625,7 @@
     ", open Settings > Sharing & access and approve this device."
   ],
   "f3e316ff9ac84c8f": ["Or run `t3 auth connect-device approve ", ["code"], "` on ", ["host"], "."],
-  "8f0428d0171a3dae": ["Update Opera on ", ["host"], "."],
+  "8f0428d0171a3dae": ["Update Romulus on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Turn on automatic date and time on this device and on ",
     ["host"],
@@ -2637,18 +2637,18 @@
     ["host"],
     ", open Settings > Sharing & access and turn T3 Connect on."
   ],
-  "019b5cb0059fcdb1": "Wait a minute. Opera retries on its own.",
-  "44c69a67f423951e": "Wait a few minutes. Opera retries on its own.",
+  "019b5cb0059fcdb1": "Wait a minute. Romulus retries on its own.",
+  "44c69a67f423951e": "Wait a few minutes. Romulus retries on its own.",
   "e3f82d69d5f4af68": "If it keeps failing, copy the diagnostics and report it.",
-  "ab98f7b3dfe590d7": ["Make sure ", ["host"], " is awake and Opera is running on it."],
+  "ab98f7b3dfe590d7": ["Make sure ", ["host"], " is awake and Romulus is running on it."],
   "39eb7a38b5f05efa": [
     "A VPN or Tailscale exit node on ",
     ["host"],
     " can block the tunnel (port 7844). Turn it off or allow the tunnel."
   ],
-  "91a46aff138b4dad": ["Open or restart Opera on ", ["host"], "."],
+  "91a46aff138b4dad": ["Open or restart Romulus on ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Make sure ", ["host"], " is awake and online."],
-  "221f9747cc76c861": "Restart Opera on this device.",
+  "221f9747cc76c861": "Restart Romulus on this device.",
   "a06bdd94d9a766d7": [
     "If it keeps failing, remove ",
     ["host"],
@@ -2666,11 +2666,11 @@
     ["host"],
     "."
   ],
-  "c1655781d9acece3": ["Make sure Opera is running on ", ["host"], "."],
+  "c1655781d9acece3": ["Make sure Romulus is running on ", ["host"], "."],
   "908211dc25baaa25": "Retry. If it keeps failing, copy the diagnostics.",
   "d794ec1b0592d85a": "This device",
   "febd60fc49e52e52": [["host"], " tunnel"],
-  "36a3afccf15a70e1": ["Opera on ", ["host"]],
+  "36a3afccf15a70e1": ["Romulus on ", ["host"]],
   "19525502f7f9d83d": "Cause",
   "142615b813f083e3": "HTTP status",
   "5097e97ca9105f0b": "Attempts",
@@ -2685,7 +2685,7 @@
   "f5ab5f07f6647836": ["Connection profile ", ["connectionId"], " is unavailable."],
   "1b71a62f4551088c": ["Connection credential ", ["connectionId"], " is unavailable."],
   "98c0a033d76176ad": [
-    "This address now runs a different Opera install (",
+    "This address now runs a different Romulus install (",
     ["actual"],
     ", not ",
     ["expected"],
@@ -2712,7 +2712,7 @@
     ],
     ")."
   ],
-  "cd51085608a8b12d": ["Opera on ", ["host"], " was too busy to answer."],
+  "cd51085608a8b12d": ["Romulus on ", ["host"], " was too busy to answer."],
   "8abbb805af80b2a5": "The pairing details are invalid.",
   "f0d1a3ad1f6a872f": [
     "That address reaches ",
@@ -2723,8 +2723,8 @@
   "78b74c9039fcde9a": "Only saved bearer environments can be edited.",
   "3aebd53b885b54da": "The saved bearer credential is unavailable.",
   "91944040850cf263": "Environment label cannot be empty.",
-  "caa351b3dd28859d": ["Update Opera on ", ["host"], " manually; it cannot update itself."],
-  "9d6394be4603ac48": [["host"], " did not come back on a compatible Opera version."],
+  "caa351b3dd28859d": ["Update Romulus on ", ["host"], " manually; it cannot update itself."],
+  "9d6394be4603ac48": [["host"], " did not come back on a compatible Romulus version."],
   "967e098b5f1cd486": "Available",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Connecting...",
@@ -2850,7 +2850,7 @@
   "95690dfe04bff138": ["Relay encountered an internal error (", ["reason"], ")."],
   "451052f59781a678": "Relay timed out before it finished the request (HTTP 504). Try again in a few minutes. If it keeps failing, copy the trace ID when you report it.",
   "cd1b7f7fe4209f60": ["Relay returned an unexpected HTTP ", ["status"], "."],
-  "358bfbd405593577": "Offline for a while, so its T3 Connect tunnel was removed. Start Opera on that computer and update it to the latest version to reconnect.",
+  "358bfbd405593577": "Offline for a while, so its T3 Connect tunnel was removed. Start Romulus on that computer and update it to the latest version to reconnect.",
   "2047a3b7ca77f365": "Could not load relay DPoP proof key.",
   "9516251633488486": "Relay DPoP access token exchange timed out.",
   "1860144bdea16f13": "Relay environment listing timed out.",
@@ -3223,12 +3223,12 @@
   "94e485621988ab44": ["Path: ", ["path"]],
   "ff56417bdb195448": ["Environment: ", ["environment"]],
   "d4c2ae84e841347e": ["This removes ", ["count"], " grouped project entries."],
-  "adcf19ac637dd244": "Those threads and any archived threads are deleted from Opera. Provider sessions are kept.",
-  "dea2c20d87215c2a": "Any archived threads are deleted from Opera. Provider sessions are kept.",
+  "adcf19ac637dd244": "Those threads and any archived threads are deleted from Romulus. Provider sessions are kept.",
+  "dea2c20d87215c2a": "Any archived threads are deleted from Romulus. Provider sessions are kept.",
   "bebcd316dae945d9": "This removes only the project entries, not the files on disk.",
   "35dbd4fa0d95b57e": "Other entries in this grouped project are unaffected.",
   "0e54bead1984a4c7": "This action cannot be undone.",
-  "70d244b7868e8068": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Opera.",
+  "70d244b7868e8068": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Romulus.",
   "f35ed412353e4761": "The environment did not respond to the PR request.",
   "fbd8f6c6e68baa18": "The environment was removed.",
   "d08ccb18ce9f350f": "The environment HTTP connection is not ready.",
@@ -3468,7 +3468,7 @@
   "86fd5e56fce46f08": "Configured hook",
   "983f531acc51c3c2": "Why am I being asked this?",
   "2f74dfe54d8347e3": "Full access skips approvals, but an ask rule in the agent's own settings matches this action, so it still asks. Remove or narrow that rule to stop these prompts.",
-  "4ea09f3d1fcb5179": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Opera can't turn these off, so check the request and approve it if it's what you expect.",
+  "4ea09f3d1fcb5179": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Romulus can't turn these off, so check the request and approve it if it's what you expect.",
   "45fefda8ed839d5d": "Could not synchronize the thread.",
   "da591440b6b0d949": "Could not load earlier activity.",
   "716d2957c562c136": "Work history changed. Retry loading it.",
@@ -5392,12 +5392,12 @@
   "08fc1f701353b202": [
     "This prompt is longer than ",
     ["maxLength"],
-    " characters, so Opera did not open it."
+    " characters, so Romulus did not open it."
   ],
-  "521b7ac03c1439b1": "This prompt had only hidden characters, so it may be malicious. Opera did not open it.",
-  "0c5496d6943d29a2": "This link names a pull request Opera cannot read.",
+  "521b7ac03c1439b1": "This prompt had only hidden characters, so it may be malicious. Romulus did not open it.",
+  "0c5496d6943d29a2": "This link names a pull request Romulus cannot read.",
   "7e2a2a42f64ae9aa": "This link has no prompt.",
-  "301f05e07b3bf837": "This link names a repository Opera cannot read.",
+  "301f05e07b3bf837": "This link names a repository Romulus cannot read.",
   "dd12e4956281f080": "Link a pull request",
   "ed7f90b692b42cde": "Link pull requests",
   "766eecc1c2a407e8": "Unlink a pull request",
@@ -5862,7 +5862,7 @@
   "6d29eb163aa86dc7": ["Expires in ", ["duration"]],
   "33097b99f6ffff3b": "The file is unavailable on this computer.",
   "5e082ee6394012c0": "Unable to drag file",
-  "46ce5f3d264e5273": "Version mismatch. Try syncing the client and server to the same Opera version.",
+  "8e14ee050d7235cb": "Version mismatch. Try syncing the client and server to the same Opera version.",
   "5a9071da109c45cb": "That theme file is not valid JSON.",
   "891e0ec4c7b45484": "VS Code theme",
   "a7bcc4ed3e4e3383": "That VS Code theme has no \"editor.background\" color, so there is nothing to build a palette from.",
@@ -5937,7 +5937,7 @@
   "71ef516a6e88d519": "Could not load DPoP proof key.",
   "3f9563182b529c14": "Could not sign DPoP proof.",
   "ff1dd4ea3170126c": "Could not check relay client availability.",
-  "cc29e15d7007a903": [
+  "c17fa8caa11ca9fb": [
     "Opera cannot install the relay client automatically on ",
     ["platform"],
     "-",
@@ -6239,7 +6239,7 @@
   "a3bf0c85c10be78d": "Side chats cannot start side chats.",
   "809d0e3585ae77f9": "Subagent threads cannot start side chats.",
   "2bf8fbd744403f7e": "Side chats are not ready yet. Try again in a moment.",
-  "b6e273483fec906a": "Update this environment's Opera server to use side chats.",
+  "2e0382aab25f906d": "Update this environment's Opera server to use side chats.",
   "04c97ae61f290b83": "Side chats start after the first message.",
   "48b6684ebd5e0190": "Available once the thread's worktree is set up.",
   "f8abce94738017ae": "Failed to compact context.",
@@ -6305,7 +6305,7 @@
   "7ad1ff3a368cfe88": "New thread in...",
   "571ffaa4bc0b1432": "New thread without a project",
   "9a9813c9ac981d18": "Triage an issue",
-  "6904c3795c15836a": "An agent investigates a Opera problem and helps file an issue",
+  "51a5b81001a62732": "An agent investigates a Opera problem and helps file an issue",
   "f6386ab1adfc0f0a": "Find in current thread",
   "0a11016604287688": "Find on page in browser",
   "1e4799a24780496c": "Copy prompt link",
@@ -6323,7 +6323,7 @@
   "5e80a98bcdfca4b7": "Open WSL folder",
   "62b66356b58cb841": "Open pull requests",
   "6e63446be265174c": "Open issues",
-  "80c4045c5ca86fd1": "Use Opera in another app (MCP)",
+  "ec16ee01a90384ac": "Use Opera in another app (MCP)",
   "c4a57796810f295b": "Open workflows",
   "cb786d50180baabf": "Open usage",
   "43bf8f748f083289": "Focus Next Workspace Area",
@@ -6543,9 +6543,9 @@
   "a91dd8bf0432d8e7": "Edit snooze options",
   "8637f52504a3e1d3": "Snooze",
   "37f1cbba3275d771": "This install is using the correct architecture.",
-  "002eaee3e4333115": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
-  "7c38f35bc5e82160": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
-  "930515634968aae2": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
+  "7ad4c2a3724a76cd": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
+  "31a83589e6a7d7d5": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
+  "501e291805d87bb0": "This Mac has Apple Silicon, but Opera is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
   "58403ab5a809153d": ["Update ", ["version"], " did not apply. Click to retry."],
   "5bfbd8914c1139f8": ["Download failed for ", ["version"], ". Click to retry."],
   "2e6c772c4d4be938": "Update available ready to download",
@@ -6566,12 +6566,12 @@
   "da7dbb06eb0521bc": "Up to date",
   "1d45e88138b4a837": "Update ready to download",
   "f44a122983fb1952": "Update ready to install",
-  "bd7451d44a0e03c1": [
+  "b101220e81a2075a": [
     "Install update ",
     ["version"],
     " and restart Opera?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
   ],
-  "cb245c8368a7f2d2": "Install update and restart Opera?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
+  "8cf8e083d6d09e52": "Install update and restart Opera?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
   "592fa6b64e637926": "Automatic updates are not available in this build.",
   "21f3082feec7a4a3": "Updates unavailable",
   "785d723afe13e35d": "Check for updates",
@@ -6713,7 +6713,7 @@
   "2c7dd1701c1e4878": "The provider recorded file content without a diff.",
   "7af7238975f15a8f": "Loading code...",
   "0b9f7b7a24d4faf3": ["Machine, ", ["label"]],
-  "7fc7ee739aac9190": "Opera environment",
+  "9862013e6720b527": "Opera environment",
   "6f06b922ea9c03e7": "Machine not in this app",
   "ad68fc61081a248e": "Cloud VM",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7047,9 +7047,9 @@
   "809d74fd98dd8b0f": "Check out feature branch & continue",
   "cfb1a85746fe42a4": "Starring…",
   "567b7f461cf778d0": "Thanks for the star!",
-  "306b96f92a54f818": "It really helps Opera grow.",
+  "41456569c0a6bca9": "It really helps Opera grow.",
   "3c5be802ccc64b05": "Open GitHub",
-  "23164cd741e73cf0": "Enjoying Opera?",
+  "fb1da678fad3a20e": "Enjoying Opera?",
   "99020a2649fd8ba8": "Give us a star on GitHub to let us know!",
   "0bd1b8f50cb4b363": "Star on GitHub",
   "a9c009ddc444e832": "Dismiss",
@@ -7057,7 +7057,7 @@
   "ae659281075cedc6": "No computer connected",
   "3ad17519c118edf8": "Turn it back on, or connect a different computer.",
   "1fa714c0c7855545": "Your agents run on your computer.",
-  "8b11f0f12b646bd4": "Your agents run on your computer. Start Opera there first.",
+  "a83a1c161818aa7a": "Your agents run on your computer. Start Opera there first.",
   "0e2f68b7c6915c72": "Open Environments",
   "6b4bbecf3df324fa": "Retry sign-in",
   "83be7aade7ff6360": "Signed in",
@@ -7127,7 +7127,7 @@
   "bbf9419b8e6f5802": "Home",
   "1077226a93f293de": "Add a project to start your first thread.",
   "816f1f01719edfb5": "Add a project, or start without one.",
-  "c5b11890aa7f406f": "What should we work on?",
+  "d9b11d5206f07c02": "What should we make?",
   "01059eb93804de5a": "Add project",
   "dd2ac2de2ccbf08b": "Start without a project",
   "b811b5f23bd8c714": ["Permissions have changed for ", ["label"]],
@@ -7450,7 +7450,7 @@
   "d71dae2d1974f886": ["Press ", ["shortcut"], " again to quit"],
   "95edd468c7119d8f": "Could not reopen view",
   "158a785cabe10dda": "Workspace panel",
-  "3e342f53eea1a046": "Browser previews are only available in the Opera desktop app.",
+  "d9d0dd26e9dc8705": "Browser previews are only available in the Opera desktop app.",
   "0391227db64b87f9": "Terminal surfaces are only available from a project thread.",
   "102c7f0fb471514a": "Files are only available when a project is open.",
   "f50dec606ae09c8d": "Diff is only available for server threads in Git repositories.",
@@ -7565,7 +7565,7 @@
   "a44c52a5872e5f6a": "Failed to copy update command to the clipboard.",
   "d301890d58e8e79d": "Clipboard API is unavailable while copying relaunch command.",
   "2bf4d5fc40e2f0fa": "Failed to copy relaunch command to the clipboard.",
-  "379e64f4ea3c9de2": [
+  "3e8525e62e389a7a": [
     "Update the Opera desktop apps on ",
     ["servers"],
     "? They will close and relaunch on those machines."
@@ -7588,7 +7588,7 @@
     "` using the same subcommand and options. This does not update an installed t3 command."
   ],
   "bb3c0629dd10fa7b": "Could not copy update command",
-  "5286924fd31172cf": [
+  "ac9a0ebcb499474c": [
     "Update the Opera desktop app that runs the ",
     ["serverLabel"],
     "? It will close and relaunch on that machine."
@@ -8262,7 +8262,7 @@
     ["label"],
     ", a different machine. Add it as its own environment instead."
   ],
-  "066c5edb433cb9b6": [
+  "10ae0b28ddcf5e19": [
     ["label"],
     " runs Opera ",
     ["serverVersion"],
@@ -8444,7 +8444,7 @@
   "d13cfe60eca8e859": ["Created ", ["name"], " without a first commit"],
   "9415847bb6dca558": [["error"], " The project is in ", ["path"], "."],
   "6d9a543832f6486a": [["error"], " It will appear in the sidebar once this client catches up."],
-  "6015c5bf4e6e1c35": "Opera could not add the project.",
+  "8720c147736ce240": "Opera could not add the project.",
   "fb68ae7ea4686b5e": "Connect the selected environment and try again.",
   "12c17fc60b42a941": ["Connect ", ["environment"], " and try again."],
   "03a98c96b3759e56": [["title"], " on the current environment"],
@@ -8483,7 +8483,7 @@
     ["command"],
     " in a terminal on that machine instead."
   ],
-  "e36a5754963ac833": "Opera could not open a new thread.",
+  "53a1f00b501aa0b2": "Opera could not open a new thread.",
   "6e01e12de3f3f856": "This machine cannot start threads without a project.",
   "2154e532c4f5d9e7": "Starting triage…",
   "73a5d7d37a9886ae": "Thread actions unavailable",
@@ -8712,7 +8712,7 @@
   "32f0bf2767460473": "Reload app",
   "e1ee7933d7e81c9e": "Error report",
   "886648d451e3a22e": "Preview is desktop-only",
-  "d938480d7ae2c59f": "Open Opera in the desktop app to use the in-app preview.",
+  "9659ce98fa103196": "Open Opera in the desktop app to use the in-app preview.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -8882,7 +8882,7 @@
   ],
   "c54cc9c75db9dc58": "Only approve a sign-in you just started.",
   "e9f4b93c4ec30453": "Sign-in code",
-  "fa43f57213c341a3": [
+  "20d148231fb30ff6": [
     "Get one from Use Opera in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
@@ -9433,8 +9433,8 @@
     " to start"
   ],
   "99c183d2407cd36d": "Add a project to start",
-  "90f531e74be9f1ea": ["What should we build in ", ["project"], "?"],
-  "e89f7d6b263386e0": "What should we build?",
+  "776869f64172e715": ["What should we make in ", ["project"], "?"],
+  "38d3d790193b06c1": "What should we make?",
   "2c283e575bd29741": "Media",
   "b03fcaabf3fbb5a4": "Show screenshot",
   "f25f86888fdd2484": "Show accessibility JSON",
@@ -9750,7 +9750,6 @@
   "c8b554791f39f200": [["title"], " ", ["before"], " → ", ["after"], " tokens"],
   "be8f34b3eb795bd9": "Couldn't load work. Click to retry.",
   "af6bc7ae73374c91": "Loading work history",
-  "70267e0b78c1df51": "Send a message to start the conversation.",
   "8c2d81e40e6a8454": [
     {
       "i": 1,
@@ -9994,13 +9993,13 @@
   "0a390286be34ef82": "Saving",
   "aa48b4d278b7fae5": "Editing in the composer",
   "49414ffb9aed57ab": "Remove from queue",
-  "2a8aba3f150e26a8": "Sent by Opera",
+  "2d99716780b3af87": "Sent by Opera",
   "ded43a280aed9f20": "Open thread",
   "7635dd64bbbe10ec": "Open automation",
   "6f0e108a57a89d78": "Pull requests unavailable",
-  "9e8e7c2cd2eb82b2": "Update this environment's Opera server to browse pull requests.",
+  "64dfb59618ec3159": "Update this environment's Opera server to browse pull requests.",
   "9d4dd7d1d3c2c1bf": "Issues unavailable",
-  "d08c5712ef697afe": "Update this environment's Opera server to browse issues.",
+  "8dc1e3e7007d2e11": "Update this environment's Opera server to browse issues.",
   "bd992b8d589981a8": "Supervised",
   "112aa42155af0019": "Ask before commands and file changes.",
   "1d90e83ff6260ec8": "Auto-accept edits",
@@ -10196,7 +10195,7 @@
   "2a38ecc77815d9a8": "Agents keep waiting while the system frees up memory.",
   "b4d3e3d43fd03323": "Disk",
   "76e2fbdd0af19a6b": [["free"], " free"],
-  "f1d1f9a5b7f59cbc": "Where Opera keeps its data and worktrees",
+  "a39836c3d8a8f208": "Where Opera keeps its data and worktrees",
   "8ab1235557b08956": "Choose what to show",
   "f3e7ef7251a8e6f4": "Added to the composer",
   "14f9582ca9470f21": "The task is in the composer. Read it over, then send.",
@@ -10745,7 +10744,7 @@
   "75cdbffdefbbae3a": "Ultrafast mode on",
   "79c3a186139f8c86": "Fast mode on",
   "a772b49a38a3db40": "What went wrong?",
-  "709027885a5fb956": "The agent reads Opera's logs and source here, and asks before it applies a fix or posts anything.",
+  "2a1e69749b77eada": "The agent reads Opera's logs and source here, and asks before it applies a fix or posts anything.",
   "b29e1856c4aab31f": "This machine",
   "275a97b4af3c6482": "Copy command, for a terminal",
   "e7588632064e0364": "Copied",
@@ -11070,7 +11069,7 @@
   "491887c4084c9d9a": "Could not disconnect server",
   "edf6969e56e3b571": "Failed to disconnect.",
   "bc57fdef2cf44507": [["environment"], " server"],
-  "8ff63984e0dc0931": "server",
+  "3f335accb9f1541a": "server",
   "d64269d2c1506700": "Hide this server's threads. Switch it on again in Environments.",
   "b06850d51cab5711": [["environment"], " is waiting to approve this device"],
   "a6528cf818473317": [["environment"], " is reconnecting"],
@@ -11236,7 +11235,7 @@
   "5f22769ea6e0ca23": "Mobile clients",
   "e3fdf96d0915cc82": "Mobile devices that get notifications from your environments.",
   "fe4e834cd36123fe": "No mobile clients",
-  "c8c0714adfcea6cc": "Install Opera on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
+  "45279e817ab20a5b": "Install Opera on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
   "de111af2fe5653a6": "Could not load mobile clients",
   "789f6d23627d33da": "T3 Connect settings",
   "095fd3460c161958": "It's no longer on your T3 Connect account.",
@@ -11422,13 +11421,13 @@
   "cc1b93a186ef9ecd": "Validating executable",
   "3d8d39f959fa89d0": "Activating installation",
   "3b60fb128c3c1e17": "Install relay client?",
-  "c9b5072d6cafded9": "Opera is preparing this environment for secure access through T3 Connect.",
-  "480cd11191659b0b": "Opera needs the relay client to make this environment available through T3 Connect.",
+  "896cfea0339028cd": "Opera is preparing this environment for secure access through T3 Connect.",
+  "46181561b9379b62": "Opera needs the relay client to make this environment available through T3 Connect.",
   "6ea64dac7a097177": [["step"], " of ", ["total"]],
   "8ad71d41ce8a808e": "Relay client installation progress",
-  "ef737fb66f3532f6": "Keep Opera open while the relay client is installed.",
+  "05f5ebfc10581c7c": "Keep Opera open while the relay client is installed.",
   "0932e0330e2f409d": "Managed relay client",
-  "4eeccd0356e4f3e9": [
+  "d79b0637dbea599b": [
     "Opera will download and install version",
     " ",
     {
@@ -11478,7 +11477,7 @@
   "be40f211fbbc30c2": "SSH verification prompt failed.",
   "525b4957642458df": "This SSH verification prompt expired. Try connecting again.",
   "f76ea65218a25f9f": "SSH verification required",
-  "0748b4e98a656ce3": [
+  "05af82d21d0f1983": [
     "Enter the password or verification code required by",
     " ",
     {
@@ -12440,7 +12439,7 @@
     " that address. Each app still needs your approval."
   ],
   "0433d09e488ada99": ["Connect to ", ["environment"], " first."],
-  "76b982a64c4ebbea": ["Update Opera on ", ["environment"]],
+  "4471616d0e9eba73": ["Update Opera on ", ["environment"]],
   "77270e69fabec88c": ["This device needs the View relay permission on ", ["environment"], "."],
   "a9698336bd4db2c3": ["Fix: ", ["fix"]],
   "36416b5a3acb3ea3": ["Turn on T3 Connect for ", ["environment"]],
@@ -12475,7 +12474,7 @@
   "9ec433045537acfc": "Check again",
   "88f60e3d23ebcdd8": "Checking T3 Connect…",
   "5492129175e04f8d": "Your T3 Connect account is out of tunnels.",
-  "d2309cfdd1ed5e89": [
+  "3c9bb5c629bb159b": [
     "Restart Opera on ",
     {
       "i": 1,
@@ -12544,8 +12543,14 @@
   "4c55f95d7bf70897": "Could not read settings",
   "a88b5d1676f9a308": "Still connecting",
   "a57764994115b134": "Your saved settings could not be loaded.",
-  "048c78245b623ab5": "Opera could not confirm this workspace.",
+  "cc1683d16b608fa9": "Opera could not confirm this workspace.",
   "cc423ba542c74378": "Reload",
+  "6b47af1a28de0642": "Studio",
+  "6ef73e9e77062285": "Format",
+  "ad66ac8ec9654aef": ["Frame ", ["index"], " of ", ["count"], ", ", ["name"]],
+  "d8ca360cfa5e87ad": "Studio",
+  "49686498cb0c6860": "Blender",
+  "7b5b0db0f7697bcf": "Ask for a reel, a short, or a clip. The agent builds it in Blender.",
   "d3552539c76d387a": "Scan limit reached. Some projects or conversations may be missing.",
   "27e2c59b9e59f246": "This connection cannot import projects or thread history.",
   "5361d09fdf72c0cd": "this computer",
@@ -12627,7 +12632,7 @@
   ],
   "7f07dbeb56cf7789": ["Could not check projects again. ", ["error"]],
   "37594e7aadec2c39": "Phone",
-  "f5fab8c90d6035d7": "Opera app for iPhone and Android",
+  "f44e73bfd2ebf5f6": "Opera app for iPhone and Android",
   "d555ef79e7e50037": "Check T3 Connect",
   "13cf23e550bff7c3": "T3 Connect is on, but the app cannot reach this computer.",
   "2a87380f9cfca8b4": "Signed in. Share this computer so the app can reach it.",
@@ -12678,7 +12683,8 @@
     ]
   ],
   "e91952ce5869d80c": "now",
-  "3a299ceaf770564b": "Welcome to Opera",
+  "70e91151fcb57443": "Welcome to Opera",
+  "98edeae3b19ad384": "A bench for TikTok, Instagram, and YouTube shorts. Agents stay on their official ACP. Start with the Blender skill.",
   "85e54785ad23f0a9": [
     "Setting up",
     " ",
@@ -12694,7 +12700,7 @@
   ],
   "216ab7514aea1d61": "Start without an agent",
   "501ce2d99da8bfd1": "Set up one agent to start.",
-  "d127f565c26190a3": [
+  "4f8ea16fe1c772ee": [
     "Opera is a privacy-hardened open-source fork with product telemetry and analytics stripped out. See",
     " ",
     {
@@ -12717,7 +12723,7 @@
   "41c978af6006ea19": "More agents in the ACP Registry",
   "2e2db5059c528f47": "Browse",
   "53d6f3510e1d2505": "Bring in your projects",
-  "192e897dd7246780": [
+  "784d1660c666e0ca": [
     "Opera can read your ",
     {
       "i": 1,
@@ -12743,7 +12749,7 @@
     },
     " history"
   ],
-  "83a2f8bf2c5a3155": "Use Opera on your phone",
+  "0c13c64253f478fc": "Use Opera on your phone",
   "37c66042ce1906da": "Scan with your phone to get the app.",
   "1b4364ef89b07f35": "Could not check T3 Connect.",
   "7b10d40dd15938e5": "Your phone can reach this computer. Sign in to the app with the same account.",
@@ -12863,7 +12869,7 @@
   ],
   "ea8745cfdf25286d": "Clear cookies",
   "2f7b5572591cd41e": "Clear cache",
-  "ff6d5e073475ddc4": "Preview is only available in the Opera desktop app.",
+  "9db2ecd8dec0713d": "Preview is only available in the Opera desktop app.",
   "4c3c081c81a78125": "Pair this client again with preview access to control browser previews.",
   "62b5ae473fdf126c": ["Remove ", ["url"], " from history"],
   "88520f583bd9918c": "Hide details",
@@ -12932,7 +12938,7 @@
   "b0a1af4e89b4e8f3": "Could not capture the picked element",
   "41ac21fdaa637d6d": "The annotation was kept without the screenshot.",
   "9549a160004549ab": "Page didn't load. Pick is unavailable until the page renders",
-  "0e6ec0078d6c7f74": "This tab is open in the Opera desktop app.",
+  "418111882b60debd": "This tab is open in the Opera desktop app.",
   "f106196e1bc1a00a": "Unable to pop out preview",
   "0e3e43dd1a4b9723": "Floating browser preview",
   "8e68e7854bab1b9f": "Close popped-out preview",
@@ -12949,12 +12955,12 @@
   "38227f5b6b4c543f": "Open this prompt",
   "167cf684e9d85641": "It opens as a draft. Nothing runs until you press Send.",
   "7c0f0bd5e505a698": "Open this thread",
-  "4b8067c97c80bf99": "It opens in Opera if you're connected to the machine it runs on.",
+  "0f172eb7ed3c4e2a": "It opens in Opera if you're connected to the machine it runs on.",
   "cbc73ea0c2e9b6cb": "Opens one of your threads.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repository ", ["repository"]],
   "cd186c9e57ca07aa": ["Model ", ["model"]],
-  "be75a472947807e8": [
+  "60e016a41689a863": [
     [
       "count",
       "plural",
@@ -12976,7 +12982,7 @@
   "60abb7032bfcfda5": "Open in desktop app",
   "74da45ffb53c3ab1": "This prompt had hidden characters, it may be malicious",
   "2053d7c11214c657": "Continue here",
-  "664d646dcbbc9db3": "Get Opera",
+  "4e9faae8d226ccf1": "Get Opera",
   "d2e48075c05360e5": "Remember my choice",
   "c677c4eeee78cf78": "This prompt had hidden characters, it may be malicious",
   "19abc2b1ac4dbf6e": "Prompt added from a link",
@@ -12997,7 +13003,7 @@
     " does not offer here, so its default model is used."
   ],
   "4b20f4873b1cf837": "None of your machines can start a thread without a project right now.",
-  "1453c565d6d59c7f": "This machine cannot clone from a link. Update Opera on it, or clone the repository from the command palette.",
+  "7bbb94a8ad74f156": "This machine cannot clone from a link. Update Opera on it, or clone the repository from the command palette.",
   "d15324f768b3e25e": "The clone started, but its project did not appear.",
   "59be9c259fa76f57": ["Cloning ", ["repository"]],
   "1fe57bd1a1dcff23": "Open this link again when the clone finishes.",
@@ -14345,7 +14351,7 @@
   "a29603c0eaad2794": "Search pull requests, or label:bug",
   "15ee8bc75c1646fe": "Select a pull request first",
   "73b5306b70c02abc": "Loading pull requests…",
-  "5b043bfa5e48434d": "Update your Opera servers to browse pull requests.",
+  "3da4f7d3bcb5096f": "Update your Opera servers to browse pull requests.",
   "afacf4f25b6a2a2a": [["error"], " Showing the last pull requests loaded."],
   "0dbb6316a2cd3f42": "Updating pull requests",
   "46980a32845968e2": "Loading more",
@@ -15261,6 +15267,8 @@
   "505798f02721ab9f": "Keep branch and worktree controls below the composer after a thread starts.",
   "ce581268956c79c1": "Reset composer context to default",
   "b5b841f1f227da08": "Keep composer context visible in active threads",
+  "e76a85d314eda16d": "Opera Theme Studio",
+  "0ec925a9c4d41255": "Composer pets",
   "23b9335e655cc1be": "Unarchive",
   "da15b6249d6f5e8c": ["Unarchive ", ["title"]],
   "ac6cda4a07280973": "Failed to unarchive thread",
@@ -15437,8 +15445,8 @@
   "cd5e05a529847cb4": "Could not open System Settings. Try Allow again.",
   "47fc369e9a4a7dd4": "Full Disk Access",
   "a7d90441942c4c42": ["Read ", ["browser"], "'s cookies for this import."],
-  "46fb5b428c4d9a4b": "Access is still required. Quit and reopen Opera if you just allowed it, then retry the import.",
-  "4aa57e4c22674ea7": "If access doesn't update after you allow it, quit and reopen Opera, then retry the import.",
+  "d14b78728e75977f": "Access is still required. Quit and reopen Opera if you just allowed it, then retry the import.",
+  "4882ddb6fe310468": "If access doesn't update after you allow it, quit and reopen Opera, then retry the import.",
   "e4955b221bd7c8ed": "You've reached the profile limit. Choose an existing profile to import into.",
   "85ad4f28189b521f": "From",
   "d61bde17529b8cf1": "Into",
@@ -15515,7 +15523,7 @@
     " is open, so its cookies can’t be read yet. Quit it, then continue."
   ],
   "33e46d95a6e43975": "I’ve quit it",
-  "a0e114fde5a4b627": [
+  "e21b8cbfd508abcf": [
     "Let Opera read ",
     {
       "i": 1,
@@ -15523,7 +15531,7 @@
     },
     "’s cookies"
   ],
-  "ad7a8fc24c91e03f": [
+  "0a5ad5f9f44d772d": [
     "To import cookies from ",
     {
       "i": 1,
@@ -15580,7 +15588,7 @@
   "23c1cb8450787fa4": "Preparing changes…",
   "e5303c69b96c06dc": "Review changes",
   "c2ab637b0bf64772": "Connecting to your desktop…",
-  "16d7362d25f1616e": "Restart Opera to finish connecting your shortcut.",
+  "c073fb88f2f3b409": "Restart Opera to finish connecting your shortcut.",
   "85474a0da7454f91": "Use your desktop's shortcut settings file. A custom --config or NIRI_CONFIG can change its location.",
   "b62fb1454a000d47": "Use your desktop's shortcut settings file. On Omarchy, use your own bindings file, not its defaults.",
   "1fea9b88e86bfcea": ["Backup: ", ["path"]],
@@ -15594,10 +15602,10 @@
   "256a718904049152": "Shortcut",
   "8e69f303e7e62311": "Press your shortcut. Esc cancels.",
   "8ab8ef3dc5c9ccbe": "Only these changes will be saved. We'll keep a backup.",
-  "9ea82e5d72943ab4": "Allow Opera to read your desktop settings. You'll review any changes here before saving.",
+  "3cfeb3aced771bc3": "Allow Opera to read your desktop settings. You'll review any changes here before saving.",
   "0f3ce8b38a3b806f": "Troubleshooting",
   "b472a7b2482b54bf": "Settings file",
-  "921aabd41947c4c8": "Opera also reads any files included by this file.",
+  "6c10b5d6f06454f5": "Opera also reads any files included by this file.",
   "527020f2ae8b43af": [
     "Linked to ",
     {
@@ -15610,7 +15618,7 @@
   "e1fcc4b74faaae02": "Remove shortcut…",
   "efa55bbb1d3aa45e": "Review changes",
   "3e02b74615e20d82": "Manual setup",
-  "90d3435fee522b23": [
+  "c9f0e12dcc0fc3b9": [
     "Turn capture off in Opera to stop it. Remove the shortcut from ",
     {
       "i": 1,
@@ -15627,7 +15635,7 @@
   "647aa17e2ff223b1": "Remove connection",
   "182883a609f139c2": "Continue with ChatGPT",
   "6b9b6ebc5d641bc1": "Your ChatGPT plan is connected",
-  "8735f7a23cc3c11a": "Eligible usage in Opera uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
+  "974a412fb5c981c0": "Eligible usage in Opera uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -15642,12 +15650,12 @@
   "903986a41f491101": "Could not install rom",
   "f8663e7d68b6805a": "Could not remove rom",
   "c6680c213e85cb3b": "Could not add rom to PATH",
-  "a31181610ae8645c": [
+  "8c934e92025cd6ed": [
     "Another rom at ",
     ["path"],
     " runs first in a new terminal. Remove it to use Opera's."
   ],
-  "76f24579b4a49a1e": "Run Opera's CLI as `rom` from any terminal.",
+  "8b874249cf2207a5": "Run Opera's CLI as `rom` from any terminal.",
   "497204e7b2dfae2d": ["Installed at ", ["path"], ". Open a new terminal to use it."],
   "08a21c563e58a6e1": [
     "Installed at ",
@@ -15765,10 +15773,10 @@
   "73e395d4cb08ad28": "Installing Codex.",
   "2d911c334e9f2a0d": "Checking Codex.",
   "cbbe7293960a5d6f": ["Using your installed Codex · v", ["version"], "."],
-  "6ea7eca4d45a8981": ["Managed by Opera · v", ["version"], "."],
+  "7214edeedc8144fd": ["Managed by Opera · v", ["version"], "."],
   "ce84e0c74d921247": "Using your installed Codex.",
-  "101cfe73668f6af8": "Managed by Opera.",
-  "c7b43ec6ff733f22": "Opera downloads and manages Codex for you.",
+  "348c7e813f14d458": "Managed by Opera.",
+  "63812a187c8382de": "Opera downloads and manages Codex for you.",
   "66f98835467ce801": "Finishing sign-in...",
   "222f13f4adfb81ed": ["Continue as ", ["email"], " on OpenAI."],
   "ba40572040ee5f0f": "Finish signing in in your browser.",
@@ -15788,7 +15796,7 @@
   "9556324c52e143d4": "Codex setup",
   "564d9e9e3de4ea8d": "Could not read Codex setup status. Reconnect and try again.",
   "9a12ec418f919ea5": "Binary path",
-  "7beb7b8cb9550196": "Selected by Opera.",
+  "036d1cf5e0d47698": "Selected by Opera.",
   "5154ad8f04662671": "Codex binary path",
   "3dade534f028d632": "Could not read runtime path",
   "9fe8ab688d5a67b8": "CODEX_HOME path",
@@ -15814,7 +15822,7 @@
   "71adc93e24141120": "Checking...",
   "adb02e7b08c65a4a": "Continue with ChatGPT",
   "ad6392ce4488c5dc": "Use existing CLI",
-  "a8e5b7aedbee930b": "If sign-in doesn't return to Opera, paste the URL from the final localhost page.",
+  "189387cebfdfb796": "If sign-in doesn't return to Opera, paste the URL from the final localhost page.",
   "90f46dbf8782cfde": "Connect",
   "2c2103f711ffceb5": "Try sign-in in your browser",
   "f2400365e53495c3": "Other ways to connect",
@@ -15957,7 +15965,7 @@
   "4b3ae2362abf9fda": "WSL backend",
   "40054beb65cb31c5": "(default)",
   "d239ed7c6e542da6": "WSL only",
-  "081fdbeb221ea26e": "Run only the WSL backend. Opera restarts when this changes.",
+  "8baafcc66f71c813": "Run only the WSL backend. Opera restarts when this changes.",
   "ba3bf51fa2a6ae22": "Run WSL only",
   "6a8d63ab52d247dd": "Use Tailscale Serve to expose this backend through a MagicDNS HTTPS URL.",
   "98d6a6eacdf5ff2b": "Enable Tailscale HTTPS",
@@ -15980,8 +15988,8 @@
   "a353886ba6693ab7": "Authorized clients",
   "320abbac2c297ca3": "Enable network access?",
   "e3f8e8aa11137a18": "Disable network access?",
-  "bffaae1d92d7728a": "Let your other devices connect to Opera over the network. Pair devices to give them access. Opera will restart.",
-  "f2f03b60d4c9ad15": "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. Opera will restart.",
+  "96613cf5192b3f20": "Let your other devices connect to Opera over the network. Pair devices to give them access. Opera will restart.",
+  "dbb3f747043f7c83": "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. Opera will restart.",
   "cbe80eca0e698d0a": "Restart and enable",
   "2628614d596fcd69": "Restart and disable",
   "a2d5eb6f5a1d67ea": "Turn off WSL and switch back to Windows?",
@@ -15990,12 +15998,12 @@
   "25514bc3306419ab": "Start the WSL backend",
   "05274816cd0b8669": "Run only the WSL backend?",
   "c3e67c8230a47a12": "Re-enable the Windows backend?",
-  "1b3cb80558e92d7e": "Opera will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
-  "b79fe49019a11b22": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Opera until you re-enable WSL.",
-  "17d621e1ad9ea076": "Opera will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
+  "016c0b9fa8374342": "Opera will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
+  "0eb26d879c80dd9f": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Opera until you re-enable WSL.",
+  "b28dca260d837c04": "Opera will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
   "bf5ef5a44a36a059": "Run the WSL backend alongside the Windows one, or stop the Windows backend and use only WSL? You can change this later from Settings.",
-  "11f9a456966db74b": "Opera will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
-  "399b8c90b6c36360": "Opera will restart and bring the Windows backend back up alongside WSL.",
+  "c36a87152f48dcdf": "Opera will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
+  "5733c9b0cd85df38": "Opera will restart and bring the Windows backend back up alongside WSL.",
   "033c5775e5fb5b00": "Use only WSL",
   "c920939b5c6dd8af": "Run both backends",
   "81c78109f4ae0e38": "Switch to Windows",
@@ -16024,10 +16032,10 @@
   "5efa21c55ba2ac54": "This connection can create access links but cannot view authorized clients.",
   "40335d08877bc746": "Applying…",
   "84fc63fcbcce915e": "Disable Tailscale HTTPS?",
-  "068b0fec967e491f": "Opera will restart the local backend without Tailscale Serve.",
+  "391c96d9b1a0cb14": "Opera will restart the local backend without Tailscale Serve.",
   "336b538d6e55ed78": "Restarting…",
   "cd7ad8d91a063d09": "Set up Tailscale HTTPS?",
-  "f45015ddd231e0c8": "Opera will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
+  "863ec3d28ce10662": "Opera will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
   "2a0148ea9068a814": "HTTPS port",
   "7f4f2ba57d3d1c76": "Enter a port from 1 to 65535.",
   "82af9c66caf2f40c": "HTTPS endpoint",
@@ -16079,13 +16087,9 @@
   "60edca873aeab5aa": "These databases still hold space freed by history cleanup. Run the command on each machine to reclaim it. It restarts the background service. Quit the desktop app first if it hosts the environment.",
   "63e94f9165c2d8be": [["amount"], " on ", ["environment"]],
   "5e566004b35a229c": ["Reclaiming ", ["amount"], " on ", ["environment"]],
-  "49f929c3f41beee2": ["Opera there restarts and is back in about ", ["minutes"], " min."],
+  "16ac5fa9f19f2734": ["Opera there restarts and is back in about ", ["minutes"], " min."],
   "891e6a0042a5823d": ["Could not reclaim space on ", ["environment"]],
-  "9f34d32a1c0932f5": [
-    "Restarts Opera there. It will be offline for about ",
-    ["minutes"],
-    " min."
-  ],
+  "d4fb4d89414e2aa2": ["Restarts Opera there. It will be offline for about ", ["minutes"], " min."],
   "127d03b4d22e1c7e": ["The last attempt failed: ", ["reason"]],
   "2b083cdcf213ce2f": "Reclaim",
   "32441d85d8403ba4": "Copy command",
@@ -16102,7 +16106,7 @@
     },
     "?"
   ],
-  "c9ae90b5bb4609b5": [
+  "d24bf379c5addd2f": [
     "Opera on ",
     {
       "i": 1,
@@ -16718,9 +16722,9 @@
   "82af8a0e0d14fc69": "Custom search URL",
   "31d7676b713825e4": "Use %s where the search terms go.",
   "a34a786b38317a5a": "Enter an http or https URL containing %s. Searches use DuckDuckGo until then.",
-  "907442c8100fc658": "Clicking a pull request link opens it in Opera. Turn off to open pull request links like any other link, on your git host.",
-  "0584eff0e7eb4fde": "Reset open pull requests in Opera to default",
-  "6bf0d79ae5ae9ba7": "Open pull requests in Opera",
+  "d1eb665ffd952b54": "Clicking a pull request link opens it in Opera. Turn off to open pull request links like any other link, on your git host.",
+  "e76a69cb13966052": "Reset open pull requests in Opera to default",
+  "9c53ada86f18714c": "Open pull requests in Opera",
   "62017ef7b25bf4cd": "Device settings not saved on all environments",
   "1fa14cc049b3d8bc": ["Could not update ", ["environments"], "."],
   "b54d5742ca89d371": "Update",
@@ -16941,7 +16945,7 @@
   "0d1271defa812dae": "Open keybindings.json",
   "ba861fd9cbf4595e": "Connect an environment to change keybindings.",
   "d2579ef5c9a5da83": "This connection can view keybindings but cannot change them.",
-  "510014de29ef88f4": "Opera does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
+  "7637496e84191483": "Opera does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
   "be1f3ea0fa490562": "The most recent matching binding wins when both conditions can apply.",
   "bc73d7a0c9ccc021": "Fix the expression above to continue editing visually.",
   "7189314b73d9fe61": "Unassigned",
@@ -16953,8 +16957,8 @@
   "67b629d0f2dcabdb": "When I ask",
   "7649181bd2173f19": "Automatic",
   "7c4cf73f84823fb6": "Agents send no remote feedback.",
-  "55874a2048d132cc": "When you ask, agents show you a short report about Opera before sending it if you approve.",
-  "c1a3142c1831edea": "Agents also report Opera problems they hit on their own, such as a tool that failed.",
+  "f58efa7eb49c5e87": "When you ask, agents show you a short report about Opera before sending it if you approve.",
+  "3afbfbc7cd363a77": "Agents also report Opera problems they hit on their own, such as a tool that failed.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
   "ccc1e5c173b087a2": "Boring sidebar (group by project)",
@@ -16996,7 +17000,7 @@
     },
     ". While off, nothing new starts over a link; running tasks finish."
   ],
-  "0325572a967ce43c": [
+  "39bde9cd64b67000": [
     "Let the Device panel lease simulators and emulators from your own",
     " ",
     {
@@ -17018,7 +17022,7 @@
   "b20c269e7ad96f42": "An agent never gets more access there than its own mode here. Below full access, it can change only threads this link started, not that machine's own threads, projects or settings.",
   "6ae265d3fb660da8": "Could not load linked environments",
   "0b6c86f601844b68": "No linked environments",
-  "44e4b6e6e98e5ff5": "Link another machine running Opera, such as a VPS, so agents here can launch and drive threads there.",
+  "5488b45fb8954eae": "Link another machine running Opera, such as a VPS, so agents here can launch and drive threads there.",
   "193ef0f7d070bed2": [["via"], " could not get a pairing code from ", ["target"]],
   "bd3cdefd7c725f7f": "Enter its address and a pairing code from it instead.",
   "0e731b3862330fb5": "Could not link the environment",
@@ -17043,7 +17047,7 @@
     " ends too if it answers."
   ],
   "0c2beb684fd0c722": [["label"], " did not answer"],
-  "157c85d40565d500": [
+  "b0ad4a33ac4bb846": [
     "Revoke \"Opera · …\" in ",
     ["label"],
     "'s Sharing & access to end the session there too."
@@ -17146,13 +17150,13 @@
   "0437f14dc850d81d": [["environment"], " load preference"],
   "a49a651079f9664d": "New threads in shared projects start on the machine with the most free CPU and memory, weighted by each machine's preference.",
   "eee9cceb562f819c": "Couldn't change this setting.",
-  "391279e0afe10b26": "Run agents on this computer. Turn off to use Opera only with remote environments.",
+  "e6885084f5783ee3": "Run agents on this computer. Turn off to use Opera only with remote environments.",
   "6dae9abc78e31699": "Turned off. Agents only run in remote environments.",
   "c876a52d35e9bda6": "Local environment",
   "98f22d2462790e6b": "Turn off local environment?",
   "b0923967c1b81c03": "Turn on local environment?",
-  "8de5c38078be47f7": "Opera will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
-  "a19a64f50f3e74d9": "Opera will restart and start running a server on this computer again.",
+  "07c0b00bc419b8d8": "Opera will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
+  "98316fffe5c3305e": "Opera will restart and start running a server on this computer again.",
   "ad4c0dc7cb149010": "Restart and turn off",
   "6cf55bab5d92fa90": "Restart and turn on",
   "cf6dd5eb5d624b4b": "Microphones, preferred first",
@@ -17183,7 +17187,7 @@
   "9c44d877725e13a7": "Connect to your server from your phone or tablet.",
   "a70037f5ab490816": [["store"], " link"],
   "cdcdc54a444a3636": "Scan with your phone camera.",
-  "65b07d5264702445": [
+  "1ca95f1e4bfe547e": [
     "We do not recommend managing multiple ",
     {
       "i": 1,
@@ -17197,7 +17201,7 @@
       "c": "More info"
     }
   ],
-  "944b22f4223cec03": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Opera is open.",
+  "cd4c3c98bde39225": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Opera is open.",
   "8f3543ce0f2efc8f": "Notifications need a supported browser over HTTPS, or the desktop app. Sound only is still available.",
   "ef17f1556922239b": "Notifications are unavailable in this browser. Sound only is still available.",
   "9ee6f063bf6f5ed6": "Allow notifications in your browser or system settings, then choose this option again. Sound only is still available.",
@@ -17648,7 +17652,7 @@
   "49c842ce00271970": "Path to the Kiro CLI binary.",
   "8c50f508a32ef536": "Path to the Muse Code binary on this environment. Sign in with muse login on that host.",
   "55c5e772a15a272b": "Path to the OpenCode binary.",
-  "09d6359fa41cbcd4": "Leave blank to let Opera spawn the server when needed.",
+  "35f3b7184e74f3bc": "Leave blank to let Opera spawn the server when needed.",
   "85ed7d87f9d82e97": "Stored separately on the host.",
   "05100e67460b0231": "Path to the Pi coding agent binary.",
   "0cd1d572e8d4d0de": "Additional CLI arguments passed to pi --mode rpc on session start.",
@@ -17766,7 +17770,7 @@
   "d0e96f3fe761fab8": "Custom API endpoint",
   "8666717172688da8": "Checking provider status",
   "e855a298a345f695": "Waiting for the server to report installation and authentication details.",
-  "403ce5a3fc3b0859": "This provider is installed but disabled for new sessions in Opera.",
+  "7943e23a0fd48ace": "This provider is installed but disabled for new sessions in Opera.",
   "0e32cc7d63961210": "Not found",
   "f07b905ec4f8c3cb": "CLI not detected on PATH.",
   "08edaeb8f59af541": ["Not authenticated · ", ["method"]],
@@ -18040,7 +18044,7 @@
   "62af7bbbac72b205": "T3 Connect is on. Reachability has not been checked yet.",
   "fecead165d17a845": "T3 Connect is out of sync. This environment is linked only to publish agent activity, so other devices cannot connect. Turn T3 Connect on to repair it.",
   "96c9afd98d0a44c0": "This environment was removed from T3 Connect. Run `t3 connect link` on the host to link it again.",
-  "3041a312a59b2d03": "Run `t3 connect link` on the host, then restart Opera there.",
+  "637a64f3f77980c8": "Run `t3 connect link` on the host, then restart Opera there.",
   "6e2e0ba1e1976ebf": "Sign in to send activity to mobile notifications and Live Activities.",
   "ca17332d83eb1bd3": "Send activity to mobile notifications and Live Activities without T3 Connect.",
   "d7034d415686736e": "Publish agent activity to mobile clients",
@@ -18180,7 +18184,7 @@
   "4f24fa4f183c947d": "Invalid interval",
   "20ff7cde5d7004c3": "Enter an interval of at least one minute.",
   "5e234c337a1af33b": "Once is not available here",
-  "c3cecc1e5b1cd4af": "This environment runs an older Opera. Update it to schedule a one-time task, or pick another schedule.",
+  "8b448f18ab5d2c0a": "This environment runs an older Opera. Update it to schedule a one-time task, or pick another schedule.",
   "99799e968e7056d2": "Checkout path is required",
   "cab08d42617e77cc": "Enter the path of the checkout to run in.",
   "e9cb2528597b7ea5": "Could not save scheduled task",
@@ -18295,7 +18299,7 @@
   "12036a935185b94f": "Connect an environment to save this setting.",
   "a13bf104e9658b64": "Connect the selected checkouts, or update their environments, to reset this override.",
   "ccbf9b85953438d9": "Connect the environments to reset these overrides.",
-  "337d227d3d9b52e2": "This environment does not support this setting. Update Opera on it.",
+  "c5b361610dbd14c8": "This environment does not support this setting. Update Opera on it.",
   "defe064067aaf23a": "Stored secret, enter a new value to replace",
   "baae238d32303934": "Not set",
   "7b421fa00833aeca": "Enter a name.",
@@ -18331,7 +18335,7 @@
   "64f4418aeb64d5dc": "Add a 1Password account, then pick it as the source of a provider variable.",
   "89f807b5e63060fe": "Toggle account visibility",
   "c65abbd37077ac5b": ["Unsupported provider (", ["kind"], ")"],
-  "13db3f2f9a7a51cf": [
+  "4355e9a5301b36eb": [
     "Update Opera on ",
     {
       "i": 1,
@@ -18681,8 +18685,8 @@
   ],
   "f21837892a7c1322": "See your agents, import projects, and set up your phone.",
   "614508f40e52c9a3": "Privacy & open source",
-  "f45132835a468508": "Opera is a privacy-hardened open-source fork with product telemetry, analytics, and crash reporting stripped out. No usage data is collected.",
-  "aad576c68e1504e1": "MIT open-source license and notices for dependencies, assets, and optional tools used by Opera.",
+  "30b0b3bbf9cc00e4": "Opera is a privacy-hardened open-source fork with product telemetry, analytics, and crash reporting stripped out. No usage data is collected.",
+  "e9facec0830ec39d": "MIT open-source license and notices for dependencies, assets, and optional tools used by Opera.",
   "e39a57514be028e9": "Review",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -19309,7 +19313,7 @@
   "7c4ba57761477cff": "Couldn't allow app text capture",
   "f39eb68f8fe1edc6": "Could not check this shortcut.",
   "33de3826e1268c6a": "Press your shortcut. Esc cancels.",
-  "6917ead35b9c39f1": ["Opera already uses this for \"", ["command"], "\"."],
+  "9d43f5a862482237": ["Opera already uses this for \"", ["command"], "\"."],
   "eb34ce091b425e55": "Checking shortcut…",
   "8babdbdd84de9c84": "Ready to save.",
   "3f6cbae9912730a2": "Try a shortcut such as Ctrl+Shift+2.",
@@ -19347,7 +19351,7 @@
   "2d192f49e02b8859": "Access",
   "17c269657b2c23a1": "Shortcut",
   "1815b62081d354ef": "Install the extension",
-  "a22edbc874b58219": "The Opera GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
+  "ef0c64ae65a9ac1b": "The Opera GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
   "08a52827eb121ee5": "Extension installed",
   "82803d4b15897dd5": "Save your work, then sign out and back in. Your setup will be waiting here.",
   "7fa9827113b721e0": "Update the extension",
@@ -19355,13 +19359,13 @@
   "c0b46f14d6e28750": "Allow GNOME extensions",
   "18d968335ebca0e2": "Open GNOME Extensions and turn on extensions, then check again.",
   "9f3f07294dea7d56": "Enable the extension",
-  "71fbe589fcede290": "Enable Opera SnapShots to start capturing windows.",
+  "6a7c0c3460209485": "Enable Opera SnapShots to start capturing windows.",
   "a89203266254bb69": "Capture is ready",
   "f9e09253d998c3a3": "Next, choose your shortcut.",
   "76a265aaea458a65": "Automatic capture isn't available",
   "a34017c7bb90d72b": "Use Take snapshot from the command palette to choose a window.",
   "9368ba432b822921": "Couldn't set up the extension",
-  "c5702d86e351dad6": "Check Opera SnapShots in GNOME Extensions, then try again.",
+  "c077b627d28635f8": "Check Opera SnapShots in GNOME Extensions, then try again.",
   "b330a212b79494e3": "Let's try that again",
   "b2ade4e31e35e148": "Couldn't check snapshots. Try again to continue.",
   "40ad1b4baf743921": "Check capture access",
@@ -19370,7 +19374,7 @@
   "0cc7fef8947a1735": "Try reinstalling the capture helper, then check again.",
   "09b4a36d585552d2": "Update the capture helper",
   "b360e6afc4560223": "Allow snapshots",
-  "7136f2e313dfc1bc": "Opera's capture helper lets you capture other apps and return to your draft. It's included with Opera.",
+  "0d846a536118a100": "Opera's capture helper lets you capture other apps and return to your draft. It's included with Opera.",
   "1c17416799e52ded": "Choose a window each time",
   "83c414f0c86928ae": "Your desktop doesn't support automatic capture. You'll choose the window to capture instead.",
   "f23678ed61f02362": "Your desktop may ask for permission when you first capture.",
@@ -19401,7 +19405,7 @@
   "065d4e8c98bf7fd1": "Reinstall helper",
   "96f626130ea0ccc5": "Capture needs attention. Go back to check access.",
   "435b1ca4e061c17d": "Couldn't finish this step. Try again or check Advanced for help.",
-  "284f0e5846a6b28f": "Included with Opera. No download needed.",
+  "d07ddf5223a14760": "Included with Opera. No download needed.",
   "e67452f247cc5272": "Disable extension",
   "199401965e68b97b": "Remove capture helper",
   "1da20f6040c60f86": [
@@ -20181,7 +20185,7 @@
   "2d5c2ae988aab0e2": "That theme file is invalid.",
   "e0dba26c06830eb7": "Choose files",
   "7a0519cb192a9918": "Reading…",
-  "189919c50f4abb63": "Drop Opera or VS Code .json files",
+  "730f66904be18d68": "Drop Opera or VS Code .json files",
   "d9b33fc9ec6e71e5": "Add a theme",
   "bd980445dcea2bc1": "or import a file",
   "00980f2deaad3a4c": "Theme JSON",
@@ -20380,7 +20384,7 @@
   "f33eefd0ed491c5f": ["This app downloaded ", ["downloaded"], ", not ", ["version"], " or newer."],
   "203b0c7de6b8a59b": ["Switch to ", ["label"], "?"],
   "b12bea69716ccd10": "This app's updates are off here, so reinstall it yourself to switch.",
-  "3e7c56b0cc3112ef": "If Opera does not reopen after it restarts, open it again.",
+  "ae2d46a8349a0681": "If Opera does not reopen after it restarts, open it again.",
   "af1ffbe630449b72": ["Switch to ", ["label"]],
   "3f2a49a89d19f97d": [
     "Switch to ",
@@ -20584,7 +20588,7 @@
   "c7dc5fc7033b8b8f": "Branches",
   "2fbd421139ce3c29": "Go back",
   "c4828c33d09ed09c": "Go forward",
-  "9ef08197a065331e": "Opera home",
+  "5b72c1059c8a9816": "Opera home",
   "b1b6544a2908aef6": "Issues",
   "883cb1fd1467ce6f": "Usage",
   "aba2fe3ecdb4e1ed": [
@@ -20604,7 +20608,7 @@
   "559c03ba240f117f": "This computer's server is not connected yet",
   "4f9941ad8ed5c541": "Try again when it connects.",
   "9a31dcf7a4717ebd": ["Could not add \"", ["name"], "\""],
-  "f4355aec1ec94c48": "Opera could not read the folder's path.",
+  "982af4c7a091bbb8": "Opera could not read the folder's path.",
   "975137f883225ea8": "Only folders can be added as projects",
   "b1334089f58d4000": "Drop files on a thread to attach them.",
   "ba96aa0a018ba351": "Drop folders to add projects",
@@ -20622,7 +20626,7 @@
   "20de429f218cecde": [["name"], " is overloaded"],
   "cc68f10e6c5a1150": "Agents keep waiting while the system frees up memory, so they may stop responding. Stopping the largest agent helps the rest.",
   "86bfd4007360f1b2": "Agents fail once the disk is full. Remove worktrees you no longer need.",
-  "8c79ea8115d08be4": [
+  "893dfa8b517859eb": [
     ["free"],
     " left where Opera keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
   ],
@@ -20829,7 +20833,7 @@
       "v": "v"
     }
   ],
-  "0a6825223e94861a": "update Opera on that machine",
+  "c8d4cc800740cb22": "update Opera on that machine",
   "4a537961b4c9ed6d": "not connected",
   "b65827a0bb2842d9": "needs a manual update",
   "034c3b83bc55849a": ["on the ", ["channel"], " channel"],
@@ -21158,7 +21162,7 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Not back after ", ["minutes"], " minutes"],
   "2d7f09fb99b5c4a9": "Update did not apply",
-  "180e96dbcc8576e4": [
+  "75fcfaa0cbe3d1bd": [
     "Opera is still on ",
     ["current"],
     ". Install ",
@@ -21191,13 +21195,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", step ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", step ", ["number"]],
   "8d802467f2a7f93b": "Show agent usage?",
-  "adb8e4c1a49ad710": "Opera reads these from each agent, system-wide. Pick which agents to allow.",
+  "2f0e94c29c7728c9": "Opera reads these from each agent, system-wide. Pick which agents to allow.",
   "d0eb90f0a42166b7": "Don't allow",
   "c23c1f8ee3808edb": "Allow",
   "bdce0ad68690fdc1": "Reads its session history, and its sign-in to match limits to your account and ask Anthropic for your reset credits.",
   "693a46777fff9c2c": "Reads its usage database, and its Go key to ask OpenCode for your Go limits.",
   "53e3445f40979e50": "Reads its conversation history.",
-  "bafd4ee2bfc5be5e": "Asks Grok Build for your account's usage, using the API key you gave Opera.",
+  "d1b3bef0e29f1c7f": "Asks Grok Build for your account's usage, using the API key you gave Opera.",
   "dd05e52097323d6a": "Reads its session history.",
   "5012753505e77a68": "Input",
   "28b61d66af6934a2": "Cache read",
@@ -21904,7 +21908,7 @@
   ],
   "5b89593fcd070edf": "may be stalled",
   "11dd359b78813cb2": "Workflows breadcrumb",
-  "3c2946ce4b521702": "Environment",
+  "8f9785ee40709c83": "Environment",
   "1cc2901cea59419c": "How to show workflows",
   "5a91caa9e89d9378": "Definitions",
   "97c2f81dfd3f97c7": "Workflows are off",

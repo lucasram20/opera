@@ -2209,6 +2209,10 @@ fn spawn_provider_turn(
         session_env.insert("AGY_CLI_DISABLE_AUTO_UPDATE".to_owned(), "true".to_owned());
     }
 
+    let settings =
+        crate::ws::providers_runtime::read_settings(&services).unwrap_or_else(|_| json!({}));
+    let mcp_servers = crate::studio::session_mcp_servers(&settings);
+
     tokio::spawn(async move {
         let (tx, mut rx) = mpsc::channel::<ProviderEvent>(64);
         let session_id = format!("sess-{}", Uuid::new_v4());
@@ -2220,7 +2224,7 @@ fn spawn_provider_turn(
             runtime_mode,
             options: session_options,
             env: session_env,
-            mcp_servers: Vec::new(),
+            mcp_servers,
             resume_provider_session_id: None,
         };
         let handle = match adapter.start_session(start_req, tx.clone()).await {

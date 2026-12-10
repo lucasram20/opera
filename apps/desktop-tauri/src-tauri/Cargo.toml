@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "Romulus Tauri v2 desktop shell for Windows, macOS, and Linux"
+description = "Opera desktop shell for Windows, macOS, and Linux"
 
 [lib]
 name = "rom_desktop"

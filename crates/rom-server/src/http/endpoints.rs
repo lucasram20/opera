@@ -263,7 +263,7 @@ pub(crate) fn build_environment_descriptor(services: &crate::state::ServerServic
 
     json!({
         "environmentId": services.identity.environment_id(),
-        "label": "Romulus",
+        "label": "Opera",
         "platform": {
             "os": platform_os,
             "arch": platform_arch,
