@@ -1,0 +1,102 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Opera",
+  "version": "0.1.0",
+  "identifier": "com.lucasram20.opera",
+  "build": {
+    "beforeDevCommand": "pnpm --filter @t3tools/web dev",
+    "beforeBuildCommand": "pnpm --filter @t3tools/web build",
+    "devUrl": "http://localhost:5733",
+    "frontendDist": "../../web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Opera",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "fullscreen": false,
+        "visible": false,
+        "backgroundColor": "#07090f",
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' tauri: asset: http://tauri.localhost https://tauri.localhost; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; img-src 'self' data: blob: asset: http://127.0.0.1:* http://localhost:* https: http:; font-src 'self' data: asset:; media-src 'self' blob: data: http://127.0.0.1:* http://localhost:*; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost http://127.0.0.1:* ws://127.0.0.1:* http://localhost:* ws://localhost:* https: wss:; frame-src 'self' http://127.0.0.1:* http://localhost:* https:;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "deb", "rpm", "dmg"],
+    "category": "DeveloperTool",
+    "shortDescription": "Desktop bench for short videos, driven by coding agents",
+    "longDescription": "Opera is a video bench for TikTok, Instagram, and YouTube shorts. It keeps the Romulus desktop shell: Tauri v2, the existing frontend, and the official agent ACP. Blender is the free path.",
+    "copyright": "Copyright (c) 2026 T3 Tools Inc., Romulus Contributors, and Opera Contributors",
+    "license": "MIT",
+    "icon": [
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "compression": "lzma",
+        "installerIcon": "./icons/icon.ico",
+        "uninstallerIcon": "./icons/icon.ico",
+        "headerImage": "./nsis/header.bmp",
+        "uninstallerHeaderImage": "./nsis/header.bmp",
+        "sidebarImage": "./nsis/sidebar.bmp"
+      }
+    },
+    "linux": {
+      "deb": {
+        "preInstallScript": "./linux/deb-before-install.sh",
+        "postInstallScript": "./linux/deb-after-install.sh",
+        "replaces": ["desktop", "t3tools-desktop", "t3code"],
+        "conflicts": ["desktop", "t3tools-desktop", "t3code"],
+        "files": {
+          "/usr/share/metainfo/com.lucasram20.romulus.metainfo.xml": "./linux/com.lucasram20.romulus.metainfo.xml",
+          "/usr/share/doc/opera/copyright": "../../../LICENSE"
+        }
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "dmg": {
+        "background": "./dmg/dmg-background.png",
+        "windowSize": {
+          "width": 640,
+          "height": 432
+        },
+        "appPosition": {
+          "x": 166,
+          "y": 214
+        },
+        "applicationFolderPosition": {
+          "x": 474,
+          "y": 214
+        }
+      }
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["romulus", "t3code"]
+      }
+    }
+  }
+}

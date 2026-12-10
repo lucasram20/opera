@@ -1,0 +1,134 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 0.2.0). Defaults to apps/desktop-tauri/package.json version when blank."
+        required: false
+        default: ""
+      draft:
+        description: "Create as a draft GitHub Release"
+        type: boolean
+        default: false
+      skip_publish:
+        description: "Build and verify all platform artifacts without creating a GitHub Release"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  privacy-audit:
+    name: Privacy Audit Gate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
+      tag: ${{ steps.resolve.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Run privacy audit
+        run: node scripts/audit-privacy.ts
+      - name: Resolve release version
+        id: resolve
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && -n "${{ inputs.version }}" ]]; then
+            VERSION="${{ inputs.version }}"
+          elif [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="$(node -p "require('./apps/desktop-tauri/package.json').version")"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+
+  build-windows-x64:
+    needs: privacy-audit
+    uses: ./.github/workflows/release-desktop.yml
+    with:
+      label: windows-x64
+      runner: windows-latest
+      platform: win32
+      arch: x64
+      bundles: nsis
+      version: ${{ needs.privacy-audit.outputs.version }}
+
+  build-macos-arm64:
+    needs: privacy-audit
+    uses: ./.github/workflows/release-desktop.yml
+    with:
+      label: macos-arm64
+      runner: macos-latest
+      platform: darwin
+      arch: arm64
+      bundles: app,dmg
+      version: ${{ needs.privacy-audit.outputs.version }}
+
+  build-linux-x64:
+    needs: privacy-audit
+    uses: ./.github/workflows/release-desktop.yml
+    with:
+      label: linux-x64
+      runner: ubuntu-24.04
+      platform: linux
+      arch: x64
+      bundles: deb,rpm
+      version: ${{ needs.privacy-audit.outputs.version }}
+
+  publish:
+    name: Publish GitHub Release
+    needs:
+      - privacy-audit
+      - build-windows-x64
+      - build-macos-arm64
+      - build-linux-x64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: dist-release
+          merge-multiple: true
+      - name: Generate SHA256SUMS
+        shell: bash
+        run: |
+          cd dist-release
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+          ls -lh
+      - name: Upload SHA256SUMS artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: opera-release-checksums
+          path: dist-release/SHA256SUMS
+          if-no-files-found: error
+      - name: Publish to GitHub Releases
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.skip_publish }}
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ needs.privacy-audit.outputs.tag }}
+          name: Opera ${{ needs.privacy-audit.outputs.tag }}
+          draft: ${{ github.event_name == 'workflow_dispatch' && inputs.draft || false }}
+          generate_release_notes: true
+          body: |
+            Desktop builds of **Opera** for Windows, macOS, and Linux. Tauri v2, the React frontend, and a Rust backend.
+
+            ### Included Artifacts
+            - **Windows (x64):** `Opera-Setup-${{ needs.privacy-audit.outputs.version }}-x64.exe` (NSIS), `rom-${{ needs.privacy-audit.outputs.version }}-win32-x64.zip`
+            - **macOS (Apple Silicon):** `Opera-${{ needs.privacy-audit.outputs.version }}-arm64.dmg`, `Opera-${{ needs.privacy-audit.outputs.version }}-arm64.zip`, `rom-${{ needs.privacy-audit.outputs.version }}-darwin-arm64.tar.gz`
+            - **Linux (x64):** `Opera-${{ needs.privacy-audit.outputs.version }}-amd64.deb`, `Opera-${{ needs.privacy-audit.outputs.version }}-x86_64.rpm`, `rom-${{ needs.privacy-audit.outputs.version }}-linux-x64.tar.gz`
+            - **Integrity:** `SHA256SUMS`
+
+            All builds passed the automated `audit:privacy` guardrail confirming zero outbound telemetry endpoints, PostHog keys, Axiom relay exporters, or `expo-observe` crash reporters.
+          files: dist-release/*

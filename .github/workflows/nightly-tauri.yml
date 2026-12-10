@@ -1,0 +1,137 @@
+name: Nightly Tauri & CLI Builds
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Build version (defaults to apps/desktop-tauri/package.json version when blank)"
+        required: false
+        default: ""
+      publish_prerelease:
+        description: "Publish artifacts to the rolling `nightly` GitHub prerelease (never touches v* stable tags)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-tauri-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  privacy-audit:
+    name: Privacy Audit Gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: dev-nightly
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Verify zero telemetry endpoints, keys, or senders
+        run: node scripts/audit-privacy.ts
+      - name: Resolve build version
+        id: resolve
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && -n "${{ inputs.version }}" ]]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="$(node -p "require('./apps/desktop-tauri/package.json').version")"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+  build-windows-x64:
+    needs: privacy-audit
+    uses: ./.github/workflows/release-desktop.yml
+    with:
+      label: windows-x64
+      runner: windows-latest
+      platform: win32
+      arch: x64
+      bundles: nsis
+      version: ${{ needs.privacy-audit.outputs.version }}
+      ref: dev-nightly
+
+  build-macos-arm64:
+    needs: privacy-audit
+    uses: ./.github/workflows/release-desktop.yml
+    with:
+      label: macos-arm64
+      runner: macos-latest
+      platform: darwin
+      arch: arm64
+      bundles: app,dmg
+      version: ${{ needs.privacy-audit.outputs.version }}
+      ref: dev-nightly
+
+  build-linux-x64:
+    needs: privacy-audit
+    uses: ./.github/workflows/release-desktop.yml
+    with:
+      label: linux-x64
+      runner: ubuntu-24.04
+      platform: linux
+      arch: x64
+      bundles: deb,rpm
+      version: ${{ needs.privacy-audit.outputs.version }}
+      ref: dev-nightly
+
+  checksum-and-summary:
+    name: Checksum & Size Report
+    if: always() && needs.privacy-audit.result == 'success' && needs.build-windows-x64.result == 'success' && needs.build-macos-arm64.result == 'success' && needs.build-linux-x64.result == 'success'
+    needs:
+      - privacy-audit
+      - build-windows-x64
+      - build-macos-arm64
+      - build-linux-x64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download built artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: dist-nightly
+          merge-multiple: true
+      - name: Generate SHA256SUMS and print size report
+        shell: bash
+        run: |
+          cd dist-nightly
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+          echo ""
+          echo "=== Artifact Size Summary ==="
+          for f in *; do
+            if [[ "$f" == "SHA256SUMS" ]]; then continue; fi
+            bytes="$(wc -c < "$f" | tr -d ' ')"
+            mb="$(awk -v b="$bytes" 'BEGIN { printf "%.2f", b / 1048576 }')"
+            echo "  $f: ${mb} MB"
+          done
+      - name: Upload combined SHA256SUMS
+        uses: actions/upload-artifact@v7
+        with:
+          name: opera-nightly-checksums
+          path: dist-nightly/SHA256SUMS
+          if-no-files-found: error
+      - name: Publish rolling nightly prerelease
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_prerelease }}
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: nightly
+          name: Romulus Nightly (${{ needs.privacy-audit.outputs.version }})
+          prerelease: true
+          make_latest: false
+          body: |
+            Automated zero-telemetry **Tauri v2 + pure Rust + Astro** nightly build of **Romulus** (`${{ needs.privacy-audit.outputs.version }}`, commit `${{ github.sha }}`).
+
+            - Zero bundled Electron or Node.js runtime on Desktop or `rom` CLI.
+            - Passed `node scripts/audit-privacy.ts` with 0 violations.
+            - Verify downloads against `SHA256SUMS`.
+          files: dist-nightly/*

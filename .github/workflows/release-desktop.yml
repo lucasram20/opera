@@ -1,0 +1,252 @@
+name: Release Desktop & CLI Target (Tauri v2 + Rust)
+
+on:
+  workflow_call:
+    inputs:
+      label:
+        required: true
+        type: string
+      runner:
+        required: true
+        type: string
+      platform:
+        description: "Release platform identifier matching scripts/install.{sh,ps1} (win32, darwin, linux)"
+        required: true
+        type: string
+      arch:
+        required: true
+        type: string
+      bundles:
+        description: "Comma-separated Tauri v2 bundle targets (e.g. nsis, app, deb,appimage)"
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      ref:
+        description: "Git ref to build. Empty uses the commit that triggered the caller."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build ${{ inputs.label }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 55
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+      CARGO_TERM_COLOR: always
+      CI: "true"
+      APPIMAGE_EXTRACT_AND_RUN: "1"
+      ROMULUS_UPDATE_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref != '' && inputs.ref || github.sha }}
+
+      - name: Install Linux Tauri dependencies
+        if: inputs.platform == 'linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            pkg-config \
+            libdbus-1-dev \
+            libwayland-dev \
+            libxkbcommon-dev \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            rpm \
+            xdg-utils \
+            file
+
+      - uses: ./.github/actions/setup-ci-deps
+        with:
+          install-args: --filter=@t3tools/web... --filter=@t3tools/scripts...
+          save-pnpm-store: "false"
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build Opera web frontend
+        shell: bash
+        env:
+          # Desktop binaries embed apps/web/dist; omit ~120 MB of JS sourcemaps to keep installers lean.
+          T3CODE_WEB_SOURCEMAP: "0"
+        run: |
+          vp run --filter @t3tools/web build
+          du -sh apps/web/dist
+
+      - name: Install Tauri CLI dependencies
+        working-directory: apps/desktop-tauri
+        shell: bash
+        run: bun install --frozen-lockfile
+
+      - name: Stamp target release version into Tauri config
+        shell: bash
+        env:
+          TARGET_VERSION: ${{ inputs.version }}
+        run: |
+          bun -e '
+            const fs = require("node:fs");
+            const ver = process.env.TARGET_VERSION;
+            for (const p of ["apps/desktop-tauri/src-tauri/tauri.conf.json", "apps/desktop-tauri/package.json"]) {
+              const data = JSON.parse(fs.readFileSync(p, "utf8"));
+              data.version = ver;
+              if (data.build && "beforeBuildCommand" in data.build) {
+                data.build.beforeBuildCommand = "";
+              }
+              fs.writeFileSync(p, JSON.stringify(data, null, 2) + "\n");
+            }
+          '
+
+      - name: Build Tauri v2 desktop bundle (${{ inputs.label }})
+        working-directory: apps/desktop-tauri
+        shell: bash
+        run: |
+          # Remove any stale bundle artifacts restored by rust-cache before packaging this version.
+          rm -rf ../../target/release/bundle src-tauri/target/release/bundle
+          # Frontend dist is already built above and beforeBuildCommand is cleared in tauri.conf.json.
+          if [[ "${{ inputs.platform }}" == "darwin" && "${{ inputs.bundles }}" == *dmg* ]]; then
+            # Attempt full Tauri DMG bundling (applies dmg-background.png, icon positions, and volume icon).
+            # If headless Finder AppleScript times out on the runner, build the .app cleanly and package below.
+            bun run tauri build --bundles "${{ inputs.bundles }}" || bun run tauri build --bundles app
+          elif [[ "${{ inputs.platform }}" == "linux" ]]; then
+            # linuxdeploy's bundled strip fails on modern .relr.dyn ELF sections; Cargo already strips binaries.
+            NO_STRIP=true bun run tauri build --bundles "${{ inputs.bundles }}"
+          else
+            bun run tauri build --bundles "${{ inputs.bundles }}"
+          fi
+
+      - name: Build standalone native rom CLI (${{ inputs.label }})
+        shell: bash
+        run: |
+          cargo build --release -p rom-cli --bin rom
+
+      - name: Collect desktop installers and native rom CLI archive
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          PLATFORM: ${{ inputs.platform }}
+          ARCH: ${{ inputs.arch }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-out
+
+          BUNDLE_ROOT=""
+          for candidate in "target/release/bundle" "apps/desktop-tauri/src-tauri/target/release/bundle"; do
+            if [[ -d "$candidate" ]]; then
+              BUNDLE_ROOT="$candidate"
+              break
+            fi
+          done
+          if [[ -z "$BUNDLE_ROOT" ]]; then
+            echo "::error::Could not locate Tauri bundle output directory"
+            exit 1
+          fi
+          echo "Using Tauri bundle root: ${BUNDLE_ROOT}"
+          find "$BUNDLE_ROOT" -maxdepth 3 -ls
+
+          if [[ "$PLATFORM" == "win32" ]]; then
+            NSIS_EXE="$(find "$BUNDLE_ROOT/nsis" -maxdepth 2 -type f -name '*.exe' | head -n 1 || true)"
+            if [[ -z "$NSIS_EXE" ]]; then
+              echo "::error::No Windows NSIS .exe installer produced under ${BUNDLE_ROOT}/nsis"
+              exit 1
+            fi
+            cp "$NSIS_EXE" "release-out/Opera-Setup-${VERSION}-${ARCH}.exe"
+
+            mkdir -p "$RUNNER_TEMP/rom-cli-stage"
+            cp "target/release/rom.exe" "$RUNNER_TEMP/rom-cli-stage/rom.exe"
+            CLI_ZIP_WIN="$(cygpath -w "$PWD/release-out/rom-${VERSION}-win32-${ARCH}.zip")"
+            CLI_SRC_WIN="$(cygpath -w "$RUNNER_TEMP/rom-cli-stage/rom.exe")"
+            powershell -NoProfile -Command "Compress-Archive -Path '$CLI_SRC_WIN' -DestinationPath '$CLI_ZIP_WIN' -Force"
+
+          elif [[ "$PLATFORM" == "darwin" ]]; then
+            APP_BUNDLE="$(find "$BUNDLE_ROOT/macos" -maxdepth 2 -type d -name '*.app' | head -n 1 || true)"
+            if [[ -z "$APP_BUNDLE" ]]; then
+              echo "::error::No macOS .app bundle produced under ${BUNDLE_ROOT}/macos"
+              exit 1
+            fi
+            ditto -c -k --sequesterRsrc --keepParent "$APP_BUNDLE" "release-out/Opera-${VERSION}-${ARCH}.zip"
+
+            TAURI_DMG="$(find "$BUNDLE_ROOT/dmg" -maxdepth 2 -type f -name '*.dmg' 2>/dev/null | head -n 1 || true)"
+            if [[ -n "$TAURI_DMG" ]]; then
+              echo "Using branded Tauri DMG: ${TAURI_DMG}"
+              cp "$TAURI_DMG" "release-out/Opera-${VERSION}-${ARCH}.dmg"
+            else
+              echo "Tauri DMG not found; creating fallback DMG with Romulus volume icon."
+              DMG_STAGE="$RUNNER_TEMP/romulus-dmg-stage"
+              rm -rf "$DMG_STAGE"
+              mkdir -p "$DMG_STAGE"
+              ditto "$APP_BUNDLE" "$DMG_STAGE/Opera.app"
+              ln -s /Applications "$DMG_STAGE/Applications"
+              cp "apps/desktop-tauri/src-tauri/icons/icon.icns" "$DMG_STAGE/.VolumeIcon.icns"
+              if command -v SetFile >/dev/null 2>&1; then
+                SetFile -a C "$DMG_STAGE" || true
+              fi
+              hdiutil create \
+                -volname "Opera" \
+                -srcfolder "$DMG_STAGE" \
+                -ov \
+                -format UDZO \
+                "release-out/Opera-${VERSION}-${ARCH}.dmg"
+            fi
+
+            mkdir -p "$RUNNER_TEMP/rom-cli-stage"
+            cp "target/release/rom" "$RUNNER_TEMP/rom-cli-stage/rom"
+            chmod +x "$RUNNER_TEMP/rom-cli-stage/rom"
+            tar -czf "release-out/rom-${VERSION}-darwin-${ARCH}.tar.gz" -C "$RUNNER_TEMP/rom-cli-stage" rom
+
+          elif [[ "$PLATFORM" == "linux" ]]; then
+            DEB_FILE="$(find "$BUNDLE_ROOT/deb" -maxdepth 2 -type f -name '*.deb' | head -n 1 || true)"
+            if [[ -z "$DEB_FILE" ]]; then
+              echo "::error::No Linux .deb package produced under ${BUNDLE_ROOT}/deb"
+              exit 1
+            fi
+            cp "$DEB_FILE" "release-out/Opera-${VERSION}-amd64.deb"
+
+            RPM_FILE="$(find "$BUNDLE_ROOT/rpm" -maxdepth 2 -type f -name '*.rpm' | head -n 1 || true)"
+            if [[ -z "$RPM_FILE" ]]; then
+              echo "::error::No Linux .rpm package produced under ${BUNDLE_ROOT}/rpm"
+              exit 1
+            fi
+            cp "$RPM_FILE" "release-out/Opera-${VERSION}-x86_64.rpm"
+
+            mkdir -p "$RUNNER_TEMP/rom-cli-stage"
+            cp "target/release/rom" "$RUNNER_TEMP/rom-cli-stage/rom"
+            chmod +x "$RUNNER_TEMP/rom-cli-stage/rom"
+            tar -czf "release-out/rom-${VERSION}-linux-${ARCH}.tar.gz" -C "$RUNNER_TEMP/rom-cli-stage" rom
+          fi
+
+          echo "=== Packaged Artifacts (${PLATFORM}/${ARCH}) ==="
+          ls -lh release-out/
+          for artifact in release-out/*; do
+            bytes="$(wc -c < "$artifact" | tr -d ' ')"
+            mb="$(awk -v b="$bytes" 'BEGIN { printf "%.2f", b / 1048576 }')"
+            echo "  $(basename "$artifact"): ${mb} MB (${bytes} bytes)"
+          done
+
+      - name: Upload ${{ inputs.label }} artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: opera-${{ inputs.label }}
+          path: |
+            release-out/*.exe
+            release-out/*.dmg
+            release-out/*.zip
+            release-out/*.rpm
+            release-out/*.deb
+            release-out/*.tar.gz
+          if-no-files-found: error
