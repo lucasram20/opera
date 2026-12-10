@@ -15,6 +15,11 @@ All notable changes to **Opera** (the desktop video studio bench for TikTok, Ins
   - Compiled `skills/blender/SKILL.md` directly into `rom-server` (`studio.rs`) so installed Opera desktop builds automatically publish and detect `finn-x-blender-mcp` without needing a repository checkout on disk.
 - **Interactive Windows Setup Updater Fix (`apps/desktop-tauri`):**
   - Fixed `execute_platform_install` in `updater.rs` by removing the conflicting `CREATE_NO_WINDOW | DETACHED_PROCESS` Win32 flag combination and removing silent `/UPDATE /P /R` suppression so clicking **Restart & Update** cleanly exits Opera and visibly launches the interactive `Opera-Setup-<version>-x64.exe` installer wizard.
+- **Kiro CLI V3 ACP & Dynamic Live Discovery (`crates/rom-providers`, `crates/rom-server`):**
+  - Removed all hardcoded Kiro models and options: `KiroDriver` now dynamically detects the installed `kiro-cli` binary, version, auth (`kiro-cli whoami --format json`), live account models (`kiro-cli chat --list-models --format json`), and live ACP v3 config options (`_kiro/config/template`).
+  - Removed the invalid `--autopilot` v2 CLI flag from `kiro-cli acp --agent-engine=v3 --auth-method=cli` and configured `autopilot`, `mode`, `model`, and `effortLevel` via ACP `session/set_config_option` after `session/new`, while hardening `AcpLiteParser` against inbound server-to-client requests (e.g. `_kiro/terminal/shell_type`) and config-option acks.
+- **Official ACP Registry Search & Preparation (`crates/rom-providers`, `crates/rom-server`):**
+  - Implemented `rom-providers::acp::registry` fetching and caching the official Agent Client Protocol registry (`cdn.agentclientprotocol.com/registry/v1/latest/registry.json`) and returning wire-exact `AcpRegistrySearchResult` / `AcpRegistryPrepareResult` payloads, fixing `Missing key at ["value"]["agents"][0]["id"]` in Add Provider.
 - **Opera Config & Repository Naming:**
   - Renamed `rom.json` → `opera.json` (with `rom.json` / `t3.json` compatibility fallback in `rom-vcs` and `rom-server`), renamed Linux AppStream metadata to `com.lucasram20.opera.metainfo.xml`, and removed mobile Kotlin/Swift, Vercel, and CodeRabbit files.
 

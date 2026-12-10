@@ -934,9 +934,114 @@ fn kiro_args_enable_autopilot_only_for_full_access() {
     assert_eq!(kiro_autopilot_value(RuntimeMode::FullAccess), "on");
     assert_eq!(kiro_autopilot_value(RuntimeMode::Auto), "off");
     let args = build_kiro_session_args(RuntimeMode::FullAccess, &Vec::new());
-    assert_eq!(args.first().map(String::as_str), Some("acp"));
-    assert!(args.contains(&"--agent-engine=v3".to_string()));
-    assert!(has_pair(&args, "--autopilot", "on"));
+    assert_eq!(
+        args,
+        vec![
+            "acp".to_string(),
+            "--agent-engine=v3".to_string(),
+            "--auth-method=cli".to_string()
+        ]
+    );
+    assert!(!args.iter().any(|arg| arg == "--autopilot"));
+
+    let protocol = KiroProtocol::new(KiroConfig::default());
+    let mut start = session_request(None);
+    start.runtime_mode = RuntimeMode::FullAccess;
+    start.model = Some("claude-opus-5.5".to_string());
+    let post_frames = protocol
+        .post_handshake_frames(&start, Some("sess_kiro_1"))
+        .expect("post handshake frames");
+    assert!(post_frames.iter().any(|f| {
+        f.get("method").and_then(Value::as_str) == Some("session/set_config_option")
+            && f.pointer("/params/configId").and_then(Value::as_str) == Some("autopilot")
+            && f.pointer("/params/value").and_then(Value::as_str) == Some("on")
+    }));
+    assert!(post_frames.iter().any(|f| {
+        f.get("method").and_then(Value::as_str) == Some("session/set_config_option")
+            && f.pointer("/params/configId").and_then(Value::as_str) == Some("model")
+            && f.pointer("/params/value").and_then(Value::as_str) == Some("claude-opus-5.5")
+    }));
+
+    let mut turn = turn_request("render a shot");
+    turn.model = Some("claude-opus-5.5".to_string());
+    turn.options
+        .insert("reasoningEffort".to_string(), "high".to_string());
+    let prompt_frames = protocol
+        .prompt_frames(&turn, Some("sess_kiro_1"))
+        .expect("prompt frames");
+    assert!(prompt_frames.iter().any(|f| {
+        f.get("method").and_then(Value::as_str) == Some("session/set_config_option")
+            && f.pointer("/params/configId").and_then(Value::as_str) == Some("effortLevel")
+            && f.pointer("/params/value").and_then(Value::as_str) == Some("high")
+    }));
+    assert_eq!(
+        prompt_frames
+            .last()
+            .and_then(|f| f.get("method"))
+            .and_then(Value::as_str),
+        Some("session/prompt")
+    );
+
+    let parsed_models = rom_providers::drivers::kiro::parse_kiro_models_json(
+        r#"{"models":[
+            {"model_id":"claude-opus-5.5","model_name":"claude-opus-5.5","context_window_tokens":1000000,"effort_levels":["low","medium","high"],"default_effort":"high"},
+            {"model_id":"auto","model_name":"auto","context_window_tokens":1000000}
+        ],"default_model":"auto"}"#,
+    )
+    .expect("parsed kiro models");
+    assert_eq!(parsed_models.len(), 2);
+    assert_eq!(parsed_models[0].id, "auto");
+    assert!(parsed_models[0].options.is_empty());
+    assert_eq!(parsed_models[1].id, "claude-opus-5.5");
+    assert_eq!(parsed_models[1].context_window, Some(1_000_000));
+    assert_eq!(parsed_models[1].options.len(), 1);
+    assert_eq!(parsed_models[1].options[0].id, "reasoningEffort");
+    assert_eq!(parsed_models[1].options[0].default.as_deref(), Some("high"));
+
+    let template_options = rom_providers::drivers::kiro::parse_kiro_config_template(&json!({
+        "configOptions": [
+            {
+                "id": "mode",
+                "type": "select",
+                "currentValue": "vibe",
+                "options": [
+                    { "value": "vibe", "name": "Default" },
+                    { "value": "spec", "name": "Spec" }
+                ]
+            }
+        ]
+    }));
+    assert_eq!(template_options.len(), 1);
+    assert_eq!(template_options[0].id, "mode");
+    assert_eq!(template_options[0].default.as_deref(), Some("vibe"));
+
+    // Server-to-client requests with `id: 1` (e.g. `_kiro/terminal/shell_type`) must not spoof
+    // client responses or terminate a turn, and config acks (id 100..=199) must not end a turn.
+    let mut parser = AcpLiteParser::new(ProviderDriverKind::Kiro);
+    let ctx = FrameContext {
+        session_id: "s1",
+        turn_id: "turn-1",
+    };
+    let server_req = json!({
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "_kiro/terminal/shell_type",
+        "params": { "sessionId": "sess_kiro_1" }
+    });
+    assert!(
+        parser
+            .parse_frame(&server_req, &ctx)
+            .expect("server req")
+            .is_empty()
+    );
+    assert!(!parser.handshake_complete());
+    let config_ack = json!({ "jsonrpc": "2.0", "id": 100, "result": {} });
+    assert!(
+        parser
+            .parse_frame(&config_ack, &ctx)
+            .expect("config ack")
+            .is_empty()
+    );
 
     let events = parse_kiro_frame(
         &acp_session_update(

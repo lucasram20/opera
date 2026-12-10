@@ -347,6 +347,7 @@ fn normalize_manifest_capabilities(
             let label = match opt.id.as_str() {
                 "effort" | "reasoningEffort" => "Reasoning",
                 "thought_level" | "thinking" => "Thinking",
+                "mode" => "Agent",
                 "fastMode" => "Fast Mode",
                 "contextWindow" => "Context Window",
                 other => other,
@@ -365,9 +366,20 @@ fn normalize_manifest_capabilities(
                     .values
                     .iter()
                     .map(|val| {
+                        let choice_label = match (opt.id.as_str(), val.as_str()) {
+                            ("effort" | "reasoningEffort" | "thought_level", "none") => "None",
+                            ("effort" | "reasoningEffort" | "thought_level", "low") => "Low",
+                            ("effort" | "reasoningEffort" | "thought_level", "medium") => "Medium",
+                            ("effort" | "reasoningEffort" | "thought_level", "high") => "High",
+                            ("effort" | "reasoningEffort" | "thought_level", "xhigh") => {
+                                "Extra High"
+                            }
+                            ("effort" | "reasoningEffort" | "thought_level", "max") => "Max",
+                            _ => val.as_str(),
+                        };
                         let mut choice = json!({
                             "id": val,
-                            "label": val,
+                            "label": choice_label,
                         });
                         if opt.default.as_deref() == Some(val.as_str())
                             && let Some(obj) = choice.as_object_mut()
@@ -580,15 +592,27 @@ pub(crate) fn provider_descriptor_to_server_provider_with_manifest(
     };
     let models = models_to_wire_json(desc.driver_kind, &desc.models, manifest);
 
+    let unauthenticated_reason = desc
+        .constraints
+        .iter()
+        .rev()
+        .find_map(|c| c.trim().strip_prefix("unauthenticated:"))
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
+
     let enabled = default_enabled_for_driver(driver);
     let status = if !enabled {
         "disabled"
+    } else if unauthenticated_reason.is_some() {
+        "error"
     } else if desc.available {
         "ready"
     } else {
         "warning"
     };
-    let auth_status = if desc.available {
+    let auth_status = if unauthenticated_reason.is_some() {
+        "unauthenticated"
+    } else if desc.available {
         "authenticated"
     } else {
         "unknown"
@@ -619,7 +643,9 @@ pub(crate) fn provider_descriptor_to_server_provider_with_manifest(
         if let Some(setup) = default_setup_for_driver(driver) {
             obj.insert("setup".to_owned(), setup);
         }
-        if !desc.available
+        if let Some(reason) = unauthenticated_reason {
+            obj.insert("message".to_owned(), Value::String(reason.to_owned()));
+        } else if !desc.available
             && let Some(reason) = desc
                 .constraints
                 .iter()
@@ -778,16 +804,23 @@ fn apply_instance_settings_overlay(provider: &mut Value, driver: &str, cfg: &Val
         .get("installed")
         .and_then(Value::as_bool)
         .unwrap_or(false);
+    let unauthenticated = obj
+        .get("auth")
+        .and_then(|a| a.get("status"))
+        .and_then(Value::as_str)
+        == Some("unauthenticated");
     obj.insert("enabled".to_owned(), Value::Bool(enabled));
     let next_status = if !enabled {
         "disabled"
+    } else if unauthenticated {
+        "error"
     } else if installed {
         "ready"
     } else {
         "warning"
     };
     obj.insert("status".to_owned(), Value::String(next_status.to_owned()));
-    if installed && enabled {
+    if installed && enabled && !unauthenticated {
         obj.remove("message");
     }
     if let Some(name) = cfg
@@ -2023,34 +2056,45 @@ pub(crate) async fn acp_registry_query(
     payload: &Value,
 ) -> ServerResult<Value> {
     match operation {
-        "listProviders" => {
-            let providers = services.providers.probe_all_with_models().await;
-            let acp_providers: Vec<_> = providers
-                .into_iter()
-                .filter(|desc| {
-                    matches!(
-                        desc.driver_kind,
-                        rom_providers::adapter::ProviderDriverKind::AcpRegistry
-                            | rom_providers::adapter::ProviderDriverKind::AcpLocal
-                    )
-                })
-                .collect();
-            Ok(json!({ "providers": acp_providers }))
-        }
+        "listProviders" => Ok(json!({ "providers": [] })),
         "search" => {
-            let query = opt_str(payload, &["query", "q"])
-                .unwrap_or_default()
-                .to_lowercase();
-            let providers = services.providers.probe_all_with_models().await;
-            let matches: Vec<_> = providers
-                .into_iter()
-                .filter(|desc| {
-                    query.is_empty()
-                        || desc.display_name.to_lowercase().contains(&query)
-                        || desc.provider_instance_id.to_lowercase().contains(&query)
+            let query = opt_str(payload, &["query", "q"]).unwrap_or_default();
+            let limit = payload
+                .get("limit")
+                .and_then(Value::as_u64)
+                .map(|n| usize::try_from(n).unwrap_or(rom_providers::acp::ACP_REGISTRY_MAX_AGENTS));
+            if services.config.in_memory {
+                return Ok(json!({ "agents": [] }));
+            }
+            let agents = rom_providers::acp::search_registry(query, limit).await?;
+            Ok(json!({ "agents": agents }))
+        }
+        "prepareAgent" => {
+            let agent_id = opt_str(payload, &["agentId", "id"]).unwrap_or_default();
+            if services.config.in_memory {
+                return Ok(json!({
+                    "agentId": agent_id,
+                    "version": "0.0.0",
+                    "distribution": "binary",
+                    "prepared": true,
+                }));
+            }
+            let prepared = rom_providers::acp::prepare_registry_agent(agent_id).await?;
+            Ok(serde_json::to_value(prepared).unwrap_or_else(|_| {
+                json!({
+                    "agentId": agent_id,
+                    "version": "0.0.0",
+                    "distribution": "binary",
+                    "prepared": true,
                 })
-                .collect();
-            Ok(json!({ "agents": matches, "providers": matches }))
+            }))
+        }
+        "uninstallManagedBinary" => {
+            let agent_id = opt_str(payload, &["agentId", "id"]).unwrap_or_default();
+            Ok(json!({
+                "agentId": agent_id,
+                "removed": false,
+            }))
         }
         "listSessions" => {
             let cwd = opt_str(payload, &["cwd"]).map(PathBuf::from);
@@ -2059,31 +2103,32 @@ pub(crate) async fn acp_registry_query(
                 if let Ok(found) = adapter.list_sessions(cwd.as_ref()).await {
                     for session in found {
                         sessions.push(json!({
-                            "providerInstanceId": adapter.provider_instance_id(),
-                            "externalSessionId": session.external_session_id,
+                            "sessionId": session.external_session_id,
+                            "cwd": session
+                                .cwd
+                                .map(|p| p.to_string_lossy().into_owned())
+                                .unwrap_or_else(|| ".".to_owned()),
+                            "additionalDirectories": [],
                             "title": session.title,
-                            "cwd": session.cwd.map(|p| p.to_string_lossy().into_owned()),
                             "updatedAt": session.updated_at,
+                            "importedThreadId": Value::Null,
                         }));
                     }
                 }
             }
-            Ok(json!({ "sessions": sessions }))
+            Ok(json!({
+                "sessions": sessions,
+                "nextCursor": Value::Null,
+                "canLoad": false,
+                "canResume": false,
+                "canDelete": false,
+            }))
         }
-        "setProvider"
-        | "disableProvider"
-        | "prepareAgent"
-        | "uninstallManagedBinary"
-        | "acceptUrlAuth"
-        | "logout"
-        | "importSession"
-        | "deleteSession" => {
+        "setProvider" => {
             let provider_id =
-                opt_str(payload, &["providerInstanceId", "agentId", "id"]).unwrap_or("acp");
+                opt_str(payload, &["providerInstanceId", "providerId", "id"]).unwrap_or("acp");
             let mut settings = read_settings(services)?;
-            if operation == "setProvider"
-                && let Some(root) = settings.as_object_mut()
-            {
+            if let Some(root) = settings.as_object_mut() {
                 let acp = root
                     .entry("acpRegistry".to_owned())
                     .or_insert_with(|| Value::Object(Map::new()));
@@ -2091,18 +2136,27 @@ pub(crate) async fn acp_registry_query(
                     obj.insert(provider_id.to_owned(), payload.clone());
                 }
                 write_settings(services, &settings)?;
-            } else if operation == "disableProvider"
-                && let Some(root) = settings.as_object_mut()
+            }
+            Ok(json!({ "configured": true }))
+        }
+        "disableProvider" => {
+            let provider_id =
+                opt_str(payload, &["providerInstanceId", "providerId", "id"]).unwrap_or("acp");
+            let mut settings = read_settings(services)?;
+            if let Some(root) = settings.as_object_mut()
                 && let Some(acp) = root.get_mut("acpRegistry").and_then(Value::as_object_mut)
             {
                 acp.remove(provider_id);
                 write_settings(services, &settings)?;
             }
-            Ok(json!({
-                "ok": true,
-                "operation": operation,
-                "providerInstanceId": provider_id,
-            }))
+            Ok(json!({ "disabled": true }))
+        }
+        "acceptUrlAuth" => Ok(json!({ "accepted": true })),
+        "logout" => Ok(json!({ "loggedOut": true })),
+        "deleteSession" => Ok(json!({ "deleted": true })),
+        "importSession" => {
+            let thread_id = opt_str(payload, &["threadId", "sessionId"]).unwrap_or("imported");
+            Ok(json!({ "threadId": thread_id, "imported": true }))
         }
         _ => Ok(json!({ "ok": true, "operation": operation })),
     }

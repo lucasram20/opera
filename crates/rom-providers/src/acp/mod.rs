@@ -10,6 +10,7 @@
 pub mod adapter;
 pub mod installer;
 pub mod protocol;
+pub mod registry;
 
 pub use adapter::{AcpAdapterConfig, AcpProviderAdapter};
 pub use installer::{
@@ -18,3 +19,7 @@ pub use installer::{
     verify_file_sha256,
 };
 pub use protocol::*;
+pub use registry::{
+    ACP_REGISTRY_MAX_AGENTS, ACP_REGISTRY_URL, AcpRegistryPrepareResult, AcpRegistrySearchAgent,
+    parse_registry_index, prepare_registry_agent, search_index, search_registry,
+};

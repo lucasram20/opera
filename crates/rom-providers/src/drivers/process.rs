@@ -243,7 +243,7 @@ impl BinaryResolver {
     }
 }
 
-/// Returns ordered Romulus home roots (`$ROM_HOME`, `$T3CODE_HOME`, `~/.rom`, `~/.t3`).
+/// Returns ordered Opera/Romulus home roots (`$OPERA_HOME`, `$ROM_HOME`, `$T3CODE_HOME`, `~/.opera`, `~/.rom`, `~/.t3`).
 pub fn default_rom_home_dirs() -> Vec<PathBuf> {
     let mut roots = Vec::new();
     let mut push_unique = |path: PathBuf| {
@@ -251,7 +251,7 @@ pub fn default_rom_home_dirs() -> Vec<PathBuf> {
             roots.push(path);
         }
     };
-    for var in ["ROM_HOME", "T3CODE_HOME"] {
+    for var in ["OPERA_HOME", "ROM_HOME", "T3CODE_HOME"] {
         if let Ok(raw) = std::env::var(var) {
             let trimmed = raw.trim();
             if !trimmed.is_empty() {
@@ -260,6 +260,7 @@ pub fn default_rom_home_dirs() -> Vec<PathBuf> {
         }
     }
     if let Some(home) = dirs::home_dir() {
+        push_unique(home.join(".opera"));
         push_unique(home.join(".rom"));
         push_unique(home.join(".t3"));
     }
@@ -818,6 +819,16 @@ pub trait StdioProtocol: Send + Sync {
         Ok(Vec::new())
     }
 
+    /// Frames written immediately after the handshake negotiates an external session id
+    /// (e.g. ACP `session/set_config_option` for autopilot, model, or mode).
+    fn post_handshake_frames(
+        &self,
+        _request: &SessionStartRequest,
+        _external_session_id: Option<&str>,
+    ) -> ProviderResult<Vec<Value>> {
+        Ok(Vec::new())
+    }
+
     /// Whether `start_session` must wait for `FrameParser::handshake_complete`.
     fn needs_handshake(&self) -> bool {
         false
@@ -1251,6 +1262,12 @@ impl ProviderAdapter for StdioDriver {
         let external_session_id = parser
             .external_session_id()
             .or_else(|| request.resume_provider_session_id.clone());
+        for frame in self
+            .protocol
+            .post_handshake_frames(&request, external_session_id.as_deref())?
+        {
+            transport.write_frame(&frame).await?;
+        }
         let handle = ProviderSessionHandle {
             session_id: request.session_id.clone(),
             provider_instance_id: self.provider_instance_id.clone(),
@@ -1420,6 +1437,10 @@ pub(crate) use impl_direct_driver;
 pub const ACP_INITIALIZE_REQUEST_ID: u64 = 1;
 /// JSON-RPC id of the ACP-lite `session/new` request written by every ACP driver.
 pub const ACP_SESSION_REQUEST_ID: u64 = 2;
+/// Reserved JSON-RPC id range for non-terminal `session/set_config_option` requests.
+pub const ACP_CONFIG_REQUEST_ID_MIN: u64 = 100;
+/// Upper bound (inclusive) for non-terminal `session/set_config_option` requests.
+pub const ACP_CONFIG_REQUEST_ID_MAX: u64 = 199;
 
 /// Pure ACP-lite frame parser shared by the CLI drivers that speak ACP stdio.
 #[derive(Debug)]
@@ -1454,9 +1475,25 @@ impl FrameParser for AcpLiteParser {
         if json_string(frame, "method").as_deref() == Some("session/update") {
             return acp_update_events(self.kind, frame, context.turn_id);
         }
+        // Any other inbound frame with a `method` is an agent notification or server-to-client
+        // request (e.g. `_kiro/terminal/shell_type` with `id: 1`) — never a client response.
+        if frame.get("method").is_some() {
+            return Ok(Vec::new());
+        }
         let Some(id) = frame.get("id").and_then(Value::as_u64) else {
             return Ok(Vec::new());
         };
+        if (ACP_CONFIG_REQUEST_ID_MIN..=ACP_CONFIG_REQUEST_ID_MAX).contains(&id) {
+            if let Some(error) = frame.get("error") {
+                tracing::debug!(
+                    target: "rom_providers::drivers",
+                    driver = self.kind.as_str(),
+                    request_id = id,
+                    "ACP session/set_config_option rejected: {error}"
+                );
+            }
+            return Ok(Vec::new());
+        }
         if let Some(error) = frame.get("error") {
             let message = json_string(error, "message").unwrap_or_else(|| error.to_string());
             return match id {
@@ -1542,6 +1579,25 @@ pub fn acp_session_new_frame(id: u64, cwd: &Path, mcp_servers: &[McpBridgeInject
         "params": {
             "cwd": cwd.to_string_lossy(),
             "mcpServers": servers,
+        },
+    })
+}
+
+/// Builds an ACP-lite `session/set_config_option` request frame.
+pub fn acp_set_config_option_frame(
+    id: u64,
+    session_id: &str,
+    config_id: &str,
+    value: &str,
+) -> Value {
+    json!({
+        "jsonrpc": "2.0",
+        "id": id,
+        "method": "session/set_config_option",
+        "params": {
+            "sessionId": session_id,
+            "configId": config_id,
+            "value": value,
         },
     })
 }

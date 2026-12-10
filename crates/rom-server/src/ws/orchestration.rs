@@ -2196,6 +2196,19 @@ fn spawn_provider_turn(
     let canonical_instance_id = sanitize_provider_slug(&provider_id, driver_kind.as_str());
 
     let mut session_options = BTreeMap::new();
+    let mut turn_options = BTreeMap::new();
+    if let Some(opts) = thread_extra
+        .get("modelSelection")
+        .and_then(|sel| sel.get("options"))
+        .and_then(Value::as_object)
+    {
+        for (key, value) in opts {
+            if let Some(text) = value.as_str().map(str::trim).filter(|s| !s.is_empty()) {
+                session_options.insert(key.clone(), text.to_owned());
+                turn_options.insert(key.clone(), text.to_owned());
+            }
+        }
+    }
     let mut session_env = BTreeMap::new();
     if driver_kind == ProviderDriverKind::Antigravity {
         let profile_dir = antigravity_profile_dir(&services, &canonical_instance_id);
@@ -2241,7 +2254,7 @@ fn spawn_provider_turn(
             turn_id: run_id.clone(),
             prompt,
             model: selected_model,
-            options: BTreeMap::new(),
+            options: turn_options,
             attachments: Vec::new(),
         };
         // The clock starts as the prompt leaves for the provider.
