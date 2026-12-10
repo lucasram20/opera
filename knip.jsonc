@@ -8,12 +8,7 @@
     ".": {
       // Keep vendored reference repositories outside the root project.
       "project": ["*.{js,mjs,cjs,ts,mts,cts}", ".github/**/*.cjs"],
-      "entry": [
-        // CodeRabbit loads its configuration by filename.
-        ".coderabbit.config.ts",
-        ".github/scripts/thread-transfer-report.cjs",
-        ".github/scripts/pr-limits.cjs",
-      ],
+      "entry": [".github/scripts/thread-transfer-report.cjs", ".github/scripts/pr-limits.cjs"],
       "vite": { "entry": [".github/**/*.test.cjs"] },
       "vitest": { "entry": [".github/**/*.test.cjs"] },
     },
@@ -43,31 +38,6 @@
         "scripts/warm-dep-cache.ts",
         "test/fixtures/usage-limits-hub/hub.mjs",
       ],
-    },
-    "apps/mobile": {
-      // Expo loads plugins and the fingerprint config by string; Metro embeds the browser entry in the native WebView.
-      "entry": [
-        "index.ts!",
-        "fingerprint.config.js",
-        "plugins/*.cjs",
-        "scripts/generate-device-stream.mts",
-        "src/features/devices/device-stream.browser.ts!",
-        "src/features/browser/preview-stream.browser.ts!",
-      ],
-      // Fonts are configured as asset paths; Expo autolinks the native packages.
-      "ignoreDependencies": [
-        "@expo-google-fonts/dm-sans",
-        "@t3tools/mobile-review-diff-native",
-        "@t3tools/mobile-terminal-native",
-      ],
-    },
-    "apps/mobile/modules/t3-highlights": {
-      // Nitrogen discovers HybridObject specifications by filename.
-      "entry": ["src/*.nitro.ts!"],
-    },
-    "apps/mobile/modules/t3-source-text": {
-      // React Native codegen discovers component specifications by filename.
-      "entry": ["src/*NativeComponent.ts!"],
     },
     "packages/*": {
       // These workspace packages are private to this monorepo.

@@ -5,7 +5,7 @@
 import * as NodeChildProcess from "node:child_process";
 import * as NodePath from "node:path";
 
-const APPS = ["apps/mobile"];
+const APPS: readonly string[] = [];
 const root = NodePath.resolve(import.meta.dirname, "..");
 let failed = false;
 
