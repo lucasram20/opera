@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.lucasram20.opera</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Opera</name>
+  <summary>Desktop video studio bench driven by coding agents and Blender MCP</summary>
+  <developer id="com.lucasram20">
+    <name>Opera Contributors</name>
+  </developer>
+  <description>
+    <p>
+      Opera is a video studio bench for TikTok, Instagram Reels, and YouTube Shorts.
+      Coding agents connect through official ACP and build shots in Blender via MCP.
+    </p>
+  </description>
+  <launchable type="desktop-id">opera.desktop</launchable>
+  <icon type="stock">opera</icon>
+  <provides>
+    <binary>romulus</binary>
+  </provides>
+  <categories>
+    <category>AudioVideo</category>
+  </categories>
+  <url type="homepage">https://github.com/lucasram20/opera</url>
+  <url type="bugtracker">https://github.com/lucasram20/opera/issues</url>
+  <url type="vcs-browser">https://github.com/lucasram20/opera</url>
+</component>

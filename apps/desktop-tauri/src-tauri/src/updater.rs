@@ -39,7 +39,7 @@ const UPDATER_STARTUP_DELAY_SECS: u64 = 10;
 const UPDATER_RETRY_DELAY_SECS: u64 = 120;
 const UPDATER_POLL_INTERVAL_SECS: u64 = 3600;
 const UPDATER_RELEASES_PER_PAGE: &str = "20";
-const UPDATER_USER_AGENT: &str = concat!("Romulus/", env!("CARGO_PKG_VERSION"));
+const UPDATER_USER_AGENT: &str = concat!("Opera/", env!("CARGO_PKG_VERSION"));
 const MAX_RELEASE_NOTE_ITEMS: usize = 24;
 const MAX_RELEASE_NOTES_INCLUDED: usize = 5;
 
@@ -1397,7 +1397,7 @@ impl UpdaterManager {
             .as_deref()
             .map(sanitize_asset_filename)
             .filter(|name| !name.is_empty())
-            .unwrap_or_else(|| format!("romulus-{}.bin", candidate.version));
+            .unwrap_or_else(|| format!("opera-{}.bin", candidate.version));
 
         // Resolve expected SHA-256 BEFORE staging: either directly from GitHub asset digest
         // or from the release's companion SHA256SUMS asset.
@@ -2048,8 +2048,9 @@ async fn execute_platform_install(
 ) -> DesktopResult<PlatformInstallOutcome> {
     use std::os::windows::process::CommandExt;
 
+    // Never combine CREATE_NO_WINDOW with DETACHED_PROCESS: Win32 treats them as mutually
+    // exclusive, which breaks interactive GUI installer launches from the waiter process.
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-    const DETACHED_PROCESS: u32 = 0x0000_0008;
 
     let ext = staged_path
         .extension()
@@ -2065,27 +2066,27 @@ async fn execute_platform_install(
 
     stop_embedded_server_before_update(app).await;
 
+    // Wait for Opera's PID to release file locks, then open the interactive Opera Setup Installer
+    // visibly on screen (no silent /P or /S flags) so the user sees and confirms the upgrade.
     let script = if ext == "msi" {
         concat!(
-            "$waitPid = [int]$env:ROMULUS_UPDATE_WAIT_PID; ",
+            "$waitPid = [int]$env:OPERA_UPDATE_WAIT_PID; ",
             "$deadline = (Get-Date).AddSeconds(20); ",
             "while ((Get-Date) -lt $deadline) { ",
             "if (-not (Get-Process -Id $waitPid -ErrorAction SilentlyContinue)) { break } ",
             "Start-Sleep -Milliseconds 200 ",
             "} ",
-            "Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/i', $env:ROMULUS_UPDATE_INSTALLER_PATH, '/passive')"
+            "Start-Process -FilePath 'msiexec.exe' -ArgumentList @('/i', $env:OPERA_UPDATE_INSTALLER_PATH)"
         )
     } else {
-        // Tauri v2's NSIS template honors `/UPDATE /P /R`: passive progress bar, in-place upgrade
-        // preserving `~/.rom/userdata/statev2.sqlite` (via `nsis/hooks.nsh`), and automatic relaunch.
         concat!(
-            "$waitPid = [int]$env:ROMULUS_UPDATE_WAIT_PID; ",
+            "$waitPid = [int]$env:OPERA_UPDATE_WAIT_PID; ",
             "$deadline = (Get-Date).AddSeconds(20); ",
             "while ((Get-Date) -lt $deadline) { ",
             "if (-not (Get-Process -Id $waitPid -ErrorAction SilentlyContinue)) { break } ",
             "Start-Sleep -Milliseconds 200 ",
             "} ",
-            "Start-Process -FilePath $env:ROMULUS_UPDATE_INSTALLER_PATH -ArgumentList @('/UPDATE', '/P', '/R')"
+            "Start-Process -FilePath $env:OPERA_UPDATE_INSTALLER_PATH"
         )
     };
 
@@ -2111,16 +2112,16 @@ async fn execute_platform_install(
             "-Command",
             script,
         ])
-        .env("ROMULUS_UPDATE_WAIT_PID", std::process::id().to_string())
-        .env("ROMULUS_UPDATE_INSTALLER_PATH", staged_path)
+        .env("OPERA_UPDATE_WAIT_PID", std::process::id().to_string())
+        .env("OPERA_UPDATE_INSTALLER_PATH", staged_path)
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
-        .creation_flags(CREATE_NO_WINDOW | DETACHED_PROCESS)
+        .creation_flags(CREATE_NO_WINDOW)
         .spawn()
         .map_err(|error| {
             DesktopError::Internal(format!(
-                "Failed to launch Romulus Windows update installer: {error}"
+                "Failed to launch Opera Windows setup installer: {error}"
             ))
         })?;
 

@@ -731,27 +731,16 @@ fn packaging_upgrade_hooks_preserve_userdata_and_forbid_pattern_kills() -> TestR
         assert!(status.success(), "linux/deb-after-install.sh failed sh -n");
     }
 
-    // Verify NSIS hook: defines Tauri v2 hooks + GUIINIT existing-install detection & prompt,
-    // preserves statev2.sqlite, and never invokes pattern-based process termination.
+    // Verify NSIS hook: defines Opera-only Tauri v2 hooks, preserves Opera's isolated
+    // statev2.sqlite, never touches Romulus, and never invokes pattern-based process termination.
     let nsis_hook_path = manifest_dir.join("nsis").join("hooks.nsh");
     let nsis_text = std::fs::read_to_string(&nsis_hook_path)?;
-    assert!(nsis_text.contains("!define MUI_CUSTOMFUNCTION_GUIINIT RomulusOnGuiInit"));
-    assert!(nsis_text.contains("9cb37c8b-a11a-5d10-b604-9f273f5a3a04"));
-    assert!(nsis_text.contains("StrCpy $5 $2 8"));
-    assert!(nsis_text.contains("Software\\$1"));
-    assert!(nsis_text.contains("DeleteRegKey HKCU \"Software\\${ROMULUS_ELECTRON_GUID}\""));
-    assert!(nsis_text.contains("dxcompiler.dll"));
-    assert!(nsis_text.contains("resource-monitor"));
+    assert!(nsis_text.contains("!define MUI_CUSTOMFUNCTION_GUIINIT OperaOnGuiInit"));
     assert!(nsis_text.contains("EnumRegKey"));
-    assert!(nsis_text.contains("MessageBox MB_YESNO"));
     assert!(nsis_text.contains("!macro NSIS_HOOK_PREFINISHPAGE"));
     assert!(nsis_text.contains("!macro NSIS_HOOK_PREINSTALL"));
     assert!(nsis_text.contains("!macro NSIS_HOOK_POSTINSTALL"));
-    assert!(nsis_text.contains("$LOCALAPPDATA\\Programs\\Romulus"));
-    assert!(nsis_text.contains("$PROFILE\\.rom\\userdata\\statev2.sqlite"));
-    assert!(nsis_text.contains("$APPDATA\\t3code-v2"));
-    assert!(nsis_text.contains("$LOCALAPPDATA\\romulus-updater"));
-    assert!(nsis_text.contains("$LOCALAPPDATA\\t3code-updater"));
+    assert!(nsis_text.contains("$PROFILE\\.opera\\userdata\\statev2.sqlite"));
     assert!(!nsis_text.to_ascii_lowercase().contains("taskkill"));
 
     // Verify desktop shell startup config: main window starts hidden with a dark native background
@@ -807,7 +796,7 @@ fn packaging_upgrade_hooks_preserve_userdata_and_forbid_pattern_kills() -> TestR
     assert!(
         manifest_dir
             .join("linux")
-            .join("com.lucasram20.romulus.metainfo.xml")
+            .join("com.lucasram20.opera.metainfo.xml")
             .is_file()
     );
     Ok(())

@@ -14,6 +14,9 @@ const RESERVED_SERVERS: &[&str] = &["t3-code", "t3-code-direct"];
 /// The all-in-one skill is about 1 MB. A shorter file is not that skill.
 const FULL_SKILL_MIN_BYTES: u64 = 100_000;
 const MAX_STUDIO_SHOTS_LIMIT: usize = 50;
+/// Full `finn-x-blender-mcp` skill compiled directly into the server binary so installed Opera
+/// desktop builds always publish and verify the skill without relying on a repo checkout on disk.
+const EMBEDDED_BLENDER_SKILL: &str = include_str!("../../../skills/blender/SKILL.md");
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -50,7 +53,15 @@ pub struct StudioShotsListing {
 pub fn studio_status() -> StudioStatus {
     let blender_path = resolve_blender_executable();
     let blender_mcp_path = resolve_blender_mcp_command();
-    let skill_path = resolved_published_or_source_skill().map(|path| path.display().to_string());
+    if resolved_published_or_source_skill().is_none() {
+        publish_blender_skill();
+    }
+    let skill_path = resolved_published_or_source_skill()
+        .map(|path| path.display().to_string())
+        .or_else(|| {
+            (EMBEDDED_BLENDER_SKILL.len() as u64 >= FULL_SKILL_MIN_BYTES)
+                .then(|| "embedded://finn-x-blender-mcp/SKILL.md".to_owned())
+        });
     let output_root = resolve_output_root().map(|path| path.display().to_string());
     StudioStatus {
         blender_installed: blender_path.is_some(),
@@ -318,12 +329,10 @@ pub fn session_mcp_servers(settings: &Value) -> Vec<McpBridgeInjection> {
 }
 
 /// Copies the full Blender skill to the skill folders ACP agents read.
-/// The copy is the source file unchanged.
+/// Prefers an explicit `OPERA_BLENDER_SKILL` / repo copy when present and falls back to the
+/// embedded skill compiled into Opera so installed desktop builds always publish cleanly.
 pub fn publish_blender_skill() {
-    let Some(source) = blender_skill_source() else {
-        tracing::debug!(target: "rom_server::studio", "full blender skill was not found");
-        return;
-    };
+    let source = blender_skill_source();
     let Some(home) = dirs::home_dir() else {
         return;
     };
@@ -346,7 +355,11 @@ pub fn publish_blender_skill() {
             .join("SKILL.md"),
     ];
     for dest in destinations {
-        if let Err(error) = copy_if_changed(&source, &dest) {
+        let result = match &source {
+            Some(path) => copy_if_changed(path, &dest),
+            None => write_embedded_if_changed(EMBEDDED_BLENDER_SKILL.as_bytes(), &dest),
+        };
+        if let Err(error) = result {
             tracing::warn!(
                 target: "rom_server::studio",
                 %error,
@@ -355,6 +368,19 @@ pub fn publish_blender_skill() {
             );
         }
     }
+}
+
+fn write_embedded_if_changed(bytes: &[u8], dest: &Path) -> std::io::Result<()> {
+    if let Ok(dst_meta) = std::fs::metadata(dest)
+        && dst_meta.len() == bytes.len() as u64
+    {
+        return Ok(());
+    }
+    if let Some(parent) = dest.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    std::fs::write(dest, bytes)?;
+    Ok(())
 }
 
 fn blender_skill_source() -> Option<PathBuf> {

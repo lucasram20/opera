@@ -31,7 +31,10 @@ pub const MAX_DEEP_LINK_BYTES: usize = 32_768;
 /// Maximum prompt text length accepted by `romulus://new` / `t3code://new` deep links.
 pub const MAX_DEEP_LINK_PROMPT_CHARS: usize = 8_000;
 
-/// Primary Romulus deep-link URL scheme.
+/// Primary Opera deep-link URL scheme.
+pub const OPERA_DEEP_LINK_SCHEME: &str = "opera";
+
+/// Legacy Romulus deep-link URL scheme accepted as fallback.
 pub const PRIMARY_DEEP_LINK_SCHEME: &str = "romulus";
 
 /// Legacy compatibility deep-link URL scheme accepted as fallback.
@@ -46,7 +49,7 @@ const MAX_CALLBACK_REQUEST_BYTES: usize = 16 * 1024;
 /// Default provider OAuth callback wait timeout (5 minutes, matching Milestone 1).
 pub const DEFAULT_AUTH_CALLBACK_TIMEOUT: Duration = Duration::from_secs(300);
 
-const CALLBACK_SUCCESS_HTML: &str = "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" content=\"light dark\"><title>Romulus</title><style>body{font-family:system-ui;display:grid;place-items:center;min-height:90vh;margin:0}main{max-width:360px;padding:32px}h1{font-size:24px}p{line-height:1.6;opacity:.7}</style></head><body><main><h1>Return to Romulus</h1><p>Your sign-in response has been received. Romulus is finishing the connection. You can close this tab.</p></main></body></html>";
+const CALLBACK_SUCCESS_HTML: &str = "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" content=\"light dark\"><title>Opera</title><style>body{font-family:system-ui;display:grid;place-items:center;min-height:90vh;margin:0}main{max-width:360px;padding:32px}h1{font-size:24px}p{line-height:1.6;opacity:.7}</style></head><body><main><h1>Return to Opera</h1><p>Your sign-in response has been received. Opera is finishing the connection. You can close this tab.</p></main></body></html>";
 
 /// Window color scheme matching `DesktopTheme` in `packages/contracts/src/ipc.ts`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -624,10 +627,10 @@ pub fn parse_romulus_deep_link(raw: &str) -> DesktopResult<RomulusDeepLink> {
         .map_err(|error| DesktopError::InvalidInput(format!("invalid deep link URL: {error}")))?;
     if !matches!(
         parsed.scheme(),
-        PRIMARY_DEEP_LINK_SCHEME | LEGACY_DEEP_LINK_SCHEME
+        OPERA_DEEP_LINK_SCHEME | PRIMARY_DEEP_LINK_SCHEME | LEGACY_DEEP_LINK_SCHEME
     ) {
         return Err(DesktopError::InvalidInput(format!(
-            "unsupported deep link scheme `{}`; expected `{PRIMARY_DEEP_LINK_SCHEME}` or `{LEGACY_DEEP_LINK_SCHEME}`",
+            "unsupported deep link scheme `{}`; expected `{OPERA_DEEP_LINK_SCHEME}`, `{PRIMARY_DEEP_LINK_SCHEME}`, or `{LEGACY_DEEP_LINK_SCHEME}`",
             parsed.scheme()
         )));
     }

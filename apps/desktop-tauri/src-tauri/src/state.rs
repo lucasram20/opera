@@ -44,17 +44,18 @@ impl DesktopState {
         }
     }
 
-    /// Resolves the default desktop state directory (`$ROM_HOME/userdata` or `~/.rom/userdata`).
+    /// Resolves the default Opera desktop state directory (`$OPERA_HOME/userdata` or
+    /// `~/.opera/userdata`), keeping Opera's database completely isolated from Romulus (`~/.rom`).
     #[must_use]
     pub fn default_state_dir() -> PathBuf {
-        if let Ok(home) = std::env::var("ROM_HOME").or_else(|_| std::env::var("T3CODE_HOME"))
+        if let Ok(home) = std::env::var("OPERA_HOME")
             && !home.trim().is_empty()
         {
             return PathBuf::from(home).join("userdata");
         }
         dirs::home_dir()
             .unwrap_or_else(|| PathBuf::from("."))
-            .join(".rom")
+            .join(".opera")
             .join("userdata")
     }
 

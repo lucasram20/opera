@@ -1,6 +1,6 @@
 {
   "name": "@t3tools/desktop-tauri",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Opera desktop shell for Windows, macOS, and Linux",
   "type": "module",

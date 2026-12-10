@@ -1,15 +1,15 @@
 import type { ScopedThreadRef } from "@t3tools/contracts";
-import { T, useGT } from "gt-react";
+import { T, useGT, useMessages } from "gt-react";
 import {
-  AlertTriangleIcon,
+  CameraIcon,
   CheckCircle2Icon,
-  ClapperboardIcon,
-  Code2Icon,
+  AlertTriangleIcon,
   FilmIcon,
   FolderOpenIcon,
   ImageIcon,
   MonitorPlayIcon,
   RefreshCwIcon,
+  SunMediumIcon,
   VideoIcon,
 } from "lucide-react";
 import type { ComponentProps } from "react";
@@ -18,13 +18,15 @@ import { cn } from "../../lib/utils";
 import { ThreadDetailsCard } from "../chat/ThreadDetailsCard";
 import { Button } from "../ui/button";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
-import { getStudioFormat, getStudioRecipe, resolveStudioResolution } from "./studioRecipes";
+import { OperaLogo } from "./OperaLogo";
+import { STUDIO_CAMERA_MOVES, STUDIO_LIGHTING_MOODS } from "./studioRecipes";
 import { useOperaStudioStore } from "./studioStore";
 import { useStudioRuntimeData } from "./useStudioData";
 
 /**
- * Floating Cinema Darkroom inspector card shown in Studio Mode in place of
- * Romulus's coding ThreadDetailsPanel (`Open in Cursor`, `Actions`, git branch).
+ * Higgsfield-inspired Director's Deck floating card on the right side of Opera:
+ * live Blender/MCP/Skill readiness, interactive Camera Movement & Lighting Mood
+ * selectors, and quick access to rendered shots in the Stage Monitor.
  */
 export function StudioInspectorCard({
   threadRef,
@@ -38,18 +40,15 @@ export function StudioInspectorCard({
   readonly onOpenStageMonitor: (shotName?: string) => void;
 }) {
   const gt = useGT();
-  const formatId = useOperaStudioStore((state) => state.formatId);
-  const aspect = useOperaStudioStore((state) => state.aspect);
-  const selectedRecipeId = useOperaStudioStore((state) => state.selectedRecipeId);
-  const toggleWorkspaceMode = useOperaStudioStore((state) => state.toggleWorkspaceMode);
+  const resolveMessage = useMessages();
+  const cameraMoveId = useOperaStudioStore((state) => state.cameraMoveId);
+  const lightingMoodId = useOperaStudioStore((state) => state.lightingMoodId);
+  const setCameraMoveId = useOperaStudioStore((state) => state.setCameraMoveId);
+  const setLightingMoodId = useOperaStudioStore((state) => state.setLightingMoodId);
   const setSelectedShotName = useOperaStudioStore((state) => state.setSelectedShotName);
 
   const { status, shots, outputRoot, loading, bridgeAvailable, refresh } = useStudioRuntimeData();
-
-  const format = getStudioFormat(formatId);
-  const recipe = getStudioRecipe(selectedRecipeId);
-  const resolution = resolveStudioResolution(aspect);
-  const recentShots = shots.slice(0, 6);
+  const recentShots = shots.slice(0, 5);
 
   const handleOpenShot = (shotName: string) => {
     setSelectedShotName(shotName);
@@ -61,125 +60,114 @@ export function StudioInspectorCard({
       threadRef={threadRef}
       anchor={anchor}
       handle={handle}
-      contentKey={`studio:${formatId}:${aspect}:${selectedRecipeId}:${recentShots.length}:${status?.blenderInstalled ? "1" : "0"}`}
+      contentKey={`director:${cameraMoveId}:${lightingMoodId}:${recentShots.length}:${status?.skillPublished ? "1" : "0"}`}
     >
       {() => (
-        <div className="w-64 divide-y divide-border/50 text-xs">
+        <div className="w-64 divide-y divide-border/45 text-xs">
           {/* Header */}
           <div className="flex items-center justify-between gap-2 px-3 py-2.5">
-            <div className="flex min-w-0 items-center gap-1.5">
-              <ClapperboardIcon className="size-3.5 shrink-0 text-warning-foreground" aria-hidden />
+            <div className="flex min-w-0 items-center gap-2">
+              <OperaLogo className="size-4" />
               <span className="truncate font-semibold text-foreground">
-                <T>Studio Inspector</T>
+                <T>Director Deck</T>
               </span>
             </div>
-            <div className="flex items-center gap-1">
-              <Button
-                type="button"
-                size="icon-xs"
-                variant="ghost-muted"
-                aria-label={gt`Refresh studio status`}
-                disabled={loading}
-                onClick={() => void refresh()}
-              >
-                <RefreshCwIcon className="size-3.5" aria-hidden />
-              </Button>
-              <SharedTooltipTrigger
-                render={
-                  <Button
-                    type="button"
-                    size="micro"
-                    variant="ghost-muted"
-                    onClick={toggleWorkspaceMode}
-                  />
-                }
-                label={gt`Switch to Dev Mode`}
-              >
-                <Code2Icon className="size-3" aria-hidden />
-                <T>Dev</T>
-              </SharedTooltipTrigger>
-            </div>
+            <Button
+              type="button"
+              size="icon-xs"
+              variant="ghost-muted"
+              aria-label={gt`Refresh studio status`}
+              disabled={loading}
+              onClick={() => void refresh()}
+            >
+              <RefreshCwIcon className="size-3.5" aria-hidden />
+            </Button>
           </div>
 
-          {/* Engine & MCP readiness */}
-          <div className="space-y-1.5 px-3 py-2.5">
-            <StatusRow
+          {/* Compact Engine Readiness Badges */}
+          <div className="grid grid-cols-3 gap-1 px-3 py-2">
+            <ReadinessPill
               label={gt`Blender`}
               ok={Boolean(status?.blenderInstalled)}
-              detail={
-                !bridgeAvailable
-                  ? gt`Checking…`
-                  : status?.blenderInstalled
-                    ? gt`Detected`
-                    : gt`Not found`
-              }
+              pending={!bridgeAvailable}
             />
-            <StatusRow
-              label={gt`Blender MCP`}
+            <ReadinessPill
+              label={gt`MCP`}
               ok={Boolean(status?.blenderMcpInstalled)}
-              detail={
-                !bridgeAvailable
-                  ? gt`Checking…`
-                  : status?.blenderMcpInstalled
-                    ? gt`Injected`
-                    : gt`Install blender-mcp`
-              }
+              pending={!bridgeAvailable}
             />
-            <StatusRow
-              label={gt`finn-x-blender-mcp`}
-              ok={Boolean(status?.skillPublished)}
-              detail={
-                !bridgeAvailable
-                  ? gt`Embedded`
-                  : status?.skillPublished
-                    ? gt`Published`
-                    : gt`Missing skill`
-              }
-            />
+            <ReadinessPill label={gt`Skill`} ok={status?.skillPublished ?? true} pending={false} />
           </div>
 
-          {/* Active Shot Spec */}
-          <div className="space-y-1 px-3 py-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-muted-foreground">
-                <T>Active recipe</T>
-              </span>
-              <span className="truncate font-medium text-foreground">{recipe.name}</span>
+          {/* Camera Movement Controls */}
+          <div className="px-3 py-2.5">
+            <div className="mb-1.5 flex items-center gap-1.5 font-medium text-foreground">
+              <CameraIcon className="size-3.5 text-muted-foreground" aria-hidden />
+              <T>Camera Move</T>
             </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-muted-foreground">
-                <T>Frame</T>
-              </span>
-              <span className="font-mono text-2xs text-foreground tabular-nums">
-                {`${aspect} · ${resolution.label}`}
-              </span>
+            <div className="grid grid-cols-2 gap-1" role="radiogroup" aria-label={gt`Camera Move`}>
+              {STUDIO_CAMERA_MOVES.map((move) => {
+                const selected = move.id === cameraMoveId;
+                return (
+                  <button
+                    key={move.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setCameraMoveId(move.id)}
+                    className={cn(
+                      "cursor-pointer truncate rounded-md border px-2 py-1 text-left text-2xs font-medium transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                      selected
+                        ? "border-foreground/70 bg-foreground text-background"
+                        : "border-border/45 bg-background/40 text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {resolveMessage(move.label)}
+                  </button>
+                );
+              })}
             </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-muted-foreground">
-                <T>Timing</T>
-              </span>
-              <span className="font-mono text-2xs text-foreground tabular-nums">
-                {gt`${{ length: format.lengthLabel }} · ${{ fps: format.fps }} fps`}
-              </span>
-            </div>
-            {outputRoot ? (
-              <SharedTooltipTrigger
-                render={
-                  <div className="flex items-center gap-1.5 pt-1 text-2xs text-muted-foreground" />
-                }
-                label={outputRoot}
-              >
-                <FolderOpenIcon className="size-3 shrink-0" aria-hidden />
-                <span className="truncate font-mono">{outputRoot}</span>
-              </SharedTooltipTrigger>
-            ) : null}
           </div>
 
-          {/* Recent Shot Outputs */}
+          {/* Lighting & Grade Controls */}
+          <div className="px-3 py-2.5">
+            <div className="mb-1.5 flex items-center gap-1.5 font-medium text-foreground">
+              <SunMediumIcon className="size-3.5 text-muted-foreground" aria-hidden />
+              <T>Lighting Mood</T>
+            </div>
+            <div
+              className="grid grid-cols-2 gap-1"
+              role="radiogroup"
+              aria-label={gt`Lighting Mood`}
+            >
+              {STUDIO_LIGHTING_MOODS.map((mood) => {
+                const selected = mood.id === lightingMoodId;
+                return (
+                  <button
+                    key={mood.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setLightingMoodId(mood.id)}
+                    className={cn(
+                      "cursor-pointer truncate rounded-md border px-2 py-1 text-left text-2xs font-medium transition-colors outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                      selected
+                        ? "border-foreground/70 bg-foreground text-background"
+                        : "border-border/45 bg-background/40 text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {resolveMessage(mood.label)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Recent Renders & Stage Monitor */}
           <div className="px-3 py-2.5">
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <span className="font-medium text-foreground">
-                <T>Recent shots</T>
+                <T>Renders</T>
               </span>
               <Button
                 type="button"
@@ -193,11 +181,8 @@ export function StudioInspectorCard({
             </div>
 
             {recentShots.length === 0 ? (
-              <p className="py-1 text-2xs leading-relaxed text-muted-foreground">
-                <T>
-                  Rendered stills, frame sequences, and 4K MP4s saved in your Downloads folder
-                  appear here.
-                </T>
+              <p className="py-0.5 text-2xs leading-relaxed text-muted-foreground">
+                <T>4K stills and MP4 renders saved to Downloads appear here.</T>
               </p>
             ) : (
               <ul className="space-y-1">
@@ -206,7 +191,7 @@ export function StudioInspectorCard({
                     <button
                       type="button"
                       onClick={() => handleOpenShot(shot.name)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-muted/50 outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                      className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1 text-left transition-colors hover:bg-muted/50 outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                     >
                       <span className="min-w-0 truncate font-medium text-foreground">
                         {shot.name}
@@ -219,7 +204,7 @@ export function StudioInspectorCard({
                           </span>
                         ) : null}
                         {shot.videos.length > 0 ? (
-                          <span className="inline-flex items-center gap-0.5 text-warning-foreground">
+                          <span className="inline-flex items-center gap-0.5 text-foreground">
                             <VideoIcon className="size-2.5" aria-hidden />
                             {shot.videos.length}
                           </span>
@@ -236,6 +221,18 @@ export function StudioInspectorCard({
                 ))}
               </ul>
             )}
+
+            {outputRoot ? (
+              <SharedTooltipTrigger
+                render={
+                  <div className="mt-2 flex items-center gap-1.5 border-t border-border/35 pt-2 text-3xs text-muted-foreground" />
+                }
+                label={outputRoot}
+              >
+                <FolderOpenIcon className="size-3 shrink-0" aria-hidden />
+                <span className="truncate font-mono">{outputRoot}</span>
+              </SharedTooltipTrigger>
+            ) : null}
           </div>
         </div>
       )}
@@ -243,33 +240,32 @@ export function StudioInspectorCard({
   );
 }
 
-function StatusRow({
+function ReadinessPill({
   label,
   ok,
-  detail,
+  pending,
 }: {
   readonly label: string;
   readonly ok: boolean;
-  readonly detail: string;
+  readonly pending: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between gap-2">
-      <span className="inline-flex min-w-0 items-center gap-1.5 text-foreground/90">
-        {ok ? (
-          <CheckCircle2Icon className="size-3.5 shrink-0 text-success-foreground" aria-hidden />
-        ) : (
-          <AlertTriangleIcon className="size-3.5 shrink-0 text-warning-foreground" aria-hidden />
-        )}
-        <span className="truncate">{label}</span>
-      </span>
-      <span
-        className={cn(
-          "shrink-0 font-mono text-2xs",
-          ok ? "text-success-foreground" : "text-warning-foreground",
-        )}
-      >
-        {detail}
-      </span>
-    </div>
+    <span
+      className={cn(
+        "inline-flex items-center justify-center gap-1 rounded-md border px-1.5 py-1 text-3xs font-medium",
+        pending
+          ? "border-border/45 bg-background/30 text-muted-foreground"
+          : ok
+            ? "border-success/30 bg-success/10 text-success-foreground"
+            : "border-warning/30 bg-warning-surface text-warning-foreground",
+      )}
+    >
+      {ok ? (
+        <CheckCircle2Icon className="size-3 shrink-0" aria-hidden />
+      ) : (
+        <AlertTriangleIcon className="size-3 shrink-0" aria-hidden />
+      )}
+      <span className="truncate">{label}</span>
+    </span>
   );
 }

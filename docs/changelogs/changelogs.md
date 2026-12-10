@@ -2,6 +2,24 @@
 
 All notable changes to **Opera** (the desktop video studio bench for TikTok, Instagram Reels, and YouTube Shorts powered by ACP coding agents and Blender MCP) are documented in this file.
 
+## Opera `v0.1.3` — Higgsfield-Inspired Cinema Studio UI, Isolated Opera Data Directory, Embedded Blender Skill & Interactive Update Installer
+
+- **Higgsfield-Inspired Cinema Studio Deck (`apps/web/src/components/studio/`):**
+  - Redesigned `OperaStudioBench` into a compact monochrome obsidian cinema deck (~196px tall so it never clips above the composer) featuring visual darkroom storyboard thumbnails (`ShotVisualPreview`), segmented `Blender 3D` / `Story & Code` tabs, `9:16` / `16:9` aspect and `3s / 5s / 15s / 45s` duration pills, and a single-row 6-step `finn-x-blender-mcp` pipeline bar.
+  - Upgraded the right floating card into the **Director Deck** (`StudioInspectorCard`) with live `Blender` / `MCP` / `Skill` readiness pills, interactive **Camera Move** (`Slow Push-In`, `30° Orbit`, `Parallax Drift`, `Top-Down Slide`, `Macro Focus`, `Micro Drift`) and **Lighting Mood** (`Key + Rim + Haze`, `Practical Warm`, `Noir Contrast`, `Neon Night`) controls that inject directly into `/finn-x-blender-mcp` prompts, and recent renders opening the **Stage Monitor**.
+  - Removed **Dev Mode** across all surfaces (`StudioContextStrip`, `StudioInspectorCard`, `SidebarChrome`, `ChatView`) so Opera is purely a Video Studio Bench for ACP coding agents.
+- **Isolated Opera App Data (`apps/desktop-tauri`):**
+  - Switched desktop `state_dir` from `~/.rom/userdata` to `~/.opera/userdata` (`OPERA_HOME`), completely isolating Opera's projects, threads, and SQLite database from Romulus.
+  - Replaced legacy Romulus NSIS upgrade hooks (`nsis/hooks.nsh`) with Opera-only hooks preserving `$PROFILE\.opera\userdata\statev2.sqlite`.
+- **Embedded `finn-x-blender-mcp` Skill (`crates/rom-server`):**
+  - Compiled `skills/blender/SKILL.md` directly into `rom-server` (`studio.rs`) so installed Opera desktop builds automatically publish and detect `finn-x-blender-mcp` without needing a repository checkout on disk.
+- **Interactive Windows Setup Updater Fix (`apps/desktop-tauri`):**
+  - Fixed `execute_platform_install` in `updater.rs` by removing the conflicting `CREATE_NO_WINDOW | DETACHED_PROCESS` Win32 flag combination and removing silent `/UPDATE /P /R` suppression so clicking **Restart & Update** cleanly exits Opera and visibly launches the interactive `Opera-Setup-<version>-x64.exe` installer wizard.
+- **Opera Config & Repository Naming:**
+  - Renamed `rom.json` → `opera.json` (with `rom.json` / `t3.json` compatibility fallback in `rom-vcs` and `rom-server`), renamed Linux AppStream metadata to `com.lucasram20.opera.metainfo.xml`, and removed mobile Kotlin/Swift, Vercel, and CodeRabbit files.
+
+---
+
 ## Opera `v0.1.2` — Cinema Darkroom Studio Bench, Opera Branding, Stage Monitor & Live Blender Bridge
 
 - **Opera Cinema Darkroom Studio UI (`apps/web/src/components/studio/`):**

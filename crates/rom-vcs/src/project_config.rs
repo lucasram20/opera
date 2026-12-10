@@ -6,13 +6,15 @@ use serde::{Deserialize, Serialize};
 
 use crate::error::ProjectConfigError;
 
-/// The current project file name.
+/// The primary Opera project file name.
+pub const OPERA_PROJECT_FILE_NAME: &str = "opera.json";
+/// Legacy compatibility project file name; still read when `opera.json` is absent.
 pub const ROM_PROJECT_FILE_NAME: &str = "rom.json";
-/// The name Milestone 1 used; still read when `rom.json` is absent.
+/// Legacy compatibility project file name; still read when `opera.json` and `rom.json` are absent.
 pub const LEGACY_T3_PROJECT_FILE_NAME: &str = "t3.json";
-/// The `$schema` value Romulus documents for `rom.json`.
+/// The `$schema` value Opera documents for `opera.json`.
 pub const ROM_PROJECT_FILE_SCHEMA_URL: &str =
-    "https://raw.githubusercontent.com/lucasram20/Romulus/main/rom.json";
+    "https://raw.githubusercontent.com/lucasram20/opera/main/opera.json";
 /// Longest accepted path in the project file.
 pub const PROJECT_FILE_PATH_MAX_LENGTH: usize = 512;
 /// Longest accepted command in the project file.
@@ -329,6 +331,7 @@ impl LoadedProjectFile {
 /// silently falling back, so a broken project file is visible rather than supplanted.
 pub async fn load_project_file(root: &Path) -> LoadedProjectFile {
     for (name, source) in [
+        (OPERA_PROJECT_FILE_NAME, ProjectFileSource::RomJson),
         (ROM_PROJECT_FILE_NAME, ProjectFileSource::RomJson),
         (LEGACY_T3_PROJECT_FILE_NAME, ProjectFileSource::T3Json),
     ] {

@@ -27,7 +27,6 @@ import {
 } from "~/sidebarProjectGrouping";
 import { useProjects } from "~/state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
-import { useOperaStudioStore } from "../studio/studioStore";
 import { OperaBenchPanel } from "../onboarding/OperaBenchPanel";
 import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";
 import { ProjectFavicon } from "../ProjectFavicon";
@@ -71,7 +70,6 @@ export function DraftHeroHeadline({
   onPromptLoaded,
 }: DraftHeroHeadlineProps) {
   const gt = useGT();
-  const studioMode = useOperaStudioStore((state) => state.workspaceMode);
   const projects = useProjects();
   const { environments } = useEnvironments();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
@@ -366,11 +364,7 @@ export function DraftHeroHeadline({
       ) : (
         <h1 className="w-full text-center font-normal text-2xl text-foreground tracking-tight sm:text-3xl">
           {isScratchDraft ? (
-            studioMode === "studio" ? (
-              <T>What are we directing?</T>
-            ) : (
-              <T>What should we make?</T>
-            )
+            <T>What are we directing?</T>
           ) : canChooseProject ? (
             <T>
               <Var>{projectSelector}</Var> to start
@@ -381,17 +375,15 @@ export function DraftHeroHeadline({
         </h1>
       )}
       {scratchWorkspaceRoot === null ? null : (
-        <p className="mt-2 flex h-6 w-full items-center justify-center text-sm">
+        <p className="mt-1.5 flex h-6 w-full items-center justify-center text-sm">
           {isScratchDraft ? projectSelector : orStartWithoutProject}
         </p>
       )}
-      {studioMode === "studio" ? (
-        <OperaBenchPanel
-          composerTarget={draftId}
-          {...(onPromptLoaded ? { onPromptLoaded } : {})}
-          className="mt-5 w-full [@media(max-height:40rem)]:hidden"
-        />
-      ) : null}
+      <OperaBenchPanel
+        composerTarget={draftId}
+        {...(onPromptLoaded ? { onPromptLoaded } : {})}
+        className="mt-3 w-full [@media(max-height:36rem)]:hidden"
+      />
     </div>
   );
 }

@@ -6,28 +6,29 @@ import {
   getStudioFormat,
   getStudioRecipe,
   type StudioAspect,
+  type StudioCameraMoveId,
   type StudioFormatId,
+  type StudioLightingMoodId,
   type StudioRecipeCategory,
 } from "./studioRecipes";
 
-export type OperaWorkspaceMode = "studio" | "dev";
-
-export const OPERA_STUDIO_STORAGE_KEY = "opera:studio:v1";
+export const OPERA_STUDIO_STORAGE_KEY = "opera:studio:v2";
 
 interface OperaStudioState {
-  workspaceMode: OperaWorkspaceMode;
   formatId: StudioFormatId;
   aspect: StudioAspect;
   recipeCategory: StudioRecipeCategory;
   selectedRecipeId: string;
+  cameraMoveId: StudioCameraMoveId;
+  lightingMoodId: StudioLightingMoodId;
   activeStage: number;
   selectedShotName: string | null;
-  setWorkspaceMode: (mode: OperaWorkspaceMode) => void;
-  toggleWorkspaceMode: () => void;
   setFormatId: (formatId: StudioFormatId) => void;
   setAspect: (aspect: StudioAspect) => void;
   setRecipeCategory: (category: StudioRecipeCategory) => void;
   selectRecipe: (recipeId: string) => void;
+  setCameraMoveId: (cameraMoveId: StudioCameraMoveId) => void;
+  setLightingMoodId: (lightingMoodId: StudioLightingMoodId) => void;
   setActiveStage: (stage: number) => void;
   setSelectedShotName: (shotName: string | null) => void;
 }
@@ -35,18 +36,14 @@ interface OperaStudioState {
 export const useOperaStudioStore = create<OperaStudioState>()(
   persist(
     (set) => ({
-      workspaceMode: "studio",
-      formatId: "reel",
+      formatId: "clip",
       aspect: "9:16",
       recipeCategory: "blender3d",
       selectedRecipeId: "object-forensics",
+      cameraMoveId: "push-in",
+      lightingMoodId: "key-rim-haze",
       activeStage: 0,
       selectedShotName: null,
-      setWorkspaceMode: (workspaceMode) => set({ workspaceMode }),
-      toggleWorkspaceMode: () =>
-        set((state) => ({
-          workspaceMode: state.workspaceMode === "studio" ? "dev" : "studio",
-        })),
       setFormatId: (formatId) => {
         const format = getStudioFormat(formatId);
         set({ formatId, aspect: format.defaultAspect });
@@ -60,6 +57,8 @@ export const useOperaStudioStore = create<OperaStudioState>()(
           recipeCategory: recipe.category,
         });
       },
+      setCameraMoveId: (cameraMoveId) => set({ cameraMoveId }),
+      setLightingMoodId: (lightingMoodId) => set({ lightingMoodId }),
       setActiveStage: (activeStage) =>
         set({ activeStage: Math.max(0, Math.min(5, Math.floor(activeStage))) }),
       setSelectedShotName: (selectedShotName) => set({ selectedShotName }),

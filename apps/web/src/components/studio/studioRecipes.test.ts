@@ -66,7 +66,7 @@ describe("studioRecipes", () => {
       aspect: "9:16",
       existingPrompt: first,
     });
-    expect(second).toContain("/finn-x-blender-mcp [Ricks Clips 2.5D/3D · § S + § W05]");
+    expect(second).toContain("/finn-x-blender-mcp [Ricks Clips 2.5D · § S+W05]");
     expect(second).not.toContain("3s UI Widget");
   });
 

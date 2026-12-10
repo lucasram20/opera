@@ -47,7 +47,7 @@ pub fn payload_contains_project_script(method: WsRpcMethod, payload: &Value) -> 
                 |path| {
                     matches!(
                         normalized_terminal_segment(path).as_deref(),
-                        Some("rom.json" | "t3.json")
+                        Some("opera.json" | "rom.json" | "t3.json")
                     )
                 },
             )

@@ -4503,7 +4503,7 @@ dependencies = [
 
 [[package]]
 name = "rom-cli"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "anyhow",
  "chrono",
@@ -4529,7 +4529,7 @@ dependencies = [
 
 [[package]]
 name = "rom-desktop"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -4568,7 +4568,7 @@ dependencies = [
 
 [[package]]
 name = "rom-mcp"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "async-trait",
  "axum",
@@ -4587,7 +4587,7 @@ dependencies = [
 
 [[package]]
 name = "rom-orchestrator"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "chrono",
  "dashmap",
@@ -4607,7 +4607,7 @@ dependencies = [
 
 [[package]]
 name = "rom-protocol"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "chrono",
  "indexmap 2.14.2",
@@ -4620,7 +4620,7 @@ dependencies = [
 
 [[package]]
 name = "rom-providers"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "async-trait",
  "chrono",
@@ -4644,7 +4644,7 @@ dependencies = [
 
 [[package]]
 name = "rom-runtime"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -4687,7 +4687,7 @@ dependencies = [
 
 [[package]]
 name = "rom-server"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "async-trait",
  "axum",
@@ -4731,7 +4731,7 @@ dependencies = [
 
 [[package]]
 name = "rom-storage"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "chrono",
  "parking_lot",
@@ -4748,7 +4748,7 @@ dependencies = [
 
 [[package]]
 name = "rom-terminal"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "bytes",
  "parking_lot",
@@ -4766,7 +4766,7 @@ dependencies = [
 
 [[package]]
 name = "rom-vcs"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "chrono",
  "dunce",
