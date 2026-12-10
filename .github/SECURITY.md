@@ -1,6 +1,6 @@
 # Security Policy
 
-**Opera** is a desktop bench for short videos. The shell is Tauri v2, the window is the existing React frontend, and the backend is Rust. Agents sign in through their own official ACP. Opera is **not affiliated with, endorsed by, or maintained by T3 Tools, Inc.**
+**Opera** is a desktop video studio bench for Windows, macOS, and Linux. The shell is Tauri v2, the window is the React studio frontend, and the backend is Rust. Agents connect through their own official Agent Client Protocol (ACP) credentials, and Blender connects locally via the official Blender MCP.
 
 ## Reporting a Vulnerability
 
