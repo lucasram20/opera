@@ -237,8 +237,8 @@ pub fn parse_registry_index(raw: &str) -> ProviderResult<RegistryIndex> {
     })
 }
 
-fn resolve_distribution<'a>(
-    entry: &'a RegistryAgentEntry,
+fn resolve_distribution(
+    entry: &RegistryAgentEntry,
     host_target: &str,
     has_npm: bool,
     has_uv: bool,
