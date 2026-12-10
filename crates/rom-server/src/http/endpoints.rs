@@ -194,6 +194,13 @@ pub fn endpoints_router() -> Router<ServerState> {
                 .put(webhook_ingress_handler)
                 .patch(webhook_ingress_handler),
         )
+        // Opera Studio (3 read-only endpoints)
+        .route("/api/studio/status", get(studio_status_handler))
+        .route("/api/studio/shots", get(studio_shots_handler))
+        .route(
+            "/api/studio/media/{shot}/{kind}/{file}",
+            get(studio_media_handler),
+        )
 }
 
 // -----------------------------------------------------------------------------
@@ -2568,4 +2575,178 @@ async fn webhook_ingress_handler(
             Err(HttpError::forbidden(None, "scheduled task is disabled"))
         }
     }
+}
+
+// -----------------------------------------------------------------------------
+// Opera Studio (read-only Blender readiness, shot listings & safe media preview)
+// -----------------------------------------------------------------------------
+
+#[derive(Debug, Deserialize)]
+struct StudioShotsQuery {
+    limit: Option<usize>,
+}
+
+async fn studio_status_handler(
+    State(state): State<ServerState>,
+    headers: HeaderMap,
+    uri: Uri,
+) -> HttpResult<Response> {
+    let _session = auth::authenticate_environment(
+        &state,
+        "GET",
+        &uri,
+        &headers,
+        &[AuthEnvironmentScope::OrchestrationRead],
+    )?;
+    let status = tokio::task::spawn_blocking(crate::studio::studio_status)
+        .await
+        .map_err(|error| {
+            HttpError::json(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                json!({ "error": format!("studio status probe failed: {error}") }),
+            )
+        })?;
+    let mut response = Json(status).into_response();
+    set_no_store_headers(response.headers_mut());
+    Ok(response)
+}
+
+async fn studio_shots_handler(
+    State(state): State<ServerState>,
+    headers: HeaderMap,
+    uri: Uri,
+    Query(query): Query<StudioShotsQuery>,
+) -> HttpResult<Response> {
+    let _session = auth::authenticate_environment(
+        &state,
+        "GET",
+        &uri,
+        &headers,
+        &[AuthEnvironmentScope::OrchestrationRead],
+    )?;
+    let limit = query.limit.unwrap_or(30);
+    let listing = tokio::task::spawn_blocking(move || crate::studio::list_studio_shots(limit))
+        .await
+        .map_err(|error| {
+            HttpError::json(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                json!({ "error": format!("studio shots scan failed: {error}") }),
+            )
+        })?;
+    let mut response = Json(listing).into_response();
+    set_no_store_headers(response.headers_mut());
+    Ok(response)
+}
+
+fn parse_single_byte_range(header_value: &str, total_len: u64) -> Option<(u64, u64)> {
+    let spec = header_value.strip_prefix("bytes=")?;
+    if spec.contains(',') || total_len == 0 {
+        return None;
+    }
+    let (start_raw, end_raw) = spec.split_once('-')?;
+    if start_raw.is_empty() {
+        let suffix: u64 = end_raw.parse().ok()?;
+        if suffix == 0 {
+            return None;
+        }
+        let start = total_len.saturating_sub(suffix);
+        return Some((start, total_len - 1));
+    }
+    let start: u64 = start_raw.parse().ok()?;
+    if start >= total_len {
+        return None;
+    }
+    let end = if end_raw.is_empty() {
+        total_len - 1
+    } else {
+        end_raw.parse::<u64>().ok()?.min(total_len - 1)
+    };
+    if end < start {
+        return None;
+    }
+    Some((start, end))
+}
+
+async fn studio_media_handler(
+    State(state): State<ServerState>,
+    headers: HeaderMap,
+    uri: Uri,
+    Path((shot, kind, file)): Path<(String, String, String)>,
+) -> HttpResult<Response> {
+    let _session = auth::authenticate_environment(
+        &state,
+        "GET",
+        &uri,
+        &headers,
+        &[AuthEnvironmentScope::OrchestrationRead],
+    )?;
+    let resolved = tokio::task::spawn_blocking(move || {
+        crate::studio::resolve_studio_media_path(&shot, &kind, &file)
+    })
+    .await
+    .map_err(|error| {
+        HttpError::json(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": format!("studio media lookup failed: {error}") }),
+        )
+    })?;
+    let Some((path, content_type)) = resolved else {
+        return Err(HttpError::not_found("studio media file not found"));
+    };
+
+    let bytes = tokio::fs::read(&path).await.map_err(|error| {
+        HttpError::json(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": format!("could not read studio media: {error}") }),
+        )
+    })?;
+    let total_len = bytes.len() as u64;
+    let range_header = header_by_name(&headers, "range");
+
+    if let Some(raw_range) = range_header
+        && let Some((start, end)) = parse_single_byte_range(raw_range, total_len)
+    {
+        let start_idx = usize::try_from(start).unwrap_or(0);
+        let end_idx = usize::try_from(end).unwrap_or(bytes.len().saturating_sub(1));
+        let slice = bytes[start_idx..=end_idx].to_vec();
+        let mut response = Response::new(Body::from(slice));
+        *response.status_mut() = StatusCode::PARTIAL_CONTENT;
+        let out_headers = response.headers_mut();
+        out_headers.insert(CONTENT_TYPE, HeaderValue::from_static(content_type));
+        out_headers.insert(
+            HeaderName::from_static("accept-ranges"),
+            HeaderValue::from_static("bytes"),
+        );
+        if let Ok(content_range) =
+            HeaderValue::from_str(&format!("bytes {start}-{end}/{total_len}"))
+        {
+            out_headers.insert(HeaderName::from_static("content-range"), content_range);
+        }
+        out_headers.insert(
+            CACHE_CONTROL,
+            HeaderValue::from_static("private, max-age=30"),
+        );
+        out_headers.insert(
+            HeaderName::from_static("x-content-type-options"),
+            HeaderValue::from_static("nosniff"),
+        );
+        return Ok(response);
+    }
+
+    let mut response = Response::new(Body::from(bytes));
+    let out_headers = response.headers_mut();
+    out_headers.insert(CONTENT_TYPE, HeaderValue::from_static(content_type));
+    out_headers.insert(
+        HeaderName::from_static("accept-ranges"),
+        HeaderValue::from_static("bytes"),
+    );
+    out_headers.insert(
+        CACHE_CONTROL,
+        HeaderValue::from_static("private, max-age=30"),
+    );
+    out_headers.insert(
+        HeaderName::from_static("x-content-type-options"),
+        HeaderValue::from_static("nosniff"),
+    );
+    Ok(response)
 }

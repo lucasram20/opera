@@ -27,6 +27,7 @@ import {
 } from "~/sidebarProjectGrouping";
 import { useProjects } from "~/state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
+import { useOperaStudioStore } from "../studio/studioStore";
 import { OperaBenchPanel } from "../onboarding/OperaBenchPanel";
 import { ProjectEnvironmentBadge } from "../ProjectEnvironmentBadge";
 import { ProjectFavicon } from "../ProjectFavicon";
@@ -60,14 +61,17 @@ interface DraftHeroHeadlineProps {
   readonly draftId: DraftId | null;
   readonly activeProjectRef: ScopedProjectRef | null;
   readonly activeProjectTitle: string | null;
+  readonly onPromptLoaded?: () => void;
 }
 
 export function DraftHeroHeadline({
   draftId,
   activeProjectRef,
   activeProjectTitle,
+  onPromptLoaded,
 }: DraftHeroHeadlineProps) {
   const gt = useGT();
+  const studioMode = useOperaStudioStore((state) => state.workspaceMode);
   const projects = useProjects();
   const { environments } = useEnvironments();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
@@ -362,7 +366,11 @@ export function DraftHeroHeadline({
       ) : (
         <h1 className="w-full text-center font-normal text-2xl text-foreground tracking-tight sm:text-3xl">
           {isScratchDraft ? (
-            <T>What should we make?</T>
+            studioMode === "studio" ? (
+              <T>What are we directing?</T>
+            ) : (
+              <T>What should we make?</T>
+            )
           ) : canChooseProject ? (
             <T>
               <Var>{projectSelector}</Var> to start
@@ -377,7 +385,13 @@ export function DraftHeroHeadline({
           {isScratchDraft ? projectSelector : orStartWithoutProject}
         </p>
       )}
-      <OperaBenchPanel className="mt-6 w-full [@media(max-height:40rem)]:hidden" />
+      {studioMode === "studio" ? (
+        <OperaBenchPanel
+          composerTarget={draftId}
+          {...(onPromptLoaded ? { onPromptLoaded } : {})}
+          className="mt-5 w-full [@media(max-height:40rem)]:hidden"
+        />
+      ) : null}
     </div>
   );
 }

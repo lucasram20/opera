@@ -139,22 +139,22 @@ Always run verification commands and confirm real output before claiming success
 
 Read the matching doc before changing code in that area:
 
-| Area                                         | Read first                                                                                                                   |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Historical shell design (not the product brief) | [2026-12-04-romulus-milestone2-design.md](docs/specs/2026-12-04-romulus-milestone2-design.md)                                |
-| Architecture & orchestration invariants      | [00_glossary.md](docs/internals/00_glossary.md), [01_architecture.md](docs/internals/01_architecture.md)                     |
-| Providers & ACP                              | [03_providers.md](docs/internals/03_providers.md)                                                                            |
-| Auth, MCP, guest links, assets, security     | [04_environment-auth.md](docs/internals/04_environment-auth.md), [SECURITY.md](SECURITY.md)                                  |
-| Remote routes, peer links, previews          | [05_remote.md](docs/internals/05_remote.md)                                                                                  |
-| Rom Connect & relay                          | [06_rom-connect.md](docs/internals/06_rom-connect.md)                                                                        |
-| Updates & crash recovery                     | [07_server-updates.md](docs/internals/07_server-updates.md)                                                                  |
-| Privacy & local observability                | [08_product-analytics.md](docs/internals/08_product-analytics.md)                                                            |
-| Client connection & sync runtime             | [09_connection-runtime.md](docs/internals/09_connection-runtime.md)                                                          |
-| Web UI primitives, styles & React Compiler   | [10_web-ui.md](docs/internals/10_web-ui.md)                                                                                  |
-| Retired mobile notes (do not extend)         | [11_mobile-layout.md](docs/internals/11_mobile-layout.md), [12_mobile-navigation.md](docs/internals/12_mobile-navigation.md) |
-| Translations & UI copy                       | [14_i18n.md](docs/internals/14_i18n.md)                                                                                      |
-| Writing & reviewing tests                    | [15_testing.md](docs/internals/15_testing.md)                                                                                |
-| Wire budgets & performance regressions       | [16_performance-regressions.md](docs/internals/16_performance-regressions.md)                                                |
+| Area                                       | Read first                                                                                               |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Opera Studio Bench spec                    | [opera-studio-bench-v0.1.2.md](docs/specs/opera-studio-bench-v0.1.2.md)                                  |
+| Opera Changelog                            | [changelogs.md](docs/changelogs/changelogs.md)                                                           |
+| Architecture & orchestration invariants    | [00_glossary.md](docs/internals/00_glossary.md), [01_architecture.md](docs/internals/01_architecture.md) |
+| Providers & ACP                            | [03_providers.md](docs/internals/03_providers.md)                                                        |
+| Auth, MCP, guest links, assets, security   | [04_environment-auth.md](docs/internals/04_environment-auth.md), [SECURITY.md](SECURITY.md)              |
+| Remote routes, peer links, previews        | [05_remote.md](docs/internals/05_remote.md)                                                              |
+| Rom Connect & relay                        | [06_rom-connect.md](docs/internals/06_rom-connect.md)                                                    |
+| Updates & crash recovery                   | [07_server-updates.md](docs/internals/07_server-updates.md)                                              |
+| Privacy & local observability              | [08_product-analytics.md](docs/internals/08_product-analytics.md)                                        |
+| Client connection & sync runtime           | [09_connection-runtime.md](docs/internals/09_connection-runtime.md)                                      |
+| Web UI primitives, styles & React Compiler | [10_web-ui.md](docs/internals/10_web-ui.md)                                                              |
+| Translations & UI copy                     | [14_i18n.md](docs/internals/14_i18n.md)                                                                  |
+| Writing & reviewing tests                  | [15_testing.md](docs/internals/15_testing.md)                                                            |
+| Wire budgets & performance regressions     | [16_performance-regressions.md](docs/internals/16_performance-regressions.md)                            |
 
 ---
 
@@ -165,5 +165,5 @@ Read the matching doc before changing code in that area:
 - **Tauri security.** Declare minimal permissions in `src-tauri/capabilities/`; never expose unrestricted shell execution to the WebView; keep `rom-server` authoritative for `CLIENT_GUARDED_RPC_SCOPES`.
 - **Frontend discipline.** `components/ui` exports own their look (`shadcn/no-restyle`); prefer inferred types over annotations (`any` is the enemy); no continuously repainting CSS animations; React effects only synchronize with external systems (state why with `// oxlint-disable-next-line t3code/no-unreasoned-state-sync -- <why>`).
 - **Comments.** Default to no comment; write one only for a non-obvious constraint, external quirk, or invariant (1–4 lines max).
-- **Licensing & branding.** Keep the MIT `LICENSE`, including the T3 Tools, Romulus contributor, and Opera contributor copyright lines. The product name is Opera. The mark is `assets/logos/opera-logo.png`. The app id is `com.lucasram20.opera`.
+- **Licensing & branding.** Keep the MIT `LICENSE` (`Copyright (c) 2026 Opera Contributors`) and preserve upstream MIT attribution in `THIRD_PARTY_NOTICES.md`. The product name is Opera. The mark is `assets/logos/opera-logo.png`. The app id is `com.lucasram20.opera`.
 - If a rule here conflicts with the task in front of you, call it out clearly and get user sign-off before breaking it.

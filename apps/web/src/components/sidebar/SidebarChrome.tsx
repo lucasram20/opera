@@ -1,4 +1,11 @@
-import { ArrowLeftIcon, ArrowRightIcon, ChartNoAxesColumnIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ChartNoAxesColumnIcon,
+  ClapperboardIcon,
+  Code2Icon,
+  SettingsIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
@@ -15,7 +22,8 @@ import {
 import { primaryServerKeybindingsAtom } from "../../state/server";
 import { cn } from "../../lib/utils";
 import { useIssuesSupported, usePullRequestsSupported } from "../../state/environments";
-import { T3Wordmark } from "../RomWordmark";
+import { OperaLogo } from "../studio/OperaLogo";
+import { useOperaStudioStore } from "../studio/studioStore";
 import {
   resolveEnvironmentIdentificationPillLabel,
   resolveSidebarStageBackdropVariant,
@@ -187,12 +195,12 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
 
 function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
   return (
-    <span className="inline-flex min-w-0 items-baseline gap-1 text-sm font-medium tracking-tight">
-      <T3Wordmark aria-label="Opera" className="h-[1cap] w-auto shrink-0" />
+    <span className="inline-flex min-w-0 items-center gap-1.5 text-sm font-medium tracking-tight">
+      <OperaLogo className="size-4.5" />
       <span
         className={cn(
           "truncate [text-box:trim-both_cap_alphabetic] supports-[text-box:trim-both_cap_alphabetic]:py-1",
-          onBackdrop ? "text-white/70" : "text-muted-foreground",
+          onBackdrop ? "text-white/85" : "text-foreground",
         )}
       >
         {"Opera"}
@@ -234,6 +242,9 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   });
   const pullRequestsSupported = usePullRequestsSupported();
   const issuesSupported = useIssuesSupported();
+  const workspaceMode = useOperaStudioStore((state) => state.workspaceMode);
+  const toggleWorkspaceMode = useOperaStudioStore((state) => state.toggleWorkspaceMode);
+  const showDevUtilities = workspaceMode === "dev";
   const closeMobileSidebar = () => {
     if (isMobile) {
       setOpenMobile(false);
@@ -285,14 +296,14 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
             label={gt`Settings`}
             onClick={handleSettingsClick}
           />
-          {pullRequestsSupported ? (
+          {showDevUtilities && pullRequestsSupported ? (
             <SidebarUtilityItem
               icon={<PullRequestGlyph.pullRequest />}
               label={gt`Pull requests`}
               onClick={handlePullRequestsClick}
             />
           ) : null}
-          {issuesSupported ? (
+          {showDevUtilities && issuesSupported ? (
             <SidebarUtilityItem
               icon={<IssueGlyph.issue />}
               label={gt({ context: "sidebar link to the list of issues" })`Issues`}
@@ -303,6 +314,13 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
             icon={<ChartNoAxesColumnIcon />}
             label={gt`Usage`}
             onClick={handleUsageClick}
+          />
+          <SidebarUtilityItem
+            icon={workspaceMode === "studio" ? <Code2Icon /> : <ClapperboardIcon />}
+            label={
+              workspaceMode === "studio" ? gt`Switch to Dev Mode` : gt`Switch to Opera Studio Mode`
+            }
+            onClick={toggleWorkspaceMode}
           />
         </>
       )}
